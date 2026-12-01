@@ -1426,6 +1426,41 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
 #view-civisitreview .civr-bf-b, #view-reviewersummary .civr-bf-b{color:#b7791f;}
 #view-civisitreview .civr-bf-a, #view-reviewersummary .civr-bf-a{color:#2f855a;border-top:none;padding-top:10px;}
 #view-civisitreview .civr-before-bar, #view-reviewersummary .civr-before-bar{border-top:none;padding-top:6px;padding-bottom:4px;}
+/* 2026-12-01 side-by-side BEFORE | AFTER on POP Marketing Check cards (civPopBeforeAfterHtml). Same rows in the same order on both sides, so they line up. */
+.ciba{border-top:1px solid #eae8df;background:#fafaf8;padding:12px 16px 4px;}
+.ciba-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start;}
+.ciba-col{min-width:0;background:#fff;border:1px solid #e3e0d8;border-radius:10px;padding:10px 12px;border-top-width:4px;}
+.ciba-before{border-top-color:#b7791f;}
+.ciba-after{border-top-color:#2f855a;}
+.ciba-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.ciba-head b{font-size:13px;letter-spacing:.08em;}
+.ciba-before .ciba-head b{color:#b7791f;}
+.ciba-after .ciba-head b{color:#2f855a;}
+.ciba-head small{font-size:11px;color:#888;}
+.ciba-col .eiv-promo{margin-bottom:8px;min-height:38px;box-sizing:border-box;}
+.ciba-row{display:flex;flex-direction:column;gap:4px;padding:6px 6px 7px;margin:0 -6px;border-radius:6px;min-height:60px;box-sizing:border-box;justify-content:center;}
+.ciba-row + .ciba-row{border-top:1px solid #f0eee8;}
+.ciba-row.ciba-chg{background:#fff6dd;}
+.ciba-lbl{display:flex;align-items:baseline;gap:6px;font-size:11px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.04em;min-width:0;white-space:nowrap;overflow:hidden;}
+.ciba-lbl > span:first-child{overflow:hidden;text-overflow:ellipsis;}
+.ciba-hint,.ciba-saved{font-size:10px;font-weight:600;color:#888;text-transform:none;letter-spacing:0;}
+.ciba-tag{font-size:10px;font-weight:700;color:#8a5a00;background:#ffe7a8;border-radius:8px;padding:1px 7px;text-transform:none;letter-spacing:0;margin-left:auto;}
+.ciba-same{font-size:11px;color:#999;}
+.ciba-foot{display:flex;justify-content:flex-end;padding:8px 0 4px;}
+.ciba-foot .ciba-tag{margin-left:0;font-size:11px;}
+.ciba-warn{font-size:11px;color:#8a5a00;background:#fff6dd;border:1px solid #f1dca0;border-radius:6px;padding:5px 8px;margin:2px 0 6px;}
+.ciba-nums .eiv-num{min-height:30px;font-size:13px;}
+.ciba-count{max-width:90px;}
+.ciba-col .civr-tri-btn{display:flex;gap:4px;}
+.civr-verdict-bar.ciba-actions{justify-content:flex-end;border-top:none;}
+@media (max-width:760px){
+  .ciba{padding:10px 10px 4px;}
+  .ciba-grid{grid-template-columns:1fr;gap:12px;}
+  .ciba-nums{grid-template-columns:repeat(5,1fr);gap:6px;}
+  .ciba-nums .eiv-num{min-height:44px;font-size:17px;}
+  .ciba-col .civr-tbtn{min-height:40px;min-width:56px;}
+  .ciba-lbl{white-space:normal;}
+}
 
 #view-civisitreview .civr-verdict-bar, #view-eileenvisitreview .civr-verdict-bar, #view-highwayreview .civr-verdict-bar, #view-reviewersummary .civr-verdict-bar, #view-extravisitreview .civr-verdict-bar{border-top:1px solid #eae8df;background:#fafaf8;padding:12px 16px;display:flex;align-items:center;gap:0;flex-wrap:wrap;}
 #view-civisitreview .civr-vq, #view-eileenvisitreview .civr-vq, #view-highwayreview .civr-vq, #view-reviewersummary .civr-vq, #view-extravisitreview .civr-vq{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px;padding-right:12px;border-right:1px solid #e0ddd6;}
@@ -4429,12 +4464,12 @@ function reportVerdictRow(rec, verdict, updatedAt, extras) {
       decision_decided_by: civCurrentUser() ? civCurrentUser().fullName : null
     });
   }
-  if (rec.src === 'eileen' && EIV_COLS_READY && extras) Object.assign(row, extras.db);
+  if ((rec.src === 'eileen' || rec.src === 'poppromo') && EIV_COLS_READY && extras) Object.assign(row, extras.db);
   return row;
 }
 function setReportVerdict(rec, verdict) {
   const updatedAt = new Date().toISOString();
-  const extras = rec.src === 'eileen' ? eivReviewExtras(rec, verdict, updatedAt) : null;
+  const extras = rec.src === 'eileen' ? eivReviewExtras(rec, verdict, updatedAt) : rec.src === 'poppromo' ? civPopReviewExtras(rec, verdict, updatedAt) : null;
   REPORT_VERDICT_CACHE[reportKey(rec)] = Object.assign({}, verdict, extras ? extras.camel : {}, { updatedAt });
   if (usingEmbeddedSnapshot) {
     localStorage.setItem('lucyReportVerdicts_v1', JSON.stringify(REPORT_VERDICT_CACHE));
@@ -4554,11 +4589,19 @@ const STD_BEFORE_FIELDS = [
   { key:'beforeStripCorrect',       label:'Correct shelf strip?',     type:'ynna' },
   { key:'beforeFacingsWithProduct', label:'# of facings w/ product?', type:'count' },
   { key:'beforeFacingsEmptyCount',  label:'# of facings empty',       type:'count' },
+  // 2026-12-01 side-by-side Before | After (migrate_ci_before_after_v2.sql). Product there? is set by the Before shelf strip condition
+  // ("Lucy not found" = No), Needs product? is asked directly. Saved only once those columns exist (CIV_BEFORE_V2_READY, probed at load).
+  // The Before condition itself (before_shelf_strip_condition) rides with the promotion snapshot in civPopReviewExtras.
+  { key:'beforeProductPresent',     label:'Product there?',           type:'yn', v2:true },
+  { key:'beforeNeedsProduct',       label:'Needs product?',           type:'yn', v2:true },
 ];
 const STD_BEFORE_DB_COLS = {
   beforeStripPresent:'before_shelf_strip_present', beforeStripCorrect:'before_shelf_strip_correct',
-  beforeFacingsWithProduct:'before_facings_with_product', beforeFacingsEmptyCount:'before_facings_empty_count'
+  beforeFacingsWithProduct:'before_facings_with_product', beforeFacingsEmptyCount:'before_facings_empty_count',
+  beforeProductPresent:'before_product_present', beforeNeedsProduct:'before_needs_product'
 };
+// true once report_verdicts has before_shelf_strip_condition / before_product_present / before_needs_product (migrate_ci_before_after_v2.sql).
+let CIV_BEFORE_V2_READY = false;
 function stdBeforeBlank() { const o = {}; STD_BEFORE_FIELDS.forEach(f => { o[f.key] = null; }); return o; }
 function stdReviewBlank() { const o = {}; STD_REVIEW_FIELDS.forEach(f => { o[f.key] = null; }); return o; }
 // Client value -> DB column value. shelf_strip_correct is a text column ('true'/'false'/'na') since
@@ -4582,7 +4625,7 @@ function stdFieldsFromDb(fields, cols, row) {
 }
 function stdReviewToDb(verdict) { return stdFieldsToDb(STD_REVIEW_FIELDS, STD_REVIEW_DB_COLS, verdict); }
 function stdReviewFromDb(row) { return stdFieldsFromDb(STD_REVIEW_FIELDS, STD_REVIEW_DB_COLS, row); }
-function stdBeforeToDb(verdict) { return stdFieldsToDb(STD_BEFORE_FIELDS, STD_BEFORE_DB_COLS, verdict); }
+function stdBeforeToDb(verdict) { return stdFieldsToDb(STD_BEFORE_FIELDS.filter(f => !f.v2 || CIV_BEFORE_V2_READY), STD_BEFORE_DB_COLS, verdict); }
 function stdBeforeFromDb(row) { return stdFieldsFromDb(STD_BEFORE_FIELDS, STD_BEFORE_DB_COLS, row); }
 function stdReviewParseCount(value) {
   const digits = String(value === null || value === undefined ? '' : value).replace(/[^0-9]/g, '');
@@ -4604,7 +4647,8 @@ function stdReviewCsvCols(draft) {
 // CI export only: the Before answers (blank for every record that has none), so a filtered export feeds the PRE columns of the Field Visit Summary.
 function stdBeforeCsvCols(draft) {
   const names = { beforeStripPresent:'BeforeShelfStripPresent', beforeStripCorrect:'BeforeCorrectShelfStrip',
-    beforeFacingsWithProduct:'BeforeFacingsWithProduct', beforeFacingsEmptyCount:'BeforeFacingsEmpty' };
+    beforeFacingsWithProduct:'BeforeFacingsWithProduct', beforeFacingsEmptyCount:'BeforeFacingsEmpty',
+    beforeProductPresent:'BeforeProductThere', beforeNeedsProduct:'BeforeNeedsProduct' };
   const out = {};
   STD_BEFORE_FIELDS.forEach(f => { out[names[f.key]] = stdReviewDisplay(f, draft[f.key]); });
   return out;
@@ -4943,14 +4987,24 @@ const STD_DIFF_FIELDS = STD_REVIEW_FIELDS.map(f => [f.key, f.label]);
 const EIV_DIFF_FIELDS = STD_DIFF_FIELDS.concat([['decisionOverride','Decision Override'],['notes','Notes'],['flag','Flagged']]);
 const CIV_DIFF_FIELDS = STD_DIFF_FIELDS.concat([['notes','Notes'],['flag','Flagged']]);
 // POP Marketing Check versions also carry the 4 Before answers; the existing standard fields are its After answers.
-const POP_DIFF_FIELDS = STD_REVIEW_FIELDS.map(f => [f.key, 'After — ' + f.label])
-  .concat(STD_BEFORE_FIELDS.map(f => [f.key, 'Before — ' + f.label]), [['notes','Notes'],['flag','Flagged']]);
+// 2026-12-01: listed in Before / After pairs, in the same order as the side-by-side card.
+const POP_DIFF_FIELDS = [
+  ['beforeFacingsEmptyCount','Before — Missing facings'], ['facingsEmptyCount','After — Missing facings'],
+  ['beforeShelfStripCondition','Before — Shelf strip condition'], ['shelfStripCondition','After — Shelf strip condition'],
+  ['beforeNeedsProduct','Before — Needs product?'], ['needsProduct','After — Needs product?'],
+  ['promoCode','Promotion'], ['notes','Notes'], ['flag','Flagged']
+];
 function civDiffHtml(current, target) {
   const src = current.src || target.src;
+  if (src === 'poppromo') { // older versions saved only the Yes/No strip answers: read them back as a condition, as the card does
+    const withCond = v => Object.assign({}, v, { shelfStripCondition: civPopConditionOf(v, 'a'), beforeShelfStripCondition: civPopConditionOf(v, 'b') });
+    current = withCond(current); target = withCond(target);
+  }
   const fields = (src === 'eileen' || src === 'highway') ? EIV_DIFF_FIELDS : src === 'poppromo' ? POP_DIFF_FIELDS : CIV_DIFF_FIELDS;
   const fmt = (f, v) => {
     const std = STD_REVIEW_FIELDS.find(x => x.key === f) || STD_BEFORE_FIELDS.find(x => x.key === f);
     if (std) { const s = stdReviewDisplay(std, v); return s === '' ? '—' : s; }
+    if (f === 'shelfStripCondition' || f === 'beforeShelfStripCondition') return EIV_STRIP_LABEL[v] || '—';
     return typeof v === 'boolean' ? (v ? 'Yes' : 'No') : v === 'na' ? 'N/A' : (v || v === 0 ? v : '—');
   };
   return fields.map(([f,label]) => {
@@ -5306,6 +5360,7 @@ function civSubmitVerdict(src, id) {
   if (src === 'eileen') { eivSubmit(id); return; } // Eileen has its own validated, wait-for-the-database submit (also what "Save Changes" uses)
   const rec = { src, id };
   const draft = civDraftVerdict(rec);
+  civPopFillDefaults(src, draft); // POP Marketing Check: Missing facings' preselected 0 (Before and After) is saved as 0
   setReportVerdict(rec, draft);
   setReportStatus(rec, 'Reviewed');
   // Weekly Velocity is captured into the saved version as a reference snapshot only --
@@ -5686,6 +5741,7 @@ function civrBulkSubmit() {
   const unsubmitted = list.filter(r => getReportStatus(r) !== 'Reviewed');
   unsubmitted.forEach(r => {
     const draft = civDraftVerdict(r);
+    civPopFillDefaults(r.src, draft); // no-op except POP Marketing Check (Missing facings' preselected 0)
     setReportVerdict(r, draft);
     setReportStatus(r, 'Reviewed');
     const versionSnapshot = Object.assign({}, draft, { src: r.src, velocitySnapshot: civrVelocitySnapshot(r) });
@@ -5814,20 +5870,134 @@ function civrPhotosHtml(rec) {
   return `<div class="civr-photos-row">${cols}</div>${viewAll}`;
 }
 
+// ── CI Visit Review: side-by-side BEFORE | AFTER (POP Marketing Check cards, 2026-12-01) ──────────────────────────────────────
+// Both columns ask the same questions in the same order (Eileen Visit card style), so each row lines up with its counterpart:
+//   Promotion (the chain's promotion for the VISIT month; once submitted, the snapshot saved with the review)
+//   Missing facings        0-8 picker, 0 preselected and saved as 0 on Submit
+//   Shelf strip condition  Correct, in place | Incorrect shelf strip | Missing shelf strip | Lucy not found  (EIV_STRIP_OPTIONS)
+//   Needs product?         Yes / No
+// The condition is saved as shelf_strip_condition / before_shelf_strip_condition AND written through to the strip / product fields
+// (same mapping as the Eileen card: shelfStripPresent / shelfStripCorrect / productPresent and their before* twins), so filters, exports and the
+// Field Visit Summary keep working. Reviews saved with the older Yes/No questions are read back as a condition from those fields.
+// Before answers -> before_* columns, After answers -> the standard columns, so changing one side never touches the other.
+// A row whose Before and After answers are both filled in and differ is highlighted on both sides ("changed").
+const CIBA_FACINGS = { b: 'beforeFacingsEmptyCount', a: 'facingsEmptyCount' };
+const CIBA_STRIP = {
+  a: { cond: 'shelfStripCondition',       present: 'productPresent',       strip: 'shelfStripPresent',  ok: 'shelfStripCorrect' },
+  b: { cond: 'beforeShelfStripCondition', present: 'beforeProductPresent', strip: 'beforeStripPresent', ok: 'beforeStripCorrect' }
+};
+const CIBA_ROWS = [
+  { label: 'Needs product?', type: 'yn', b: 'beforeNeedsProduct', a: 'needsProduct' },
+];
+function civPopIsSet(v) { return v !== null && v !== undefined && v !== ''; }
+function civPopChanged(draft, row) { const b = draft[row.b], a = draft[row.a]; return civPopIsSet(b) && civPopIsSet(a) && JSON.stringify(b) !== JSON.stringify(a); }
+// Same reading as eivConditionOf, for either side: the saved condition wins, else it is derived from the Yes/No fields an older review saved.
+function civPopConditionOf(d, side) {
+  const m = CIBA_STRIP[side];
+  if (d[m.cond]) return d[m.cond];
+  if (d[m.present] === false) return 'not_found';
+  if (d[m.strip] === false) return 'missing';
+  if (d[m.strip] === true && d[m.ok] === false) return 'incorrect';
+  if (d[m.strip] === true && d[m.ok] === true) return 'correct';
+  return null;
+}
+// Same mapping as eivApplyCondition, for either side.
+function civPopApplyCondition(d, side, key) {
+  const m = CIBA_STRIP[side];
+  d[m.cond] = key;
+  if (key !== 'not_found' && d[m.present] === false) d[m.present] = null;
+  if (key === 'correct')   { d[m.strip] = true;  d[m.ok] = true; }
+  if (key === 'incorrect') { d[m.strip] = true;  d[m.ok] = false; }
+  if (key === 'missing')   { d[m.strip] = false; d[m.ok] = 'na'; }
+  if (key === 'not_found') { d[m.present] = false; d[m.strip] = null; d[m.ok] = 'na'; }
+}
+function civSetStripCondition(src, id, side, key) {
+  if (!civCanEdit()) return;
+  const rec = { src, id }, draft = civDraftVerdict(rec), prev = civPopConditionOf(draft, side);
+  civPopApplyCondition(draft, side, key);
+  civDirtySet.add(reportKey(rec));
+  civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field: CIBA_STRIP[side].cond, previous_value: prev, new_value: key });
+  civRerenderActive();
+}
+function civPopStripChanged(draft) { const b = civPopConditionOf(draft, 'b'), a = civPopConditionOf(draft, 'a'); return !!(b && a && b !== a); }
+// Missing facings picker setter (sets the number, like the Eileen card; it does not toggle off).
+function civSetFacingsPick(src, id, field, n) {
+  if (!civCanEdit()) return;
+  const rec = { src, id }, draft = civDraftVerdict(rec), prev = draft[field];
+  draft[field] = n;
+  civDirtySet.add(reportKey(rec));
+  civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field, previous_value: prev == null ? null : String(prev), new_value: String(n) });
+  civRerenderActive();
+}
+// The preselected 0 becomes an explicit, saved answer on Submit (single, bulk and "Save Changes"), exactly like the Eileen card.
+function civPopFillDefaults(src, draft) {
+  if (src !== 'poppromo') return;
+  if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0;
+  if (draft.beforeFacingsEmptyCount == null) draft.beforeFacingsEmptyCount = 0;
+}
+function civPopPromoHtml(rec, draft) {
+  const tag = t => `<span class="eiv-promo-tag">${t}</span>`;
+  if (draft.promoCode) return `<div class="eiv-promo">${tag('Promotion when submitted')}<b>${escHtml(draft.promoCode)}</b><small>${escHtml(draft.promoChain || rec.ch || '')}${draft.promoMonth ? ' · ' + escHtml(eivPromoMonthLabel(draft.promoMonth)) : ''}</small></div>`;
+  const p = civPopActivePromo(rec);
+  if (p.status === 'active') return `<div class="eiv-promo">${tag('Promotion for visit month')}<b>${escHtml(p.code)}</b><small>${escHtml(p.chain)} · ${escHtml(eivPromoMonthLabel(p.month))}</small></div>`;
+  if (p.status === 'none') return `<div class="eiv-promo none">No promotion was running for ${escHtml(p.chain)} in ${escHtml(eivPromoMonthLabel(p.month))}.</div>`;
+  const why = p.status === 'unresolved' ? ' This Circle K store is not matched to CK Coastal, CK S. Atl. or CK Florida.' : '';
+  return `<div class="eiv-promo none">No promotion has been configured for ${escHtml(p.chain)} for this visit's month.${why}</div>`;
+}
+function civPopColHtml(rec, draft, side, dis, hint, locked) {
+  const isB = side === 'b', sid = JSON.stringify(rec.id), call = civStdCall(rec.src, rec.id);
+  const fKey = CIBA_FACINGS[side], fv = draft[fKey];
+  const shown = civPopIsSet(fv) ? fv : (locked ? null : 0); // 0 preselected on a new review, as on the Eileen card
+  const fChanged = civPopIsSet(draft[CIBA_FACINGS.b]) && civPopIsSet(draft[CIBA_FACINGS.a]) && draft[CIBA_FACINGS.b] !== draft[CIBA_FACINGS.a];
+  const big = civPopIsSet(fv) && fv > 8 ? ` <span class="ciba-saved">saved: ${escHtml(String(fv))}</span>` : ''; // old free-text counts above 8 stay visible
+  const facingsHtml = `<div class="ciba-row${fChanged ? ' ciba-chg' : ''}">
+      <div class="ciba-lbl"><span>Missing facings</span>${big}${fChanged && !isB ? '<span class="ciba-tag">changed</span>' : ''}</div>
+      <div class="eiv-nums ciba-nums" role="group" aria-label="${isB ? 'Before' : 'After'}: missing facings">${[0,1,2,3,4,5,6,7,8].map(n => `<button class="eiv-num ${shown === n ? 'on' : ''}" ${dis} aria-pressed="${shown === n}" onclick="civSetFacingsPick('${rec.src}', ${sid}, '${fKey}', ${n})">${n}</button>`).join('')}</div>
+    </div>`;
+  // Shelf strip condition: the Eileen card's 2x2 picker. The rep's own "strip present" answer shows as a hint on the After side only.
+  const cond = civPopConditionOf(draft, side), sChanged = civPopStripChanged(draft);
+  const repStrip = !isB && hint ? hint.shelfStripPresent : undefined;
+  const repHint = repStrip === true || repStrip === false ? `<span class="ciba-hint">Rep said strip: ${rrHintLabel(repStrip)}</span>` : '';
+  const stripHtml = `<div class="ciba-row ciba-row-strip${sChanged ? ' ciba-chg' : ''}">
+      <div class="ciba-lbl"><span>Shelf strip condition</span>${repHint}${sChanged && !isB ? '<span class="ciba-tag">changed</span>' : ''}</div>
+      <div class="eiv-opts ciba-opts" role="group" aria-label="${isB ? 'Before' : 'After'}: shelf strip condition">${EIV_STRIP_OPTIONS.map(o => `<button class="eiv-opt eiv-opt-${o.key} ${cond === o.key ? 'on' : ''}" ${dis} aria-pressed="${cond === o.key}" onclick="civSetStripCondition('${rec.src}', ${sid}, '${side}', '${o.key}')">${o.label}</button>`).join('')}</div>
+    </div>`;
+  const rows = CIBA_ROWS.map(r => {
+    const k = r[side], val = draft[k], chg = civPopChanged(draft, r);
+    const input = `<div class="civr-tri-btn">
+        <button class="civr-tbtn ${val===true?'civr-on-yes':''}" ${dis} aria-pressed="${val===true}" onclick="${call.answer(k, 'true')}">Yes</button>
+        <button class="civr-tbtn ${val===false?'civr-on-no':''}" ${dis} aria-pressed="${val===false}" onclick="${call.answer(k, 'false')}">No</button>
+      </div>`;
+    return `<div class="ciba-row${chg ? ' ciba-chg' : ''}"><div class="ciba-lbl"><span>${r.label}</span>${chg && !isB ? '<span class="ciba-tag">changed</span>' : ''}</div>${input}</div>`;
+  }).join('');
+  return `<section class="ciba-col ciba-${isB ? 'before' : 'after'}">
+    <div class="ciba-head"><b>${isB ? 'BEFORE' : 'AFTER'}</b><small>${isB ? 'answer from the Before photos' : 'answer from the After photos'}</small></div>
+    ${civPopPromoHtml(rec, draft)}
+    ${facingsHtml}${stripHtml}${rows}
+  </section>`;
+}
+function civPopBeforeAfterHtml(rec, draft, hint, dis, locked) {
+  const nChanged = CIBA_ROWS.filter(r => civPopChanged(draft, r)).length + (civPopStripChanged(draft) ? 1 : 0)
+    + (civPopIsSet(draft[CIBA_FACINGS.b]) && civPopIsSet(draft[CIBA_FACINGS.a]) && draft[CIBA_FACINGS.b] !== draft[CIBA_FACINGS.a] ? 1 : 0);
+  const v2note = !CIV_BEFORE_V2_READY && !usingEmbeddedSnapshot
+    ? '<div class="ciba-warn">Before: Shelf strip condition and Needs product? are not fully saved yet (database update pending: migrate_ci_before_after_v2.sql).</div>' : '';
+  return `<div class="ciba">
+    <div class="ciba-grid">${civPopColHtml(rec, draft, 'b', dis, hint, locked)}${civPopColHtml(rec, draft, 'a', dis, hint, locked)}</div>
+    <div class="ciba-foot">${nChanged ? `<span class="ciba-tag">${nChanged} answer${nChanged === 1 ? '' : 's'} changed from Before to After</span>` : '<span class="ciba-same">No differences between Before and After answers yet</span>'}</div>
+    ${v2note}
+  </div>`;
+}
+
 function civrVerdictBarHtml(rec, draft, hint, status) {
   const locked = status === 'Reviewed';
   const canEdit = civCanEdit(); // Viewer role (or logged-out/Artifact host) -- read-only, real gate is the RLS policy
   const dis = canEdit ? '' : 'disabled';
-  const qHtml = stdReviewFieldsHtml(draft, dis, civStdCall(rec.src, rec.id), hint);
   const isDirty = civDirtySet.has(reportKey(rec));
-  // POP Marketing Check visits: a BEFORE block (answered from the Before photos) above the standard fields, which become the AFTER block.
+  // POP Marketing Check visits: side-by-side BEFORE | AFTER columns (above). Other CI visits have no Before photos and keep the single row of standard fields.
   const isPop = rec.src === 'poppromo';
-  const beforeHtml = isPop
-    ? `<div class="civr-bf-title civr-bf-b">Before &mdash; answer from the Before photos</div>
-       <div class="civr-verdict-bar civr-before-bar">${stdReviewFieldsHtml(draft, dis, civStdCall(rec.src, rec.id), null, STD_BEFORE_FIELDS)}</div>
-       <div class="civr-bf-title civr-bf-a">After &mdash; answer from the After photos</div>`
-    : '';
-  return `${beforeHtml}<div class="civr-verdict-bar">
+  const qHtml = isPop ? '' : stdReviewFieldsHtml(draft, dis, civStdCall(rec.src, rec.id), hint);
+  const beforeHtml = isPop ? civPopBeforeAfterHtml(rec, draft, hint, dis, locked) : '';
+  return `${beforeHtml}<div class="civr-verdict-bar${isPop ? ' ciba-actions' : ''}">
     ${qHtml}
     <div class="civr-submit-col">
       <button class="civr-submit-btn ${locked?'civr-submit-done':''}" ${dis} onclick="civSubmitVerdict('${rec.src}', ${JSON.stringify(rec.id)})">${locked?'Submitted ✓':'Submit ✓'}</button>
@@ -5990,6 +6160,12 @@ function civrExportCSV(range, scope) {
       RepOOS: Array.isArray(rec.oo)&&rec.oo.length?'yes':'no', RepOOSItems: Array.isArray(rec.oo)?rec.oo.join('; '):'',
       ...stdReviewCsvCols(draft),
       ...stdBeforeCsvCols(draft),
+      // POP Marketing Check: Before / After shelf strip condition (the side-by-side card's picker), the promotion the review was judged against
+      // (snapshot saved on Submit) and who submitted it.
+      BeforeShelfStripCondition: rec.src === 'poppromo' ? (EIV_STRIP_LABEL[civPopConditionOf(draft, 'b')] || '') : '',
+      ShelfStripCondition: rec.src === 'poppromo' ? (EIV_STRIP_LABEL[civPopConditionOf(draft, 'a')] || '') : '',
+      Promotion: rec.src === 'poppromo' ? (draft.promoCode || '') : '', PromotionMonth: rec.src === 'poppromo' && draft.promoMonth ? eivPromoMonthLabel(draft.promoMonth) : '',
+      ReviewedBy: draft.reviewedBy || '',
       Notes: draft.notes||'', Flagged: draft.flag?'Yes':'No',
       Submitted: getReportStatus(rec)==='Reviewed'?'Yes':'No',
       SubmittedAt: getReportStatus(rec)==='Reviewed' ? fmtSubmittedAt(getReportStatusUpdatedAt(rec)) : '',
@@ -6257,13 +6433,15 @@ function eivPromoMonthLabel(ms) {
   const d = new Date(+ms.slice(0, 4), +ms.slice(5, 7) - 1, 1);
   return d.toLocaleDateString('en-US', { month: 'short' }) + " '" + String(d.getFullYear()).slice(2);
 }
-function eivActivePromo(rec) {
+// asOf ('YYYY-MM-DD', optional): the date the promotion must be in effect on. Eileen passes nothing (= today); CI Visit Review passes the
+// visit's own date, so a November visit is judged against November's promotion even when it is reviewed in December.
+function eivActivePromo(rec, asOf) {
   const label = rec.ch || 'this chain';
   let key = normChain(rec.ch);
   if (EIV_PROMO_ALIAS[key]) key = EIV_PROMO_ALIAS[key];
   if (key === 'CIRCLEK') { const sub = eivCkSubchain(rec); if (!sub) return { status: 'unresolved', chain: label }; key = normChain(sub); }
   const rows = CHAIN_PROMOS.filter(p => normChain(p.chain) === key).sort((a, b) => a.monthStart < b.monthStart ? -1 : 1);
-  const started = rows.filter(p => p.monthStart <= civTodayDateOnly());
+  const started = rows.filter(p => p.monthStart <= (asOf || civTodayDateOnly()));
   if (!started.length) return { status: 'unconfigured', chain: label };
   const cur = started[started.length - 1], code = String(cur.promoCode || '').trim();
   if (!code || /^na$/i.test(code)) return { status: 'none', chain: cur.chain, month: cur.monthStart };
@@ -6276,6 +6454,29 @@ function eivReviewExtras(rec, verdict, at) {
   const camel = { shelfStripCondition: cond, promoChain: pm ? pm.chain : null, promoMonth: pm ? pm.month : null, promoCode: pm ? pm.code : null, reviewedBy: u ? u.fullName : null, reviewedAt: at };
   return { camel, db: { shelf_strip_condition: cond, promo_chain: camel.promoChain, promo_month: camel.promoMonth, promo_code: camel.promoCode,
     reviewed_by: camel.reviewedBy, reviewed_at: at, review_chain: rec.ch || null, review_address: rec.a || null } };
+}
+// CI Visit Review (POP Marketing Check cards): the promotion in effect on the VISIT date (calendar month), not today.
+function civPopVisitDate(rec) {
+  const full = rec.id !== undefined && rec.vd === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  return civVisitDateOnly(full.vd) || (full.month ? full.month + '-01' : null);
+}
+function civPopActivePromo(rec) {
+  const full = rec.ch === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  return eivActivePromo(full, civPopVisitDate(full) || undefined);
+}
+// What a CI (poppromo) submit records beside the answers: a snapshot of the promotion shown, who and when, the visit's chain / address.
+// Same report_verdicts columns as Eileen's snapshot (no shelf_strip_condition: CI keeps its own strip questions).
+function civPopReviewExtras(rec, verdict, at) {
+  const full = rec.ch === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  const p = civPopActivePromo(full), pm = p.status === 'active' ? p : null, u = civCurrentUser();
+  // Shelf strip condition, both sides (the Eileen card's 4 options). After -> shelf_strip_condition (exists with the Eileen columns);
+  // Before -> before_shelf_strip_condition (only once migrate_ci_before_after_v2.sql has run).
+  const condA = civPopConditionOf(verdict, 'a'), condB = civPopConditionOf(verdict, 'b');
+  const camel = { shelfStripCondition: condA, beforeShelfStripCondition: condB, promoChain: pm ? pm.chain : null, promoMonth: pm ? pm.month : null, promoCode: pm ? pm.code : null, reviewedBy: u ? u.fullName : null, reviewedAt: at };
+  const db = { shelf_strip_condition: condA, promo_chain: camel.promoChain, promo_month: camel.promoMonth, promo_code: camel.promoCode,
+    reviewed_by: camel.reviewedBy, reviewed_at: at, review_chain: full.ch || null, review_address: full.a || null };
+  if (CIV_BEFORE_V2_READY) db.before_shelf_strip_condition = condB;
+  return { camel, db };
 }
 // "Visit 2 of 4" = this visit's place among all Eileen visits to the same store (matched door, else chain + address), oldest first.
 let EIV_SEQ = { n: -1, map: {} };
@@ -7075,6 +7276,7 @@ function hwrBulkSubmit() {
   const unsubmitted = list.filter(r => getReportStatus(r) !== 'Reviewed');
   unsubmitted.forEach(r => {
     const draft = civDraftVerdict(r);
+    civPopFillDefaults(r.src, draft); // no-op except POP Marketing Check (Missing facings' preselected 0)
     setReportVerdict(r, draft);
     setReportStatus(r, 'Reviewed');
     const versionSnapshot = Object.assign({}, draft, { src: r.src, velocitySnapshot: civrVelocitySnapshot(r) });
@@ -9728,6 +9930,11 @@ async function loadAllData() {
     EIV_COLS_READY = !probe.error;
     if (probe.error) console.warn('report_verdicts is missing the Eileen mobile-review columns -- run migrate_eileen_mobile_review.sql. Reviews still save; the promotion snapshot / reviewer / chain / address fields are skipped until then.');
   } catch (err) { EIV_COLS_READY = false; }
+  try {
+    const probe2 = await sb.from('report_verdicts').select('before_shelf_strip_condition,before_product_present,before_needs_product').limit(1);
+    CIV_BEFORE_V2_READY = !probe2.error;
+    if (probe2.error) console.warn('report_verdicts is missing before_shelf_strip_condition / before_product_present / before_needs_product -- run migrate_ci_before_after_v2.sql. CI reviews still save; those Before answers are skipped until then.');
+  } catch (err) { CIV_BEFORE_V2_READY = false; }
 
   ACTIONS_CACHE = actionsRows.map(a => ({
     id: a.id, doorKey: a.door_key, chain: a.chain, type: a.type, priority: a.priority,
@@ -9752,6 +9959,9 @@ async function loadAllData() {
       // Eileen submit since the Decision field existed) is the reviewer fallback for reviews that pre-date reviewed_by.
       rv.src === 'eileen' ? { shelfStripCondition: rv.shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
         promoCode: rv.promo_code || null, reviewedBy: rv.reviewed_by || rv.decision_decided_by || null, reviewedAt: rv.reviewed_at || null } : {},
+      // CI (POP Marketing Check): the promotion snapshot saved with the review (shown in both the Before and After columns once submitted).
+      rv.src === 'poppromo' ? { shelfStripCondition: rv.shelf_strip_condition || null, beforeShelfStripCondition: rv.before_shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
+        promoCode: rv.promo_code || null, reviewedBy: rv.reviewed_by || null, reviewedAt: rv.reviewed_at || null } : {},
       { notes: rv.notes || '', flag: !!rv.flag, updatedAt: rv.updated_at });
   });
 }
@@ -10150,7 +10360,8 @@ function evalOf(rec, doorKey, ctx) {
   if (submitted) {
     e.v = { present: vd.productPresent, visible: vd.productVisible, strip: vd.shelfStripPresent, stripOk: vd.shelfStripCorrect, facings: vd.facingsWithProduct, empty: vd.facingsEmptyCount, needs: vd.needsProduct };
     e.notes = vd.notes || ''; e.flag = !!vd.flag;
-    if (src === 'poppromo') e.before = { strip: vd.beforeStripPresent, stripOk: vd.beforeStripCorrect, facings: vd.beforeFacingsWithProduct, empty: vd.beforeFacingsEmptyCount };
+    if (src === 'poppromo') e.before = { strip: vd.beforeStripPresent, stripOk: vd.beforeStripCorrect, facings: vd.beforeFacingsWithProduct, empty: vd.beforeFacingsEmptyCount,
+      present: vd.beforeProductPresent, visible: vd.beforeProductVisible, needs: vd.beforeNeedsProduct };
     if (src === 'eileen') { try { e.recommendation = eivComputeSystemRecommendation(rec, vd).recommendation || ''; if (vd.decisionOverride) e.recommendation = vd.decisionOverride + ' (override)'; } catch (x) { /* decision needs door velocity; absent -> blank */ } }
   }
   if (src === 'poppromo') {
