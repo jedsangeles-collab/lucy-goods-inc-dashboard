@@ -1195,43 +1195,43 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
    layout), NOT from this dashboard's Report Review tab -- deliberately its own visual language,
    scoped entirely under #view-civisitreview / civr- prefixed classes so it can't leak into or
    collide with the rest of the app. */
-#view-civisitreview .civr-header, #view-eileenvisitreview .civr-header, #view-highwayreview .civr-header, #view-reviewersummary .civr-header, #view-extravisitreview .civr-header{background:#fff;border-bottom:1px solid #e0ddd6;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
-#view-civisitreview .civr-header h1, #view-eileenvisitreview .civr-header h1, #view-highwayreview .civr-header h1, #view-reviewersummary .civr-header h1, #view-extravisitreview .civr-header h1{font-size:17px;font-weight:600;color:#1a1a18;}
-#view-civisitreview .civr-progress-wrap, #view-eileenvisitreview .civr-progress-wrap, #view-highwayreview .civr-progress-wrap, #view-reviewersummary .civr-progress-wrap, #view-extravisitreview .civr-progress-wrap{display:flex;align-items:center;gap:8px;margin-top:5px;}
-#view-civisitreview .civr-progress-bar, #view-eileenvisitreview .civr-progress-bar, #view-highwayreview .civr-progress-bar, #view-reviewersummary .civr-progress-bar, #view-extravisitreview .civr-progress-bar{width:220px;height:4px;background:#e0ddd6;border-radius:2px;overflow:hidden;}
-#view-civisitreview .civr-progress-fill, #view-eileenvisitreview .civr-progress-fill, #view-highwayreview .civr-progress-fill, #view-reviewersummary .civr-progress-fill, #view-extravisitreview .civr-progress-fill{height:100%;background:#2a7a2a;border-radius:2px;transition:width 0.3s;}
-#view-civisitreview .civr-progress-text, #view-eileenvisitreview .civr-progress-text, #view-highwayreview .civr-progress-text, #view-reviewersummary .civr-progress-text, #view-extravisitreview .civr-progress-text{font-size:12px;color:#888;}
-#view-civisitreview .civr-export-btn, #view-eileenvisitreview .civr-export-btn, #view-highwayreview .civr-export-btn, #view-reviewersummary .civr-export-btn, #view-extravisitreview .civr-export-btn{font-size:12px;padding:6px 16px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#1a1a18;cursor:pointer;font-weight:500;}
-#view-civisitreview .civr-export-btn:hover, #view-eileenvisitreview .civr-export-btn:hover, #view-highwayreview .civr-export-btn:hover, #view-reviewersummary .civr-export-btn:hover, #view-extravisitreview .civr-export-btn:hover{background:#f0efe8;}
-#view-civisitreview .civr-stats-bar, #view-eileenvisitreview .civr-stats-bar, #view-highwayreview .civr-stats-bar, #view-reviewersummary .civr-stats-bar, #view-extravisitreview .civr-stats-bar{background:#fff;border-bottom:1px solid #e0ddd6;padding:10px 24px;display:flex;gap:24px;flex-wrap:wrap;}
-#view-civisitreview .civr-stat, #view-eileenvisitreview .civr-stat, #view-highwayreview .civr-stat, #view-reviewersummary .civr-stat, #view-extravisitreview .civr-stat{display:flex;flex-direction:column;gap:1px;}
-#view-civisitreview .civr-slabel, #view-eileenvisitreview .civr-slabel, #view-highwayreview .civr-slabel, #view-reviewersummary .civr-slabel, #view-extravisitreview .civr-slabel{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;}
-#view-civisitreview .civr-sval, #view-eileenvisitreview .civr-sval, #view-highwayreview .civr-sval, #view-reviewersummary .civr-sval, #view-extravisitreview .civr-sval{font-size:22px;font-weight:700;color:#1a1a18;}
-#view-civisitreview .civr-stat.civr-green .civr-sval, #view-eileenvisitreview .civr-stat.civr-green .civr-sval, #view-highwayreview .civr-stat.civr-green .civr-sval, #view-reviewersummary .civr-stat.civr-green .civr-sval, #view-extravisitreview .civr-stat.civr-green .civr-sval{color:#1a7a1a;}
-#view-civisitreview .civr-stat.civr-red .civr-sval, #view-eileenvisitreview .civr-stat.civr-red .civr-sval, #view-highwayreview .civr-stat.civr-red .civr-sval, #view-reviewersummary .civr-stat.civr-red .civr-sval, #view-extravisitreview .civr-stat.civr-red .civr-sval{color:#b03020;}
-#view-civisitreview .civr-stat.civr-blue .civr-sval, #view-eileenvisitreview .civr-stat.civr-blue .civr-sval, #view-highwayreview .civr-stat.civr-blue .civr-sval, #view-reviewersummary .civr-stat.civr-blue .civr-sval, #view-extravisitreview .civr-stat.civr-blue .civr-sval{color:#1a5fa0;}
-#view-civisitreview .civr-stat.civr-amber .civr-sval, #view-eileenvisitreview .civr-stat.civr-amber .civr-sval, #view-highwayreview .civr-stat.civr-amber .civr-sval, #view-reviewersummary .civr-stat.civr-amber .civr-sval, #view-extravisitreview .civr-stat.civr-amber .civr-sval{color:#8a5000;}
-#view-civisitreview .civr-filters, #view-eileenvisitreview .civr-filters, #view-highwayreview .civr-filters, #view-reviewersummary .civr-filters, #view-extravisitreview .civr-filters{background:#fff;border-bottom:1px solid #e0ddd6;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
-#view-civisitreview .civr-filters label, #view-eileenvisitreview .civr-filters label, #view-highwayreview .civr-filters label, #view-reviewersummary .civr-filters label, #view-extravisitreview .civr-filters label{font-size:12px;color:#666;font-weight:500;}
-#view-civisitreview .civr-select, #view-eileenvisitreview .civr-select, #view-highwayreview .civr-select, #view-reviewersummary .civr-select, #view-extravisitreview .civr-select{font-size:12px;padding:5px 8px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a18;cursor:pointer;}
-#view-civisitreview .civr-reset, #view-eileenvisitreview .civr-reset, #view-highwayreview .civr-reset, #view-reviewersummary .civr-reset, #view-extravisitreview .civr-reset{font-size:12px;color:#1a5fa0;cursor:pointer;margin-left:4px;}
-#view-civisitreview .civr-reset:hover, #view-eileenvisitreview .civr-reset:hover, #view-highwayreview .civr-reset:hover, #view-reviewersummary .civr-reset:hover, #view-extravisitreview .civr-reset:hover{text-decoration:underline;}
-#view-civisitreview .civdate-filter-wrap, #view-eileenvisitreview .civdate-filter-wrap, #view-highwayreview .civdate-filter-wrap, #view-reviewersummary .civdate-filter-wrap, #view-extravisitreview .civdate-filter-wrap{position:relative;display:inline-flex;align-items:center;gap:6px;}
-#view-civisitreview .civdate-display, #view-eileenvisitreview .civdate-display, #view-highwayreview .civdate-display, #view-reviewersummary .civdate-display, #view-extravisitreview .civdate-display{font-size:12px;color:#1a5fa0;font-weight:600;background:#e3f0ff;padding:3px 8px;border-radius:6px;white-space:nowrap;}
-#view-civisitreview .civdate-picker, #view-eileenvisitreview .civdate-picker, #view-highwayreview .civdate-picker, #view-reviewersummary .civdate-picker, #view-extravisitreview .civdate-picker{position:absolute;top:calc(100% + 6px);left:0;z-index:50;background:#fff;border:1px solid #e0ddd6;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.15);padding:12px;width:230px;}
-#view-civisitreview .civdate-picker-header, #view-eileenvisitreview .civdate-picker-header, #view-highwayreview .civdate-picker-header, #view-reviewersummary .civdate-picker-header, #view-extravisitreview .civdate-picker-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
-#view-civisitreview .civdate-month-label, #view-eileenvisitreview .civdate-month-label, #view-highwayreview .civdate-month-label, #view-reviewersummary .civdate-month-label, #view-extravisitreview .civdate-month-label{font-size:13px;font-weight:600;color:#1a1a18;}
-#view-civisitreview .civdate-nav, #view-eileenvisitreview .civdate-nav, #view-highwayreview .civdate-nav, #view-reviewersummary .civdate-nav, #view-extravisitreview .civdate-nav{cursor:pointer;font-size:15px;color:#1a5fa0;padding:2px 8px;border-radius:4px;user-select:none;}
-#view-civisitreview .civdate-nav:hover, #view-eileenvisitreview .civdate-nav:hover, #view-highwayreview .civdate-nav:hover, #view-reviewersummary .civdate-nav:hover, #view-extravisitreview .civdate-nav:hover{background:#f0f0ee;}
-#view-civisitreview .civdate-grid, #view-eileenvisitreview .civdate-grid, #view-highwayreview .civdate-grid, #view-reviewersummary .civdate-grid, #view-extravisitreview .civdate-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px;}
-#view-civisitreview .civdate-dow, #view-eileenvisitreview .civdate-dow, #view-highwayreview .civdate-dow, #view-reviewersummary .civdate-dow, #view-extravisitreview .civdate-dow{font-size:10px;color:#999;text-transform:uppercase;font-weight:600;text-align:center;}
-#view-civisitreview .civdate-cell, #view-eileenvisitreview .civdate-cell, #view-highwayreview .civdate-cell, #view-reviewersummary .civdate-cell, #view-extravisitreview .civdate-cell{font-size:12px;text-align:center;padding:5px 0;border-radius:6px;cursor:pointer;color:#1a1a18;}
-#view-civisitreview .civdate-cell:hover, #view-eileenvisitreview .civdate-cell:hover, #view-highwayreview .civdate-cell:hover, #view-reviewersummary .civdate-cell:hover, #view-extravisitreview .civdate-cell:hover{background:#f0f0ee;}
-#view-civisitreview .civdate-cell.civdate-blank, #view-eileenvisitreview .civdate-cell.civdate-blank, #view-highwayreview .civdate-cell.civdate-blank, #view-reviewersummary .civdate-cell.civdate-blank, #view-extravisitreview .civdate-cell.civdate-blank{cursor:default;}
-#view-civisitreview .civdate-cell.civdate-blank:hover, #view-eileenvisitreview .civdate-cell.civdate-blank:hover, #view-highwayreview .civdate-cell.civdate-blank:hover, #view-reviewersummary .civdate-cell.civdate-blank:hover, #view-extravisitreview .civdate-cell.civdate-blank:hover{background:none;}
-#view-civisitreview .civdate-cell.civdate-in-range, #view-eileenvisitreview .civdate-cell.civdate-in-range, #view-highwayreview .civdate-cell.civdate-in-range, #view-reviewersummary .civdate-cell.civdate-in-range, #view-extravisitreview .civdate-cell.civdate-in-range{background:#e3f0ff;border-radius:0;}
-#view-civisitreview .civdate-cell.civdate-range-start, #view-eileenvisitreview .civdate-cell.civdate-range-start, #view-highwayreview .civdate-cell.civdate-range-start, #view-reviewersummary .civdate-cell.civdate-range-start,
-#view-civisitreview .civdate-cell.civdate-range-end, #view-eileenvisitreview .civdate-cell.civdate-range-end, #view-highwayreview .civdate-cell.civdate-range-end, #view-reviewersummary .civdate-cell.civdate-range-end, #view-extravisitreview .civdate-cell.civdate-range-end{background:#1a5fa0;color:#fff;font-weight:600;}
+#view-civisitreview .civr-header, #view-eileenvisitreview .civr-header, #view-highwayreview .civr-header, #view-repprogram .civr-header, #view-reviewersummary .civr-header, #view-extravisitreview .civr-header{background:#fff;border-bottom:1px solid #e0ddd6;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+#view-civisitreview .civr-header h1, #view-eileenvisitreview .civr-header h1, #view-highwayreview .civr-header h1, #view-repprogram .civr-header h1, #view-reviewersummary .civr-header h1, #view-extravisitreview .civr-header h1{font-size:17px;font-weight:600;color:#1a1a18;}
+#view-civisitreview .civr-progress-wrap, #view-eileenvisitreview .civr-progress-wrap, #view-highwayreview .civr-progress-wrap, #view-repprogram .civr-progress-wrap, #view-reviewersummary .civr-progress-wrap, #view-extravisitreview .civr-progress-wrap{display:flex;align-items:center;gap:8px;margin-top:5px;}
+#view-civisitreview .civr-progress-bar, #view-eileenvisitreview .civr-progress-bar, #view-highwayreview .civr-progress-bar, #view-repprogram .civr-progress-bar, #view-reviewersummary .civr-progress-bar, #view-extravisitreview .civr-progress-bar{width:220px;height:4px;background:#e0ddd6;border-radius:2px;overflow:hidden;}
+#view-civisitreview .civr-progress-fill, #view-eileenvisitreview .civr-progress-fill, #view-highwayreview .civr-progress-fill, #view-repprogram .civr-progress-fill, #view-reviewersummary .civr-progress-fill, #view-extravisitreview .civr-progress-fill{height:100%;background:#2a7a2a;border-radius:2px;transition:width 0.3s;}
+#view-civisitreview .civr-progress-text, #view-eileenvisitreview .civr-progress-text, #view-highwayreview .civr-progress-text, #view-repprogram .civr-progress-text, #view-reviewersummary .civr-progress-text, #view-extravisitreview .civr-progress-text{font-size:12px;color:#888;}
+#view-civisitreview .civr-export-btn, #view-eileenvisitreview .civr-export-btn, #view-highwayreview .civr-export-btn, #view-repprogram .civr-export-btn, #view-reviewersummary .civr-export-btn, #view-extravisitreview .civr-export-btn{font-size:12px;padding:6px 16px;border-radius:6px;border:1px solid #bbb;background:#fff;color:#1a1a18;cursor:pointer;font-weight:500;}
+#view-civisitreview .civr-export-btn:hover, #view-eileenvisitreview .civr-export-btn:hover, #view-highwayreview .civr-export-btn:hover, #view-repprogram .civr-export-btn:hover, #view-reviewersummary .civr-export-btn:hover, #view-extravisitreview .civr-export-btn:hover{background:#f0efe8;}
+#view-civisitreview .civr-stats-bar, #view-eileenvisitreview .civr-stats-bar, #view-highwayreview .civr-stats-bar, #view-repprogram .civr-stats-bar, #view-reviewersummary .civr-stats-bar, #view-extravisitreview .civr-stats-bar{background:#fff;border-bottom:1px solid #e0ddd6;padding:10px 24px;display:flex;gap:24px;flex-wrap:wrap;}
+#view-civisitreview .civr-stat, #view-eileenvisitreview .civr-stat, #view-highwayreview .civr-stat, #view-repprogram .civr-stat, #view-reviewersummary .civr-stat, #view-extravisitreview .civr-stat{display:flex;flex-direction:column;gap:1px;}
+#view-civisitreview .civr-slabel, #view-eileenvisitreview .civr-slabel, #view-highwayreview .civr-slabel, #view-repprogram .civr-slabel, #view-reviewersummary .civr-slabel, #view-extravisitreview .civr-slabel{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;}
+#view-civisitreview .civr-sval, #view-eileenvisitreview .civr-sval, #view-highwayreview .civr-sval, #view-repprogram .civr-sval, #view-reviewersummary .civr-sval, #view-extravisitreview .civr-sval{font-size:22px;font-weight:700;color:#1a1a18;}
+#view-civisitreview .civr-stat.civr-green .civr-sval, #view-eileenvisitreview .civr-stat.civr-green .civr-sval, #view-highwayreview .civr-stat.civr-green .civr-sval, #view-repprogram .civr-stat.civr-green .civr-sval, #view-reviewersummary .civr-stat.civr-green .civr-sval, #view-extravisitreview .civr-stat.civr-green .civr-sval{color:#1a7a1a;}
+#view-civisitreview .civr-stat.civr-red .civr-sval, #view-eileenvisitreview .civr-stat.civr-red .civr-sval, #view-highwayreview .civr-stat.civr-red .civr-sval, #view-repprogram .civr-stat.civr-red .civr-sval, #view-reviewersummary .civr-stat.civr-red .civr-sval, #view-extravisitreview .civr-stat.civr-red .civr-sval{color:#b03020;}
+#view-civisitreview .civr-stat.civr-blue .civr-sval, #view-eileenvisitreview .civr-stat.civr-blue .civr-sval, #view-highwayreview .civr-stat.civr-blue .civr-sval, #view-repprogram .civr-stat.civr-blue .civr-sval, #view-reviewersummary .civr-stat.civr-blue .civr-sval, #view-extravisitreview .civr-stat.civr-blue .civr-sval{color:#1a5fa0;}
+#view-civisitreview .civr-stat.civr-amber .civr-sval, #view-eileenvisitreview .civr-stat.civr-amber .civr-sval, #view-highwayreview .civr-stat.civr-amber .civr-sval, #view-repprogram .civr-stat.civr-amber .civr-sval, #view-reviewersummary .civr-stat.civr-amber .civr-sval, #view-extravisitreview .civr-stat.civr-amber .civr-sval{color:#8a5000;}
+#view-civisitreview .civr-filters, #view-eileenvisitreview .civr-filters, #view-highwayreview .civr-filters, #view-repprogram .civr-filters, #view-reviewersummary .civr-filters, #view-extravisitreview .civr-filters{background:#fff;border-bottom:1px solid #e0ddd6;padding:10px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+#view-civisitreview .civr-filters label, #view-eileenvisitreview .civr-filters label, #view-highwayreview .civr-filters label, #view-repprogram .civr-filters label, #view-reviewersummary .civr-filters label, #view-extravisitreview .civr-filters label{font-size:12px;color:#666;font-weight:500;}
+#view-civisitreview .civr-select, #view-eileenvisitreview .civr-select, #view-highwayreview .civr-select, #view-repprogram .civr-select, #view-reviewersummary .civr-select, #view-extravisitreview .civr-select{font-size:12px;padding:5px 8px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a18;cursor:pointer;}
+#view-civisitreview .civr-reset, #view-eileenvisitreview .civr-reset, #view-highwayreview .civr-reset, #view-repprogram .civr-reset, #view-reviewersummary .civr-reset, #view-extravisitreview .civr-reset{font-size:12px;color:#1a5fa0;cursor:pointer;margin-left:4px;}
+#view-civisitreview .civr-reset:hover, #view-eileenvisitreview .civr-reset:hover, #view-highwayreview .civr-reset:hover, #view-repprogram .civr-reset:hover, #view-reviewersummary .civr-reset:hover, #view-extravisitreview .civr-reset:hover{text-decoration:underline;}
+#view-civisitreview .civdate-filter-wrap, #view-eileenvisitreview .civdate-filter-wrap, #view-highwayreview .civdate-filter-wrap, #view-repprogram .civdate-filter-wrap, #view-reviewersummary .civdate-filter-wrap, #view-extravisitreview .civdate-filter-wrap{position:relative;display:inline-flex;align-items:center;gap:6px;}
+#view-civisitreview .civdate-display, #view-eileenvisitreview .civdate-display, #view-highwayreview .civdate-display, #view-repprogram .civdate-display, #view-reviewersummary .civdate-display, #view-extravisitreview .civdate-display{font-size:12px;color:#1a5fa0;font-weight:600;background:#e3f0ff;padding:3px 8px;border-radius:6px;white-space:nowrap;}
+#view-civisitreview .civdate-picker, #view-eileenvisitreview .civdate-picker, #view-highwayreview .civdate-picker, #view-repprogram .civdate-picker, #view-reviewersummary .civdate-picker, #view-extravisitreview .civdate-picker{position:absolute;top:calc(100% + 6px);left:0;z-index:50;background:#fff;border:1px solid #e0ddd6;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,0.15);padding:12px;width:230px;}
+#view-civisitreview .civdate-picker-header, #view-eileenvisitreview .civdate-picker-header, #view-highwayreview .civdate-picker-header, #view-repprogram .civdate-picker-header, #view-reviewersummary .civdate-picker-header, #view-extravisitreview .civdate-picker-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+#view-civisitreview .civdate-month-label, #view-eileenvisitreview .civdate-month-label, #view-highwayreview .civdate-month-label, #view-repprogram .civdate-month-label, #view-reviewersummary .civdate-month-label, #view-extravisitreview .civdate-month-label{font-size:13px;font-weight:600;color:#1a1a18;}
+#view-civisitreview .civdate-nav, #view-eileenvisitreview .civdate-nav, #view-highwayreview .civdate-nav, #view-repprogram .civdate-nav, #view-reviewersummary .civdate-nav, #view-extravisitreview .civdate-nav{cursor:pointer;font-size:15px;color:#1a5fa0;padding:2px 8px;border-radius:4px;user-select:none;}
+#view-civisitreview .civdate-nav:hover, #view-eileenvisitreview .civdate-nav:hover, #view-highwayreview .civdate-nav:hover, #view-repprogram .civdate-nav:hover, #view-reviewersummary .civdate-nav:hover, #view-extravisitreview .civdate-nav:hover{background:#f0f0ee;}
+#view-civisitreview .civdate-grid, #view-eileenvisitreview .civdate-grid, #view-highwayreview .civdate-grid, #view-repprogram .civdate-grid, #view-reviewersummary .civdate-grid, #view-extravisitreview .civdate-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;margin-bottom:2px;}
+#view-civisitreview .civdate-dow, #view-eileenvisitreview .civdate-dow, #view-highwayreview .civdate-dow, #view-repprogram .civdate-dow, #view-reviewersummary .civdate-dow, #view-extravisitreview .civdate-dow{font-size:10px;color:#999;text-transform:uppercase;font-weight:600;text-align:center;}
+#view-civisitreview .civdate-cell, #view-eileenvisitreview .civdate-cell, #view-highwayreview .civdate-cell, #view-repprogram .civdate-cell, #view-reviewersummary .civdate-cell, #view-extravisitreview .civdate-cell{font-size:12px;text-align:center;padding:5px 0;border-radius:6px;cursor:pointer;color:#1a1a18;}
+#view-civisitreview .civdate-cell:hover, #view-eileenvisitreview .civdate-cell:hover, #view-highwayreview .civdate-cell:hover, #view-repprogram .civdate-cell:hover, #view-reviewersummary .civdate-cell:hover, #view-extravisitreview .civdate-cell:hover{background:#f0f0ee;}
+#view-civisitreview .civdate-cell.civdate-blank, #view-eileenvisitreview .civdate-cell.civdate-blank, #view-highwayreview .civdate-cell.civdate-blank, #view-repprogram .civdate-cell.civdate-blank, #view-reviewersummary .civdate-cell.civdate-blank, #view-extravisitreview .civdate-cell.civdate-blank{cursor:default;}
+#view-civisitreview .civdate-cell.civdate-blank:hover, #view-eileenvisitreview .civdate-cell.civdate-blank:hover, #view-highwayreview .civdate-cell.civdate-blank:hover, #view-repprogram .civdate-cell.civdate-blank:hover, #view-reviewersummary .civdate-cell.civdate-blank:hover, #view-extravisitreview .civdate-cell.civdate-blank:hover{background:none;}
+#view-civisitreview .civdate-cell.civdate-in-range, #view-eileenvisitreview .civdate-cell.civdate-in-range, #view-highwayreview .civdate-cell.civdate-in-range, #view-repprogram .civdate-cell.civdate-in-range, #view-reviewersummary .civdate-cell.civdate-in-range, #view-extravisitreview .civdate-cell.civdate-in-range{background:#e3f0ff;border-radius:0;}
+#view-civisitreview .civdate-cell.civdate-range-start, #view-eileenvisitreview .civdate-cell.civdate-range-start, #view-highwayreview .civdate-cell.civdate-range-start, #view-repprogram .civdate-cell.civdate-range-start, #view-reviewersummary .civdate-cell.civdate-range-start,
+#view-civisitreview .civdate-cell.civdate-range-end, #view-eileenvisitreview .civdate-cell.civdate-range-end, #view-highwayreview .civdate-cell.civdate-range-end, #view-repprogram .civdate-cell.civdate-range-end, #view-reviewersummary .civdate-cell.civdate-range-end, #view-extravisitreview .civdate-cell.civdate-range-end{background:#1a5fa0;color:#fff;font-weight:600;}
 /* Date picker additions (2026-11-11): month picker, month/year jump lists, clickable range chip. Shared by the four Visit Review tabs.
    The range-start highlight is global now: the old rule listed every tab except Extra, so on Extra the first date you clicked showed no highlight. */
 .civdate-cell.civdate-range-start,.civdate-cell.civdate-range-end{background:#1a5fa0 !important;color:#fff !important;font-weight:600;}
@@ -1329,34 +1329,40 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
   #view-eileenvisitreview .civr-badges{flex-wrap:wrap;}
   #view-eileenvisitreview .civr-pager{flex-wrap:wrap;gap:8px;}
 }
-#view-civisitreview .civdate-picker-footer, #view-eileenvisitreview .civdate-picker-footer, #view-highwayreview .civdate-picker-footer, #view-reviewersummary .civdate-picker-footer, #view-extravisitreview .civdate-picker-footer{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
-#view-civisitreview .civdate-range-label, #view-eileenvisitreview .civdate-range-label, #view-highwayreview .civdate-range-label, #view-reviewersummary .civdate-range-label, #view-extravisitreview .civdate-range-label{font-size:11px;color:#666;}
-#view-civisitreview .civr-bulk-bar, #view-eileenvisitreview .civr-bulk-bar, #view-highwayreview .civr-bulk-bar, #view-reviewersummary .civr-bulk-bar, #view-extravisitreview .civr-bulk-bar{background:#fff8e8;border-bottom:1px solid #e8d080;padding:8px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-#view-civisitreview .civr-bulk-count, #view-eileenvisitreview .civr-bulk-count, #view-highwayreview .civr-bulk-count, #view-reviewersummary .civr-bulk-count, #view-extravisitreview .civr-bulk-count{font-size:13px;color:#666;}
-#view-civisitreview .civr-bulk-btn, #view-eileenvisitreview .civr-bulk-btn, #view-highwayreview .civr-bulk-btn, #view-reviewersummary .civr-bulk-btn, #view-extravisitreview .civr-bulk-btn{font-size:12px;padding:6px 14px;border-radius:6px;border:1px solid;cursor:pointer;font-weight:600;}
-#view-civisitreview .civr-bulk-no, #view-eileenvisitreview .civr-bulk-no, #view-highwayreview .civr-bulk-no, #view-reviewersummary .civr-bulk-no, #view-extravisitreview .civr-bulk-no{border-color:#c03020;background:#fdecea;color:#8a1010;}
-#view-civisitreview .civr-bulk-yes, #view-eileenvisitreview .civr-bulk-yes, #view-highwayreview .civr-bulk-yes, #view-reviewersummary .civr-bulk-yes, #view-extravisitreview .civr-bulk-yes{border-color:#2a7a2a;background:#e6f5e6;color:#1a5a1a;}
-#view-civisitreview .civr-bulk-submit, #view-eileenvisitreview .civr-bulk-submit, #view-highwayreview .civr-bulk-submit, #view-reviewersummary .civr-bulk-submit, #view-extravisitreview .civr-bulk-submit{border-color:#1a5fa0;background:#e3f0ff;color:#1a4a80;}
-#view-civisitreview .civr-bulk-msg, #view-eileenvisitreview .civr-bulk-msg, #view-highwayreview .civr-bulk-msg, #view-reviewersummary .civr-bulk-msg, #view-extravisitreview .civr-bulk-msg{font-size:12px;color:#2a7a2a;font-weight:600;}
-#view-civisitreview .civr-main, #view-eileenvisitreview .civr-main, #view-highwayreview .civr-main, #view-reviewersummary .civr-main, #view-extravisitreview .civr-main{max-width:1000px;width:100%;margin:0 auto;padding:16px;}
+#view-civisitreview .civdate-picker-footer, #view-eileenvisitreview .civdate-picker-footer, #view-highwayreview .civdate-picker-footer, #view-repprogram .civdate-picker-footer, #view-reviewersummary .civdate-picker-footer, #view-extravisitreview .civdate-picker-footer{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+#view-civisitreview .civdate-range-label, #view-eileenvisitreview .civdate-range-label, #view-highwayreview .civdate-range-label, #view-repprogram .civdate-range-label, #view-reviewersummary .civdate-range-label, #view-extravisitreview .civdate-range-label{font-size:11px;color:#666;}
+#view-civisitreview .civr-bulk-bar, #view-eileenvisitreview .civr-bulk-bar, #view-highwayreview .civr-bulk-bar, #view-repprogram .civr-bulk-bar, #view-reviewersummary .civr-bulk-bar, #view-extravisitreview .civr-bulk-bar{background:#fff8e8;border-bottom:1px solid #e8d080;padding:8px 24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+#view-civisitreview .civr-bulk-count, #view-eileenvisitreview .civr-bulk-count, #view-highwayreview .civr-bulk-count, #view-repprogram .civr-bulk-count, #view-reviewersummary .civr-bulk-count, #view-extravisitreview .civr-bulk-count{font-size:13px;color:#666;}
+#view-civisitreview .civr-bulk-btn, #view-eileenvisitreview .civr-bulk-btn, #view-highwayreview .civr-bulk-btn, #view-repprogram .civr-bulk-btn, #view-reviewersummary .civr-bulk-btn, #view-extravisitreview .civr-bulk-btn{font-size:12px;padding:6px 14px;border-radius:6px;border:1px solid;cursor:pointer;font-weight:600;}
+#view-civisitreview .civr-bulk-no, #view-eileenvisitreview .civr-bulk-no, #view-highwayreview .civr-bulk-no, #view-repprogram .civr-bulk-no, #view-reviewersummary .civr-bulk-no, #view-extravisitreview .civr-bulk-no{border-color:#c03020;background:#fdecea;color:#8a1010;}
+#view-civisitreview .civr-bulk-yes, #view-eileenvisitreview .civr-bulk-yes, #view-highwayreview .civr-bulk-yes, #view-repprogram .civr-bulk-yes, #view-reviewersummary .civr-bulk-yes, #view-extravisitreview .civr-bulk-yes{border-color:#2a7a2a;background:#e6f5e6;color:#1a5a1a;}
+#view-civisitreview .civr-bulk-submit, #view-eileenvisitreview .civr-bulk-submit, #view-highwayreview .civr-bulk-submit, #view-repprogram .civr-bulk-submit, #view-reviewersummary .civr-bulk-submit, #view-extravisitreview .civr-bulk-submit{border-color:#1a5fa0;background:#e3f0ff;color:#1a4a80;}
+#view-civisitreview .civr-bulk-msg, #view-eileenvisitreview .civr-bulk-msg, #view-highwayreview .civr-bulk-msg, #view-repprogram .civr-bulk-msg, #view-reviewersummary .civr-bulk-msg, #view-extravisitreview .civr-bulk-msg{font-size:12px;color:#2a7a2a;font-weight:600;}
+#view-civisitreview .civr-main, #view-eileenvisitreview .civr-main, #view-highwayreview .civr-main, #view-repprogram .civr-main, #view-reviewersummary .civr-main, #view-extravisitreview .civr-main{max-width:1000px;width:100%;margin:0 auto;padding:16px;}
 
-#view-civisitreview .civr-store-card, #view-eileenvisitreview .civr-store-card, #view-highwayreview .civr-store-card, #view-reviewersummary .civr-store-card, #view-extravisitreview .civr-store-card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:0;margin-bottom:12px;overflow:hidden;}
-#view-civisitreview .civr-store-card.civr-submitted, #view-eileenvisitreview .civr-store-card.civr-submitted, #view-highwayreview .civr-store-card.civr-submitted, #view-reviewersummary .civr-store-card.civr-submitted, #view-extravisitreview .civr-store-card.civr-submitted{border-left:4px solid #1a7a1a;}
-#view-civisitreview .civr-store-card.civr-submitted-flag, #view-eileenvisitreview .civr-store-card.civr-submitted-flag, #view-highwayreview .civr-store-card.civr-submitted-flag, #view-reviewersummary .civr-store-card.civr-submitted-flag, #view-extravisitreview .civr-store-card.civr-submitted-flag{border-left:4px solid #e08020;}
-#view-civisitreview .civr-card-head, #view-eileenvisitreview .civr-card-head, #view-highwayreview .civr-card-head, #view-reviewersummary .civr-card-head, #view-extravisitreview .civr-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 0;}
-#view-civisitreview .civr-card-title, #view-eileenvisitreview .civr-card-title, #view-highwayreview .civr-card-title, #view-reviewersummary .civr-card-title, #view-extravisitreview .civr-card-title{font-size:14px;font-weight:600;color:#1a1a18;}
-#view-civisitreview .civr-card-sub, #view-eileenvisitreview .civr-card-sub, #view-highwayreview .civr-card-sub, #view-reviewersummary .civr-card-sub, #view-extravisitreview .civr-card-sub{font-size:12px;color:#777;margin-top:2px;}
-#view-civisitreview .civr-badges, #view-eileenvisitreview .civr-badges, #view-highwayreview .civr-badges, #view-reviewersummary .civr-badges, #view-extravisitreview .civr-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;padding-bottom:10px;}
-#view-civisitreview .civr-badge, #view-eileenvisitreview .civr-badge, #view-highwayreview .civr-badge, #view-reviewersummary .civr-badge, #view-extravisitreview .civr-badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap;}
-#view-civisitreview .civr-b-strip-yes, #view-eileenvisitreview .civr-b-strip-yes, #view-highwayreview .civr-b-strip-yes, #view-reviewersummary .civr-b-strip-yes, #view-extravisitreview .civr-b-strip-yes{background:#ddeeff;color:#1a5fa0;border:1px solid #aaccee;}
-#view-civisitreview .civr-b-strip-no, #view-eileenvisitreview .civr-b-strip-no, #view-highwayreview .civr-b-strip-no, #view-reviewersummary .civr-b-strip-no, #view-extravisitreview .civr-b-strip-no{background:#fff3e0;color:#a06010;border:1px solid #e8c060;}
-#view-civisitreview .civr-b-oos, #view-eileenvisitreview .civr-b-oos, #view-highwayreview .civr-b-oos, #view-reviewersummary .civr-b-oos, #view-extravisitreview .civr-b-oos{background:#fdecea;color:#a02020;border:1px solid #eeb0b0;}
-#view-civisitreview .civr-b-ok, #view-eileenvisitreview .civr-b-ok, #view-highwayreview .civr-b-ok, #view-reviewersummary .civr-b-ok, #view-extravisitreview .civr-b-ok{background:#e8f5e8;color:#1a7a1a;border:1px solid #88cc88;}
-#view-civisitreview .civr-b-lock, #view-eileenvisitreview .civr-b-lock, #view-highwayreview .civr-b-lock, #view-reviewersummary .civr-b-lock, #view-extravisitreview .civr-b-lock{background:#e8f0e8;color:#1a6a1a;border:1px solid #88bb88;font-weight:600;}
-#view-civisitreview .civr-b-source-ci, #view-eileenvisitreview .civr-b-source-ci, #view-highwayreview .civr-b-source-ci, #view-reviewersummary .civr-b-source-ci, #view-extravisitreview .civr-b-source-ci{background:#eef0fb;color:#39409a;border:1px solid #c0c6ee;}
-#view-civisitreview .civr-b-source-pop, #view-eileenvisitreview .civr-b-source-pop, #view-highwayreview .civr-b-source-pop, #view-reviewersummary .civr-b-source-pop, #view-extravisitreview .civr-b-source-pop{background:#f5eefb;color:#7a3aa0;border:1px solid #d8bce8;}
-#view-civisitreview .civr-b-source-eileen, #view-eileenvisitreview .civr-b-source-eileen, #view-highwayreview .civr-b-source-eileen, #view-reviewersummary .civr-b-source-eileen, #view-extravisitreview .civr-b-source-eileen{background:#e6f7f2;color:#1a7a63;border:1px solid #a8e0cf;}
-#view-highwayreview .civr-b-source-hwy, #view-reviewersummary .civr-b-source-hwy{background:#e8f1fb;color:#1f5a99;border:1px solid #b3cdea;}
+#view-civisitreview .civr-store-card, #view-eileenvisitreview .civr-store-card, #view-highwayreview .civr-store-card, #view-repprogram .civr-store-card, #view-reviewersummary .civr-store-card, #view-extravisitreview .civr-store-card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:0;margin-bottom:12px;overflow:hidden;}
+#view-civisitreview .civr-store-card.civr-submitted, #view-eileenvisitreview .civr-store-card.civr-submitted, #view-highwayreview .civr-store-card.civr-submitted, #view-repprogram .civr-store-card.civr-submitted, #view-reviewersummary .civr-store-card.civr-submitted, #view-extravisitreview .civr-store-card.civr-submitted{border-left:4px solid #1a7a1a;}
+#view-civisitreview .civr-store-card.civr-submitted-flag, #view-eileenvisitreview .civr-store-card.civr-submitted-flag, #view-highwayreview .civr-store-card.civr-submitted-flag, #view-repprogram .civr-store-card.civr-submitted-flag, #view-reviewersummary .civr-store-card.civr-submitted-flag, #view-extravisitreview .civr-store-card.civr-submitted-flag{border-left:4px solid #e08020;}
+#view-civisitreview .civr-card-head, #view-eileenvisitreview .civr-card-head, #view-highwayreview .civr-card-head, #view-repprogram .civr-card-head, #view-reviewersummary .civr-card-head, #view-extravisitreview .civr-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:14px 16px 0;}
+#view-civisitreview .civr-card-title, #view-eileenvisitreview .civr-card-title, #view-highwayreview .civr-card-title, #view-repprogram .civr-card-title, #view-reviewersummary .civr-card-title, #view-extravisitreview .civr-card-title{font-size:14px;font-weight:600;color:#1a1a18;}
+#view-civisitreview .civr-card-sub, #view-eileenvisitreview .civr-card-sub, #view-highwayreview .civr-card-sub, #view-repprogram .civr-card-sub, #view-reviewersummary .civr-card-sub, #view-extravisitreview .civr-card-sub{font-size:12px;color:#777;margin-top:2px;}
+#view-civisitreview .civr-badges, #view-eileenvisitreview .civr-badges, #view-highwayreview .civr-badges, #view-repprogram .civr-badges, #view-reviewersummary .civr-badges, #view-extravisitreview .civr-badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px;padding-bottom:10px;}
+#view-civisitreview .civr-badge, #view-eileenvisitreview .civr-badge, #view-highwayreview .civr-badge, #view-repprogram .civr-badge, #view-reviewersummary .civr-badge, #view-extravisitreview .civr-badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;white-space:nowrap;}
+#view-civisitreview .civr-b-strip-yes, #view-eileenvisitreview .civr-b-strip-yes, #view-highwayreview .civr-b-strip-yes, #view-repprogram .civr-b-strip-yes, #view-reviewersummary .civr-b-strip-yes, #view-extravisitreview .civr-b-strip-yes{background:#ddeeff;color:#1a5fa0;border:1px solid #aaccee;}
+#view-civisitreview .civr-b-strip-no, #view-eileenvisitreview .civr-b-strip-no, #view-highwayreview .civr-b-strip-no, #view-repprogram .civr-b-strip-no, #view-reviewersummary .civr-b-strip-no, #view-extravisitreview .civr-b-strip-no{background:#fff3e0;color:#a06010;border:1px solid #e8c060;}
+#view-civisitreview .civr-b-oos, #view-eileenvisitreview .civr-b-oos, #view-highwayreview .civr-b-oos, #view-repprogram .civr-b-oos, #view-reviewersummary .civr-b-oos, #view-extravisitreview .civr-b-oos{background:#fdecea;color:#a02020;border:1px solid #eeb0b0;}
+#view-civisitreview .civr-b-ok, #view-eileenvisitreview .civr-b-ok, #view-highwayreview .civr-b-ok, #view-repprogram .civr-b-ok, #view-reviewersummary .civr-b-ok, #view-extravisitreview .civr-b-ok{background:#e8f5e8;color:#1a7a1a;border:1px solid #88cc88;}
+#view-civisitreview .civr-b-lock, #view-eileenvisitreview .civr-b-lock, #view-highwayreview .civr-b-lock, #view-repprogram .civr-b-lock, #view-reviewersummary .civr-b-lock, #view-extravisitreview .civr-b-lock{background:#e8f0e8;color:#1a6a1a;border:1px solid #88bb88;font-weight:600;}
+#view-civisitreview .civr-b-source-ci, #view-eileenvisitreview .civr-b-source-ci, #view-highwayreview .civr-b-source-ci, #view-repprogram .civr-b-source-ci, #view-reviewersummary .civr-b-source-ci, #view-extravisitreview .civr-b-source-ci{background:#eef0fb;color:#39409a;border:1px solid #c0c6ee;}
+#view-civisitreview .civr-b-source-pop, #view-eileenvisitreview .civr-b-source-pop, #view-highwayreview .civr-b-source-pop, #view-repprogram .civr-b-source-pop, #view-reviewersummary .civr-b-source-pop, #view-extravisitreview .civr-b-source-pop{background:#f5eefb;color:#7a3aa0;border:1px solid #d8bce8;}
+#view-civisitreview .civr-b-source-eileen, #view-eileenvisitreview .civr-b-source-eileen, #view-highwayreview .civr-b-source-eileen, #view-repprogram .civr-b-source-eileen, #view-reviewersummary .civr-b-source-eileen, #view-extravisitreview .civr-b-source-eileen{background:#e6f7f2;color:#1a7a63;border:1px solid #a8e0cf;}
+#view-highwayreview .civr-b-source-hwy,#view-repprogram .civr-b-source-hwy, #view-reviewersummary .civr-b-source-hwy{background:#e8f1fb;color:#1f5a99;border:1px solid #b3cdea;}
+/* Rep Program tab (2026-12-01) */
+#view-repprogram .civr-b-source-rep{background:#efe9fb;color:#5a3d99;border:1px solid #cfc0ee;}
+#view-repprogram .rpr-photo-note{font-size:11px;color:#777;padding:2px 24px 8px;}
+#view-repprogram .rpr-nophoto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;min-height:120px;font-size:11px;color:#888;text-align:center;}
+#view-repprogram .rpr-nophoto a{color:#1a5fa0;font-weight:600;}
+@media (max-width:760px){ #view-repprogram .civr-rep-grid{grid-template-columns:1fr;} #view-repprogram .rpr-photo-note{padding:2px 12px 8px;} }
 /* REVIEWER'S SUMMARY -- reuses the civr-* header / stats bar / filters styling above (twin selectors), plus its own table + bar-chart panel */
 #view-reviewersummary{background:#f5f4f0;}
 .rs-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;padding:16px 24px;align-items:start;}
@@ -1393,30 +1399,30 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
 .rs-recon th,.rs-recon td{padding:4px 14px;border-bottom:1px solid #eeede7;text-align:right;}
 .rs-recon th:first-child,.rs-recon td:first-child{text-align:left;}
 .rs-recon summary{cursor:pointer;color:#8a5000;font-weight:600;margin-top:4px;}
-#view-civisitreview .civr-b-source-eileen, #view-eileenvisitreview .civr-b-source-eileen, #view-highwayreview .civr-b-source-eileen, #view-reviewersummary .civr-b-source-eileen, #view-extravisitreview .civr-b-source-eileen{background:#e6f7f2;color:#1a7a63;border:1px solid #a8e0cf;}
-#view-civisitreview .civr-card-body, #view-eileenvisitreview .civr-card-body, #view-highwayreview .civr-card-body, #view-reviewersummary .civr-card-body, #view-extravisitreview .civr-card-body{padding:0 16px 14px;}
+#view-civisitreview .civr-b-source-eileen, #view-eileenvisitreview .civr-b-source-eileen, #view-highwayreview .civr-b-source-eileen, #view-repprogram .civr-b-source-eileen, #view-reviewersummary .civr-b-source-eileen, #view-extravisitreview .civr-b-source-eileen{background:#e6f7f2;color:#1a7a63;border:1px solid #a8e0cf;}
+#view-civisitreview .civr-card-body, #view-eileenvisitreview .civr-card-body, #view-highwayreview .civr-card-body, #view-repprogram .civr-card-body, #view-reviewersummary .civr-card-body, #view-extravisitreview .civr-card-body{padding:0 16px 14px;}
 
-#view-civisitreview .civr-rep-notes, #view-eileenvisitreview .civr-rep-notes, #view-highwayreview .civr-rep-notes, #view-reviewersummary .civr-rep-notes, #view-extravisitreview .civr-rep-notes{background:#fafaf8;border:1px solid #eae8df;border-radius:6px;padding:9px 12px;margin:8px 0;font-size:12px;}
-#view-civisitreview .civr-rep-notes-title, #view-eileenvisitreview .civr-rep-notes-title, #view-highwayreview .civr-rep-notes-title, #view-reviewersummary .civr-rep-notes-title, #view-extravisitreview .civr-rep-notes-title{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:7px;}
-#view-civisitreview .civr-rep-grid, #view-eileenvisitreview .civr-rep-grid, #view-highwayreview .civr-rep-grid, #view-reviewersummary .civr-rep-grid, #view-extravisitreview .civr-rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;}
-#view-civisitreview .civr-rep-row, #view-eileenvisitreview .civr-rep-row, #view-highwayreview .civr-rep-row, #view-reviewersummary .civr-rep-row, #view-extravisitreview .civr-rep-row{display:flex;gap:6px;padding:2px 0;align-items:baseline;}
-#view-civisitreview .civr-rep-key, #view-eileenvisitreview .civr-rep-key, #view-highwayreview .civr-rep-key, #view-reviewersummary .civr-rep-key, #view-extravisitreview .civr-rep-key{color:#999;flex-shrink:0;min-width:130px;font-size:11px;}
-#view-civisitreview .civr-rep-val, #view-eileenvisitreview .civr-rep-val, #view-highwayreview .civr-rep-val, #view-reviewersummary .civr-rep-val, #view-extravisitreview .civr-rep-val{color:#1a1a18;font-weight:500;font-size:12px;}
-#view-civisitreview .civr-rep-val.alert, #view-eileenvisitreview .civr-rep-val.alert, #view-highwayreview .civr-rep-val.alert, #view-reviewersummary .civr-rep-val.alert, #view-extravisitreview .civr-rep-val.alert{color:#a02020;}
-#view-civisitreview .civr-rep-val.good, #view-eileenvisitreview .civr-rep-val.good, #view-highwayreview .civr-rep-val.good, #view-reviewersummary .civr-rep-val.good, #view-extravisitreview .civr-rep-val.good{color:#1a7a1a;}
-#view-civisitreview .civr-rep-note-long, #view-eileenvisitreview .civr-rep-note-long, #view-highwayreview .civr-rep-note-long, #view-reviewersummary .civr-rep-note-long, #view-extravisitreview .civr-rep-note-long{margin-top:7px;padding:6px 8px;background:#f0efe8;border-radius:4px;color:#444;font-style:italic;border-left:3px solid #ccc;font-size:12px;line-height:1.5;}
-#view-civisitreview .civr-refusal-banner, #view-eileenvisitreview .civr-refusal-banner, #view-highwayreview .civr-refusal-banner, #view-reviewersummary .civr-refusal-banner, #view-extravisitreview .civr-refusal-banner{background:#fdecea;border:1px solid #eeb0b0;border-radius:6px;padding:8px 10px;}
-#view-civisitreview .civr-refusal-title, #view-eileenvisitreview .civr-refusal-title, #view-highwayreview .civr-refusal-title, #view-reviewersummary .civr-refusal-title, #view-extravisitreview .civr-refusal-title{display:block;color:#a02020;font-weight:700;font-size:12px;margin-bottom:5px;}
+#view-civisitreview .civr-rep-notes, #view-eileenvisitreview .civr-rep-notes, #view-highwayreview .civr-rep-notes, #view-repprogram .civr-rep-notes, #view-reviewersummary .civr-rep-notes, #view-extravisitreview .civr-rep-notes{background:#fafaf8;border:1px solid #eae8df;border-radius:6px;padding:9px 12px;margin:8px 0;font-size:12px;}
+#view-civisitreview .civr-rep-notes-title, #view-eileenvisitreview .civr-rep-notes-title, #view-highwayreview .civr-rep-notes-title, #view-repprogram .civr-rep-notes-title, #view-reviewersummary .civr-rep-notes-title, #view-extravisitreview .civr-rep-notes-title{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:7px;}
+#view-civisitreview .civr-rep-grid, #view-eileenvisitreview .civr-rep-grid, #view-highwayreview .civr-rep-grid, #view-repprogram .civr-rep-grid, #view-reviewersummary .civr-rep-grid, #view-extravisitreview .civr-rep-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px;}
+#view-civisitreview .civr-rep-row, #view-eileenvisitreview .civr-rep-row, #view-highwayreview .civr-rep-row, #view-repprogram .civr-rep-row, #view-reviewersummary .civr-rep-row, #view-extravisitreview .civr-rep-row{display:flex;gap:6px;padding:2px 0;align-items:baseline;}
+#view-civisitreview .civr-rep-key, #view-eileenvisitreview .civr-rep-key, #view-highwayreview .civr-rep-key, #view-repprogram .civr-rep-key, #view-reviewersummary .civr-rep-key, #view-extravisitreview .civr-rep-key{color:#999;flex-shrink:0;min-width:130px;font-size:11px;}
+#view-civisitreview .civr-rep-val, #view-eileenvisitreview .civr-rep-val, #view-highwayreview .civr-rep-val, #view-repprogram .civr-rep-val, #view-reviewersummary .civr-rep-val, #view-extravisitreview .civr-rep-val{color:#1a1a18;font-weight:500;font-size:12px;}
+#view-civisitreview .civr-rep-val.alert, #view-eileenvisitreview .civr-rep-val.alert, #view-highwayreview .civr-rep-val.alert, #view-repprogram .civr-rep-val.alert, #view-reviewersummary .civr-rep-val.alert, #view-extravisitreview .civr-rep-val.alert{color:#a02020;}
+#view-civisitreview .civr-rep-val.good, #view-eileenvisitreview .civr-rep-val.good, #view-highwayreview .civr-rep-val.good, #view-repprogram .civr-rep-val.good, #view-reviewersummary .civr-rep-val.good, #view-extravisitreview .civr-rep-val.good{color:#1a7a1a;}
+#view-civisitreview .civr-rep-note-long, #view-eileenvisitreview .civr-rep-note-long, #view-highwayreview .civr-rep-note-long, #view-repprogram .civr-rep-note-long, #view-reviewersummary .civr-rep-note-long, #view-extravisitreview .civr-rep-note-long{margin-top:7px;padding:6px 8px;background:#f0efe8;border-radius:4px;color:#444;font-style:italic;border-left:3px solid #ccc;font-size:12px;line-height:1.5;}
+#view-civisitreview .civr-refusal-banner, #view-eileenvisitreview .civr-refusal-banner, #view-highwayreview .civr-refusal-banner, #view-repprogram .civr-refusal-banner, #view-reviewersummary .civr-refusal-banner, #view-extravisitreview .civr-refusal-banner{background:#fdecea;border:1px solid #eeb0b0;border-radius:6px;padding:8px 10px;}
+#view-civisitreview .civr-refusal-title, #view-eileenvisitreview .civr-refusal-title, #view-highwayreview .civr-refusal-title, #view-repprogram .civr-refusal-title, #view-reviewersummary .civr-refusal-title, #view-extravisitreview .civr-refusal-title{display:block;color:#a02020;font-weight:700;font-size:12px;margin-bottom:5px;}
 
-#view-civisitreview .civr-photos-row, #view-eileenvisitreview .civr-photos-row, #view-highwayreview .civr-photos-row, #view-reviewersummary .civr-photos-row, #view-extravisitreview .civr-photos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px;}
-#view-civisitreview .civr-plabel, #view-eileenvisitreview .civr-plabel, #view-highwayreview .civr-plabel, #view-reviewersummary .civr-plabel, #view-extravisitreview .civr-plabel{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;}
-#view-civisitreview .civr-photo-wrap, #view-eileenvisitreview .civr-photo-wrap, #view-highwayreview .civr-photo-wrap, #view-reviewersummary .civr-photo-wrap, #view-extravisitreview .civr-photo-wrap{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid #e0ddd6;background:#f5f4f0;cursor:pointer;}
-#view-civisitreview .civr-photo-wrap img, #view-eileenvisitreview .civr-photo-wrap img, #view-highwayreview .civr-photo-wrap img, #view-reviewersummary .civr-photo-wrap img, #view-extravisitreview .civr-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
-#view-civisitreview .civr-photo-wrap img:hover, #view-eileenvisitreview .civr-photo-wrap img:hover, #view-highwayreview .civr-photo-wrap img:hover, #view-reviewersummary .civr-photo-wrap img:hover, #view-extravisitreview .civr-photo-wrap img:hover{opacity:0.88;}
-#view-civisitreview .civr-photo-hint, #view-eileenvisitreview .civr-photo-hint, #view-highwayreview .civr-photo-hint, #view-reviewersummary .civr-photo-hint, #view-extravisitreview .civr-photo-hint{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,0.45);color:#fff;font-size:9px;padding:2px 5px;border-radius:3px;pointer-events:none;}
-#view-civisitreview .civr-no-photo, #view-eileenvisitreview .civr-no-photo, #view-highwayreview .civr-no-photo, #view-reviewersummary .civr-no-photo, #view-extravisitreview .civr-no-photo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;color:#bbb;}
-#view-civisitreview .civr-view-all, #view-eileenvisitreview .civr-view-all, #view-highwayreview .civr-view-all, #view-reviewersummary .civr-view-all, #view-extravisitreview .civr-view-all{font-size:11px;color:#4a90d0;cursor:pointer;display:inline-block;margin-bottom:8px;}
-#view-civisitreview .civr-view-all:hover, #view-eileenvisitreview .civr-view-all:hover, #view-highwayreview .civr-view-all:hover, #view-reviewersummary .civr-view-all:hover, #view-extravisitreview .civr-view-all:hover{text-decoration:underline;}
+#view-civisitreview .civr-photos-row, #view-eileenvisitreview .civr-photos-row, #view-highwayreview .civr-photos-row, #view-repprogram .civr-photos-row, #view-reviewersummary .civr-photos-row, #view-extravisitreview .civr-photos-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 8px;}
+#view-civisitreview .civr-plabel, #view-eileenvisitreview .civr-plabel, #view-highwayreview .civr-plabel, #view-repprogram .civr-plabel, #view-reviewersummary .civr-plabel, #view-extravisitreview .civr-plabel{font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px;}
+#view-civisitreview .civr-photo-wrap, #view-eileenvisitreview .civr-photo-wrap, #view-highwayreview .civr-photo-wrap, #view-repprogram .civr-photo-wrap, #view-reviewersummary .civr-photo-wrap, #view-extravisitreview .civr-photo-wrap{position:relative;aspect-ratio:4/3;border-radius:6px;overflow:hidden;border:1px solid #e0ddd6;background:#f5f4f0;cursor:pointer;}
+#view-civisitreview .civr-photo-wrap img, #view-eileenvisitreview .civr-photo-wrap img, #view-highwayreview .civr-photo-wrap img, #view-repprogram .civr-photo-wrap img, #view-reviewersummary .civr-photo-wrap img, #view-extravisitreview .civr-photo-wrap img{width:100%;height:100%;object-fit:cover;display:block;}
+#view-civisitreview .civr-photo-wrap img:hover, #view-eileenvisitreview .civr-photo-wrap img:hover, #view-highwayreview .civr-photo-wrap img:hover, #view-repprogram .civr-photo-wrap img:hover, #view-reviewersummary .civr-photo-wrap img:hover, #view-extravisitreview .civr-photo-wrap img:hover{opacity:0.88;}
+#view-civisitreview .civr-photo-hint, #view-eileenvisitreview .civr-photo-hint, #view-highwayreview .civr-photo-hint, #view-repprogram .civr-photo-hint, #view-reviewersummary .civr-photo-hint, #view-extravisitreview .civr-photo-hint{position:absolute;bottom:4px;right:4px;background:rgba(0,0,0,0.45);color:#fff;font-size:9px;padding:2px 5px;border-radius:3px;pointer-events:none;}
+#view-civisitreview .civr-no-photo, #view-eileenvisitreview .civr-no-photo, #view-highwayreview .civr-no-photo, #view-repprogram .civr-no-photo, #view-reviewersummary .civr-no-photo, #view-extravisitreview .civr-no-photo{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:11px;color:#bbb;}
+#view-civisitreview .civr-view-all, #view-eileenvisitreview .civr-view-all, #view-highwayreview .civr-view-all, #view-repprogram .civr-view-all, #view-reviewersummary .civr-view-all, #view-extravisitreview .civr-view-all{font-size:11px;color:#4a90d0;cursor:pointer;display:inline-block;margin-bottom:8px;}
+#view-civisitreview .civr-view-all:hover, #view-eileenvisitreview .civr-view-all:hover, #view-highwayreview .civr-view-all:hover, #view-repprogram .civr-view-all:hover, #view-reviewersummary .civr-view-all:hover, #view-extravisitreview .civr-view-all:hover{text-decoration:underline;}
 /* Before / After photo labels (CI Visit Review cards whose visit has photo categories) */
 #view-civisitreview .civr-plabel.civr-pl-b, #view-reviewersummary .civr-plabel.civr-pl-b{color:#b7791f;}
 #view-civisitreview .civr-plabel.civr-pl-a, #view-reviewersummary .civr-plabel.civr-pl-a{color:#2f855a;}
@@ -1462,62 +1468,62 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
   .ciba-lbl{white-space:normal;}
 }
 
-#view-civisitreview .civr-verdict-bar, #view-eileenvisitreview .civr-verdict-bar, #view-highwayreview .civr-verdict-bar, #view-reviewersummary .civr-verdict-bar, #view-extravisitreview .civr-verdict-bar{border-top:1px solid #eae8df;background:#fafaf8;padding:12px 16px;display:flex;align-items:center;gap:0;flex-wrap:wrap;}
-#view-civisitreview .civr-vq, #view-eileenvisitreview .civr-vq, #view-highwayreview .civr-vq, #view-reviewersummary .civr-vq, #view-extravisitreview .civr-vq{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px;padding-right:12px;border-right:1px solid #e0ddd6;}
-#view-civisitreview .civr-vq:last-of-type, #view-eileenvisitreview .civr-vq:last-of-type, #view-highwayreview .civr-vq:last-of-type, #view-reviewersummary .civr-vq:last-of-type, #view-extravisitreview .civr-vq:last-of-type{border-right:none;padding-right:0;padding-left:12px;}
-#view-civisitreview .civr-vq-label, #view-eileenvisitreview .civr-vq-label, #view-highwayreview .civr-vq-label, #view-reviewersummary .civr-vq-label, #view-extravisitreview .civr-vq-label{font-size:11px;font-weight:600;color:#666;margin-bottom:4px;}
-#view-civisitreview .civr-vq-pre, #view-eileenvisitreview .civr-vq-pre, #view-highwayreview .civr-vq-pre, #view-reviewersummary .civr-vq-pre, #view-extravisitreview .civr-vq-pre{font-size:10px;color:#aaa;margin-bottom:2px;}
-#view-civisitreview .civr-tri-btn, #view-eileenvisitreview .civr-tri-btn, #view-highwayreview .civr-tri-btn, #view-reviewersummary .civr-tri-btn, #view-extravisitreview .civr-tri-btn{display:flex;gap:3px;}
-#view-civisitreview .civr-tbtn, #view-eileenvisitreview .civr-tbtn, #view-highwayreview .civr-tbtn, #view-reviewersummary .civr-tbtn, #view-extravisitreview .civr-tbtn{font-size:12px;padding:6px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;color:#555;cursor:pointer;font-weight:500;transition:all 0.12s;white-space:nowrap;}
-#view-civisitreview .civr-tbtn:hover, #view-eileenvisitreview .civr-tbtn:hover, #view-highwayreview .civr-tbtn:hover, #view-reviewersummary .civr-tbtn:hover, #view-extravisitreview .civr-tbtn:hover{background:#f0efe8;border-color:#bbb;}
-#view-civisitreview .civr-tbtn.civr-on-yes, #view-eileenvisitreview .civr-tbtn.civr-on-yes, #view-highwayreview .civr-tbtn.civr-on-yes, #view-reviewersummary .civr-tbtn.civr-on-yes, #view-extravisitreview .civr-tbtn.civr-on-yes{background:#e0f0e0;border-color:#2a7a2a;color:#1a5a1a;font-weight:700;}
-#view-civisitreview .civr-tbtn.civr-on-no, #view-eileenvisitreview .civr-tbtn.civr-on-no, #view-highwayreview .civr-tbtn.civr-on-no, #view-reviewersummary .civr-tbtn.civr-on-no, #view-extravisitreview .civr-tbtn.civr-on-no{background:#fdecea;border-color:#b03020;color:#801010;font-weight:700;}
-#view-civisitreview .civr-tbtn.civr-on-na, #view-eileenvisitreview .civr-tbtn.civr-on-na, #view-highwayreview .civr-tbtn.civr-on-na, #view-reviewersummary .civr-tbtn.civr-on-na, #view-extravisitreview .civr-tbtn.civr-on-na{background:#eee;border-color:#888;color:#555;font-weight:700;}
-#view-civisitreview .civr-velocity-box, #view-eileenvisitreview .civr-velocity-box, #view-highwayreview .civr-velocity-box, #view-reviewersummary .civr-velocity-box, #view-extravisitreview .civr-velocity-box{
+#view-civisitreview .civr-verdict-bar, #view-eileenvisitreview .civr-verdict-bar, #view-highwayreview .civr-verdict-bar, #view-repprogram .civr-verdict-bar, #view-reviewersummary .civr-verdict-bar, #view-extravisitreview .civr-verdict-bar{border-top:1px solid #eae8df;background:#fafaf8;padding:12px 16px;display:flex;align-items:center;gap:0;flex-wrap:wrap;}
+#view-civisitreview .civr-vq, #view-eileenvisitreview .civr-vq, #view-highwayreview .civr-vq, #view-repprogram .civr-vq, #view-reviewersummary .civr-vq, #view-extravisitreview .civr-vq{display:flex;flex-direction:column;gap:4px;flex:1;min-width:160px;padding-right:12px;border-right:1px solid #e0ddd6;}
+#view-civisitreview .civr-vq:last-of-type, #view-eileenvisitreview .civr-vq:last-of-type, #view-highwayreview .civr-vq:last-of-type, #view-repprogram .civr-vq:last-of-type, #view-reviewersummary .civr-vq:last-of-type, #view-extravisitreview .civr-vq:last-of-type{border-right:none;padding-right:0;padding-left:12px;}
+#view-civisitreview .civr-vq-label, #view-eileenvisitreview .civr-vq-label, #view-highwayreview .civr-vq-label, #view-repprogram .civr-vq-label, #view-reviewersummary .civr-vq-label, #view-extravisitreview .civr-vq-label{font-size:11px;font-weight:600;color:#666;margin-bottom:4px;}
+#view-civisitreview .civr-vq-pre, #view-eileenvisitreview .civr-vq-pre, #view-highwayreview .civr-vq-pre, #view-repprogram .civr-vq-pre, #view-reviewersummary .civr-vq-pre, #view-extravisitreview .civr-vq-pre{font-size:10px;color:#aaa;margin-bottom:2px;}
+#view-civisitreview .civr-tri-btn, #view-eileenvisitreview .civr-tri-btn, #view-highwayreview .civr-tri-btn, #view-repprogram .civr-tri-btn, #view-reviewersummary .civr-tri-btn, #view-extravisitreview .civr-tri-btn{display:flex;gap:3px;}
+#view-civisitreview .civr-tbtn, #view-eileenvisitreview .civr-tbtn, #view-highwayreview .civr-tbtn, #view-repprogram .civr-tbtn, #view-reviewersummary .civr-tbtn, #view-extravisitreview .civr-tbtn{font-size:12px;padding:6px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;color:#555;cursor:pointer;font-weight:500;transition:all 0.12s;white-space:nowrap;}
+#view-civisitreview .civr-tbtn:hover, #view-eileenvisitreview .civr-tbtn:hover, #view-highwayreview .civr-tbtn:hover, #view-repprogram .civr-tbtn:hover, #view-reviewersummary .civr-tbtn:hover, #view-extravisitreview .civr-tbtn:hover{background:#f0efe8;border-color:#bbb;}
+#view-civisitreview .civr-tbtn.civr-on-yes, #view-eileenvisitreview .civr-tbtn.civr-on-yes, #view-highwayreview .civr-tbtn.civr-on-yes, #view-repprogram .civr-tbtn.civr-on-yes, #view-reviewersummary .civr-tbtn.civr-on-yes, #view-extravisitreview .civr-tbtn.civr-on-yes{background:#e0f0e0;border-color:#2a7a2a;color:#1a5a1a;font-weight:700;}
+#view-civisitreview .civr-tbtn.civr-on-no, #view-eileenvisitreview .civr-tbtn.civr-on-no, #view-highwayreview .civr-tbtn.civr-on-no, #view-repprogram .civr-tbtn.civr-on-no, #view-reviewersummary .civr-tbtn.civr-on-no, #view-extravisitreview .civr-tbtn.civr-on-no{background:#fdecea;border-color:#b03020;color:#801010;font-weight:700;}
+#view-civisitreview .civr-tbtn.civr-on-na, #view-eileenvisitreview .civr-tbtn.civr-on-na, #view-highwayreview .civr-tbtn.civr-on-na, #view-repprogram .civr-tbtn.civr-on-na, #view-reviewersummary .civr-tbtn.civr-on-na, #view-extravisitreview .civr-tbtn.civr-on-na{background:#eee;border-color:#888;color:#555;font-weight:700;}
+#view-civisitreview .civr-velocity-box, #view-eileenvisitreview .civr-velocity-box, #view-highwayreview .civr-velocity-box, #view-repprogram .civr-velocity-box, #view-reviewersummary .civr-velocity-box, #view-extravisitreview .civr-velocity-box{
   display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
   background:#f5f3ee;border:1px solid #e0ddd6;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:12px;
 }
-#view-civisitreview .civr-velocity-label, #view-eileenvisitreview .civr-velocity-label, #view-highwayreview .civr-velocity-label, #view-reviewersummary .civr-velocity-label, #view-extravisitreview .civr-velocity-label{color:#666;font-weight:600;}
-#view-civisitreview .civr-velocity-period, #view-eileenvisitreview .civr-velocity-period, #view-highwayreview .civr-velocity-period, #view-reviewersummary .civr-velocity-period, #view-extravisitreview .civr-velocity-period{font-weight:400;color:#999;}
-#view-civisitreview .civr-velocity-val, #view-eileenvisitreview .civr-velocity-val, #view-highwayreview .civr-velocity-val, #view-reviewersummary .civr-velocity-val, #view-extravisitreview .civr-velocity-val{font-family:'IBM Plex Mono',monospace;font-weight:700;color:#333;}
-#view-civisitreview .civr-sku-box, #view-eileenvisitreview .civr-sku-box, #view-highwayreview .civr-sku-box, #view-reviewersummary .civr-sku-box, #view-extravisitreview .civr-sku-box{background:#f5f3ee;border:1px solid #e0ddd6;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:12px;}
-#view-civisitreview .civr-sku-title, #view-eileenvisitreview .civr-sku-title, #view-highwayreview .civr-sku-title, #view-reviewersummary .civr-sku-title, #view-extravisitreview .civr-sku-title{color:#666;font-weight:600;margin-bottom:6px;}
-#view-civisitreview .civr-sku-sub, #view-eileenvisitreview .civr-sku-sub, #view-highwayreview .civr-sku-sub, #view-reviewersummary .civr-sku-sub, #view-extravisitreview .civr-sku-sub{font-weight:400;color:#999;}
-#view-civisitreview .civr-sku-empty, #view-eileenvisitreview .civr-sku-empty, #view-highwayreview .civr-sku-empty, #view-reviewersummary .civr-sku-empty, #view-extravisitreview .civr-sku-empty{color:#999;font-style:italic;}
-#view-civisitreview .civr-sku-table, #view-eileenvisitreview .civr-sku-table, #view-highwayreview .civr-sku-table, #view-reviewersummary .civr-sku-table, #view-extravisitreview .civr-sku-table{width:100%;border-collapse:collapse;}
-#view-civisitreview .civr-sku-table th, #view-eileenvisitreview .civr-sku-table th, #view-highwayreview .civr-sku-table th, #view-reviewersummary .civr-sku-table th, #view-extravisitreview .civr-sku-table th{text-align:left;font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.05em;padding:3px 6px;border-bottom:1px solid #e0ddd6;}
-#view-civisitreview .civr-sku-table td, #view-eileenvisitreview .civr-sku-table td, #view-highwayreview .civr-sku-table td, #view-reviewersummary .civr-sku-table td, #view-extravisitreview .civr-sku-table td{padding:3px 6px;border-bottom:1px solid #ece9e0;color:#333;}
-#view-civisitreview .civr-sku-num, #view-eileenvisitreview .civr-sku-num, #view-highwayreview .civr-sku-num, #view-reviewersummary .civr-sku-num, #view-extravisitreview .civr-sku-num{font-family:'IBM Plex Mono',monospace;font-weight:700;text-align:right;}
-#view-eileenvisitreview .civr-present-count, #view-highwayreview .civr-present-count, #view-reviewersummary .civr-present-count, #view-extravisitreview .civr-present-count{display:flex;align-items:center;gap:6px;}
-#view-eileenvisitreview .civr-sku-count-input, #view-highwayreview .civr-sku-count-input, #view-reviewersummary .civr-sku-count-input, #view-extravisitreview .civr-sku-count-input{max-width:70px;}
-#view-eileenvisitreview .civr-sku-others, #view-highwayreview .civr-sku-others, #view-reviewersummary .civr-sku-others, #view-extravisitreview .civr-sku-others{margin-top:8px;padding-top:8px;border-top:1px dashed #e0ddd6;}
-#view-eileenvisitreview .civr-sku-others-label, #view-highwayreview .civr-sku-others-label, #view-reviewersummary .civr-sku-others-label, #view-extravisitreview .civr-sku-others-label{color:#666;font-weight:600;margin-bottom:4px;font-size:11px;}
-#view-eileenvisitreview .civr-sku-others-detail, #view-highwayreview .civr-sku-others-detail, #view-reviewersummary .civr-sku-others-detail, #view-extravisitreview .civr-sku-others-detail{width:100%;max-width:none;margin-top:4px;}
-#view-civisitreview .civr-sku-totals, #view-eileenvisitreview .civr-sku-totals, #view-highwayreview .civr-sku-totals, #view-reviewersummary .civr-sku-totals, #view-extravisitreview .civr-sku-totals{margin-top:6px;color:#666;font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:11px;}
-#view-civisitreview .civr-submit-col, #view-eileenvisitreview .civr-submit-col, #view-highwayreview .civr-submit-col, #view-reviewersummary .civr-submit-col, #view-extravisitreview .civr-submit-col{padding-left:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;}
-#view-civisitreview .civr-submit-btn, #view-eileenvisitreview .civr-submit-btn, #view-highwayreview .civr-submit-btn, #view-reviewersummary .civr-submit-btn, #view-extravisitreview .civr-submit-btn{font-size:13px;padding:8px 20px;border-radius:7px;border:none;background:#1a5fa0;color:#fff;cursor:pointer;font-weight:600;white-space:nowrap;}
-#view-civisitreview .civr-submit-btn:hover, #view-eileenvisitreview .civr-submit-btn:hover, #view-highwayreview .civr-submit-btn:hover, #view-reviewersummary .civr-submit-btn:hover, #view-extravisitreview .civr-submit-btn:hover{background:#144d88;}
-#view-civisitreview .civr-submit-btn.civr-submit-done, #view-eileenvisitreview .civr-submit-btn.civr-submit-done, #view-highwayreview .civr-submit-btn.civr-submit-done, #view-reviewersummary .civr-submit-btn.civr-submit-done, #view-extravisitreview .civr-submit-btn.civr-submit-done{background:#2a7a2a;cursor:default;}
-#view-civisitreview .civr-flag-btn, #view-eileenvisitreview .civr-flag-btn, #view-highwayreview .civr-flag-btn, #view-reviewersummary .civr-flag-btn, #view-extravisitreview .civr-flag-btn{font-size:11px;padding:5px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;color:#888;cursor:pointer;}
-#view-civisitreview .civr-flag-btn:hover, #view-eileenvisitreview .civr-flag-btn:hover, #view-highwayreview .civr-flag-btn:hover, #view-reviewersummary .civr-flag-btn:hover, #view-extravisitreview .civr-flag-btn:hover{background:#fff8e0;border-color:#e0a020;color:#8a5000;}
-#view-civisitreview .civr-flag-btn.civr-flagged, #view-eileenvisitreview .civr-flag-btn.civr-flagged, #view-highwayreview .civr-flag-btn.civr-flagged, #view-reviewersummary .civr-flag-btn.civr-flagged, #view-extravisitreview .civr-flag-btn.civr-flagged{background:#fff3e0;border-color:#e0a020;color:#8a5000;font-weight:600;}
+#view-civisitreview .civr-velocity-label, #view-eileenvisitreview .civr-velocity-label, #view-highwayreview .civr-velocity-label, #view-repprogram .civr-velocity-label, #view-reviewersummary .civr-velocity-label, #view-extravisitreview .civr-velocity-label{color:#666;font-weight:600;}
+#view-civisitreview .civr-velocity-period, #view-eileenvisitreview .civr-velocity-period, #view-highwayreview .civr-velocity-period, #view-repprogram .civr-velocity-period, #view-reviewersummary .civr-velocity-period, #view-extravisitreview .civr-velocity-period{font-weight:400;color:#999;}
+#view-civisitreview .civr-velocity-val, #view-eileenvisitreview .civr-velocity-val, #view-highwayreview .civr-velocity-val, #view-repprogram .civr-velocity-val, #view-reviewersummary .civr-velocity-val, #view-extravisitreview .civr-velocity-val{font-family:'IBM Plex Mono',monospace;font-weight:700;color:#333;}
+#view-civisitreview .civr-sku-box, #view-eileenvisitreview .civr-sku-box, #view-highwayreview .civr-sku-box, #view-repprogram .civr-sku-box, #view-reviewersummary .civr-sku-box, #view-extravisitreview .civr-sku-box{background:#f5f3ee;border:1px solid #e0ddd6;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:12px;}
+#view-civisitreview .civr-sku-title, #view-eileenvisitreview .civr-sku-title, #view-highwayreview .civr-sku-title, #view-repprogram .civr-sku-title, #view-reviewersummary .civr-sku-title, #view-extravisitreview .civr-sku-title{color:#666;font-weight:600;margin-bottom:6px;}
+#view-civisitreview .civr-sku-sub, #view-eileenvisitreview .civr-sku-sub, #view-highwayreview .civr-sku-sub, #view-repprogram .civr-sku-sub, #view-reviewersummary .civr-sku-sub, #view-extravisitreview .civr-sku-sub{font-weight:400;color:#999;}
+#view-civisitreview .civr-sku-empty, #view-eileenvisitreview .civr-sku-empty, #view-highwayreview .civr-sku-empty, #view-repprogram .civr-sku-empty, #view-reviewersummary .civr-sku-empty, #view-extravisitreview .civr-sku-empty{color:#999;font-style:italic;}
+#view-civisitreview .civr-sku-table, #view-eileenvisitreview .civr-sku-table, #view-highwayreview .civr-sku-table, #view-repprogram .civr-sku-table, #view-reviewersummary .civr-sku-table, #view-extravisitreview .civr-sku-table{width:100%;border-collapse:collapse;}
+#view-civisitreview .civr-sku-table th, #view-eileenvisitreview .civr-sku-table th, #view-highwayreview .civr-sku-table th, #view-repprogram .civr-sku-table th, #view-reviewersummary .civr-sku-table th, #view-extravisitreview .civr-sku-table th{text-align:left;font-size:10px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.05em;padding:3px 6px;border-bottom:1px solid #e0ddd6;}
+#view-civisitreview .civr-sku-table td, #view-eileenvisitreview .civr-sku-table td, #view-highwayreview .civr-sku-table td, #view-repprogram .civr-sku-table td, #view-reviewersummary .civr-sku-table td, #view-extravisitreview .civr-sku-table td{padding:3px 6px;border-bottom:1px solid #ece9e0;color:#333;}
+#view-civisitreview .civr-sku-num, #view-eileenvisitreview .civr-sku-num, #view-highwayreview .civr-sku-num, #view-repprogram .civr-sku-num, #view-reviewersummary .civr-sku-num, #view-extravisitreview .civr-sku-num{font-family:'IBM Plex Mono',monospace;font-weight:700;text-align:right;}
+#view-eileenvisitreview .civr-present-count, #view-highwayreview .civr-present-count, #view-repprogram .civr-present-count, #view-reviewersummary .civr-present-count, #view-extravisitreview .civr-present-count{display:flex;align-items:center;gap:6px;}
+#view-eileenvisitreview .civr-sku-count-input, #view-highwayreview .civr-sku-count-input, #view-repprogram .civr-sku-count-input, #view-reviewersummary .civr-sku-count-input, #view-extravisitreview .civr-sku-count-input{max-width:70px;}
+#view-eileenvisitreview .civr-sku-others, #view-highwayreview .civr-sku-others, #view-repprogram .civr-sku-others, #view-reviewersummary .civr-sku-others, #view-extravisitreview .civr-sku-others{margin-top:8px;padding-top:8px;border-top:1px dashed #e0ddd6;}
+#view-eileenvisitreview .civr-sku-others-label, #view-highwayreview .civr-sku-others-label, #view-repprogram .civr-sku-others-label, #view-reviewersummary .civr-sku-others-label, #view-extravisitreview .civr-sku-others-label{color:#666;font-weight:600;margin-bottom:4px;font-size:11px;}
+#view-eileenvisitreview .civr-sku-others-detail, #view-highwayreview .civr-sku-others-detail, #view-repprogram .civr-sku-others-detail, #view-reviewersummary .civr-sku-others-detail, #view-extravisitreview .civr-sku-others-detail{width:100%;max-width:none;margin-top:4px;}
+#view-civisitreview .civr-sku-totals, #view-eileenvisitreview .civr-sku-totals, #view-highwayreview .civr-sku-totals, #view-repprogram .civr-sku-totals, #view-reviewersummary .civr-sku-totals, #view-extravisitreview .civr-sku-totals{margin-top:6px;color:#666;font-weight:600;font-family:'IBM Plex Mono',monospace;font-size:11px;}
+#view-civisitreview .civr-submit-col, #view-eileenvisitreview .civr-submit-col, #view-highwayreview .civr-submit-col, #view-repprogram .civr-submit-col, #view-reviewersummary .civr-submit-col, #view-extravisitreview .civr-submit-col{padding-left:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;flex-shrink:0;}
+#view-civisitreview .civr-submit-btn, #view-eileenvisitreview .civr-submit-btn, #view-highwayreview .civr-submit-btn, #view-repprogram .civr-submit-btn, #view-reviewersummary .civr-submit-btn, #view-extravisitreview .civr-submit-btn{font-size:13px;padding:8px 20px;border-radius:7px;border:none;background:#1a5fa0;color:#fff;cursor:pointer;font-weight:600;white-space:nowrap;}
+#view-civisitreview .civr-submit-btn:hover, #view-eileenvisitreview .civr-submit-btn:hover, #view-highwayreview .civr-submit-btn:hover, #view-repprogram .civr-submit-btn:hover, #view-reviewersummary .civr-submit-btn:hover, #view-extravisitreview .civr-submit-btn:hover{background:#144d88;}
+#view-civisitreview .civr-submit-btn.civr-submit-done, #view-eileenvisitreview .civr-submit-btn.civr-submit-done, #view-highwayreview .civr-submit-btn.civr-submit-done, #view-repprogram .civr-submit-btn.civr-submit-done, #view-reviewersummary .civr-submit-btn.civr-submit-done, #view-extravisitreview .civr-submit-btn.civr-submit-done{background:#2a7a2a;cursor:default;}
+#view-civisitreview .civr-flag-btn, #view-eileenvisitreview .civr-flag-btn, #view-highwayreview .civr-flag-btn, #view-repprogram .civr-flag-btn, #view-reviewersummary .civr-flag-btn, #view-extravisitreview .civr-flag-btn{font-size:11px;padding:5px 12px;border-radius:6px;border:1px solid #ddd;background:#fff;color:#888;cursor:pointer;}
+#view-civisitreview .civr-flag-btn:hover, #view-eileenvisitreview .civr-flag-btn:hover, #view-highwayreview .civr-flag-btn:hover, #view-repprogram .civr-flag-btn:hover, #view-reviewersummary .civr-flag-btn:hover, #view-extravisitreview .civr-flag-btn:hover{background:#fff8e0;border-color:#e0a020;color:#8a5000;}
+#view-civisitreview .civr-flag-btn.civr-flagged, #view-eileenvisitreview .civr-flag-btn.civr-flagged, #view-highwayreview .civr-flag-btn.civr-flagged, #view-repprogram .civr-flag-btn.civr-flagged, #view-reviewersummary .civr-flag-btn.civr-flagged, #view-extravisitreview .civr-flag-btn.civr-flagged{background:#fff3e0;border-color:#e0a020;color:#8a5000;font-weight:600;}
 
-#view-civisitreview .civr-submitted-banner, #view-eileenvisitreview .civr-submitted-banner, #view-highwayreview .civr-submitted-banner, #view-reviewersummary .civr-submitted-banner, #view-extravisitreview .civr-submitted-banner{display:none;background:#e8f5e8;border-top:1px solid #b0d8b0;padding:8px 16px;font-size:12px;color:#1a6a1a;font-weight:600;align-items:center;justify-content:space-between;}
-#view-civisitreview .civr-submitted-banner.civr-show, #view-eileenvisitreview .civr-submitted-banner.civr-show, #view-highwayreview .civr-submitted-banner.civr-show, #view-reviewersummary .civr-submitted-banner.civr-show, #view-extravisitreview .civr-submitted-banner.civr-show{display:flex;}
-#view-civisitreview .civr-undo-btn, #view-eileenvisitreview .civr-undo-btn, #view-highwayreview .civr-undo-btn, #view-reviewersummary .civr-undo-btn, #view-extravisitreview .civr-undo-btn{font-size:11px;padding:3px 10px;border-radius:4px;border:1px solid #88bb88;background:#fff;color:#1a6a1a;cursor:pointer;}
-#view-civisitreview .civr-undo-btn:hover, #view-eileenvisitreview .civr-undo-btn:hover, #view-highwayreview .civr-undo-btn:hover, #view-reviewersummary .civr-undo-btn:hover, #view-extravisitreview .civr-undo-btn:hover{background:#d0ecd0;}
+#view-civisitreview .civr-submitted-banner, #view-eileenvisitreview .civr-submitted-banner, #view-highwayreview .civr-submitted-banner, #view-repprogram .civr-submitted-banner, #view-reviewersummary .civr-submitted-banner, #view-extravisitreview .civr-submitted-banner{display:none;background:#e8f5e8;border-top:1px solid #b0d8b0;padding:8px 16px;font-size:12px;color:#1a6a1a;font-weight:600;align-items:center;justify-content:space-between;}
+#view-civisitreview .civr-submitted-banner.civr-show, #view-eileenvisitreview .civr-submitted-banner.civr-show, #view-highwayreview .civr-submitted-banner.civr-show, #view-repprogram .civr-submitted-banner.civr-show, #view-reviewersummary .civr-submitted-banner.civr-show, #view-extravisitreview .civr-submitted-banner.civr-show{display:flex;}
+#view-civisitreview .civr-undo-btn, #view-eileenvisitreview .civr-undo-btn, #view-highwayreview .civr-undo-btn, #view-repprogram .civr-undo-btn, #view-reviewersummary .civr-undo-btn, #view-extravisitreview .civr-undo-btn{font-size:11px;padding:3px 10px;border-radius:4px;border:1px solid #88bb88;background:#fff;color:#1a6a1a;cursor:pointer;}
+#view-civisitreview .civr-undo-btn:hover, #view-eileenvisitreview .civr-undo-btn:hover, #view-highwayreview .civr-undo-btn:hover, #view-repprogram .civr-undo-btn:hover, #view-reviewersummary .civr-undo-btn:hover, #view-extravisitreview .civr-undo-btn:hover{background:#d0ecd0;}
 
-#view-civisitreview .civr-notes-bar, #view-eileenvisitreview .civr-notes-bar, #view-highwayreview .civr-notes-bar, #view-reviewersummary .civr-notes-bar, #view-extravisitreview .civr-notes-bar{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;background:#fafaf8;border-top:1px solid #eae8df;}
-#view-civisitreview .civr-notes-label, #view-eileenvisitreview .civr-notes-label, #view-highwayreview .civr-notes-label, #view-reviewersummary .civr-notes-label, #view-extravisitreview .civr-notes-label{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap;flex-shrink:0;}
-#view-civisitreview .civr-notes-input, #view-eileenvisitreview .civr-notes-input, #view-highwayreview .civr-notes-input, #view-reviewersummary .civr-notes-input, #view-extravisitreview .civr-notes-input{flex:1;font-size:13px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a18;font-family:inherit;}
-#view-civisitreview .civr-notes-input:focus, #view-eileenvisitreview .civr-notes-input:focus, #view-highwayreview .civr-notes-input:focus, #view-reviewersummary .civr-notes-input:focus, #view-extravisitreview .civr-notes-input:focus{outline:2px solid #4a90d0;border-color:#4a90d0;}
+#view-civisitreview .civr-notes-bar, #view-eileenvisitreview .civr-notes-bar, #view-highwayreview .civr-notes-bar, #view-repprogram .civr-notes-bar, #view-reviewersummary .civr-notes-bar, #view-extravisitreview .civr-notes-bar{display:flex;align-items:center;gap:10px;padding:8px 16px 12px;background:#fafaf8;border-top:1px solid #eae8df;}
+#view-civisitreview .civr-notes-label, #view-eileenvisitreview .civr-notes-label, #view-highwayreview .civr-notes-label, #view-repprogram .civr-notes-label, #view-reviewersummary .civr-notes-label, #view-extravisitreview .civr-notes-label{font-size:11px;font-weight:700;color:#999;text-transform:uppercase;letter-spacing:0.07em;white-space:nowrap;flex-shrink:0;}
+#view-civisitreview .civr-notes-input, #view-eileenvisitreview .civr-notes-input, #view-highwayreview .civr-notes-input, #view-repprogram .civr-notes-input, #view-reviewersummary .civr-notes-input, #view-extravisitreview .civr-notes-input{flex:1;font-size:13px;padding:6px 10px;border:1px solid #ddd;border-radius:6px;background:#fff;color:#1a1a18;font-family:inherit;}
+#view-civisitreview .civr-notes-input:focus, #view-eileenvisitreview .civr-notes-input:focus, #view-highwayreview .civr-notes-input:focus, #view-repprogram .civr-notes-input:focus, #view-reviewersummary .civr-notes-input:focus, #view-extravisitreview .civr-notes-input:focus{outline:2px solid #4a90d0;border-color:#4a90d0;}
 
-#view-civisitreview .civr-pager, #view-eileenvisitreview .civr-pager, #view-highwayreview .civr-pager, #view-reviewersummary .civr-pager, #view-extravisitreview .civr-pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0;}
-#view-civisitreview .civr-page-btn, #view-eileenvisitreview .civr-page-btn, #view-highwayreview .civr-page-btn, #view-reviewersummary .civr-page-btn, #view-extravisitreview .civr-page-btn{font-size:13px;padding:8px 20px;border-radius:7px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:500;}
-#view-civisitreview .civr-page-btn:hover:not(:disabled), #view-eileenvisitreview .civr-page-btn:hover:not(:disabled), #view-highwayreview .civr-page-btn:hover:not(:disabled), #view-reviewersummary .civr-page-btn:hover:not(:disabled), #view-extravisitreview .civr-page-btn:hover:not(:disabled){background:#f0efe8;}
-#view-civisitreview .civr-page-btn:disabled, #view-eileenvisitreview .civr-page-btn:disabled, #view-highwayreview .civr-page-btn:disabled, #view-reviewersummary .civr-page-btn:disabled, #view-extravisitreview .civr-page-btn:disabled{opacity:0.4;cursor:default;}
-#view-civisitreview .civr-page-info, #view-eileenvisitreview .civr-page-info, #view-highwayreview .civr-page-info, #view-reviewersummary .civr-page-info, #view-extravisitreview .civr-page-info{font-size:13px;color:#666;}
-#view-civisitreview .civr-empty, #view-eileenvisitreview .civr-empty, #view-highwayreview .civr-empty, #view-reviewersummary .civr-empty, #view-extravisitreview .civr-empty{text-align:center;padding:40px;color:#888;}
+#view-civisitreview .civr-pager, #view-eileenvisitreview .civr-pager, #view-highwayreview .civr-pager, #view-repprogram .civr-pager, #view-reviewersummary .civr-pager, #view-extravisitreview .civr-pager{display:flex;align-items:center;justify-content:center;gap:14px;padding:20px 0;}
+#view-civisitreview .civr-page-btn, #view-eileenvisitreview .civr-page-btn, #view-highwayreview .civr-page-btn, #view-repprogram .civr-page-btn, #view-reviewersummary .civr-page-btn, #view-extravisitreview .civr-page-btn{font-size:13px;padding:8px 20px;border-radius:7px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:500;}
+#view-civisitreview .civr-page-btn:hover:not(:disabled), #view-eileenvisitreview .civr-page-btn:hover:not(:disabled), #view-highwayreview .civr-page-btn:hover:not(:disabled), #view-repprogram .civr-page-btn:hover:not(:disabled), #view-reviewersummary .civr-page-btn:hover:not(:disabled), #view-extravisitreview .civr-page-btn:hover:not(:disabled){background:#f0efe8;}
+#view-civisitreview .civr-page-btn:disabled, #view-eileenvisitreview .civr-page-btn:disabled, #view-highwayreview .civr-page-btn:disabled, #view-repprogram .civr-page-btn:disabled, #view-reviewersummary .civr-page-btn:disabled, #view-extravisitreview .civr-page-btn:disabled{opacity:0.4;cursor:default;}
+#view-civisitreview .civr-page-info, #view-eileenvisitreview .civr-page-info, #view-highwayreview .civr-page-info, #view-repprogram .civr-page-info, #view-reviewersummary .civr-page-info, #view-extravisitreview .civr-page-info{font-size:13px;color:#666;}
+#view-civisitreview .civr-empty, #view-eileenvisitreview .civr-empty, #view-highwayreview .civr-empty, #view-repprogram .civr-empty, #view-reviewersummary .civr-empty, #view-extravisitreview .civr-empty{text-align:center;padding:40px;color:#888;}
 
 /* CI VISIT REVIEW -- AUTH / ACCESS CONTROL / AUDIT / VERSION HISTORY -- scoped entirely under
    #view-civisitreview like the rest of the civr-* rules, so none of this affects any other tab. */
@@ -1855,6 +1861,7 @@ tr.pick-row.row-sel td:first-child,div.pick-row.row-sel{box-shadow:inset 3px 0 0
     <div class="tab" onclick="switchTab(&#39;eileenvisitreview&#39;)" id="tab-eileenvisitreview"><span class="tab-icon">🛍</span> Eileen Visit</div>
     <div class="tab" onclick="switchTab(&#39;extravisitreview&#39;)" id="tab-extravisitreview"><span class="tab-icon">📝</span> Extra</div>
     <div class="tab" onclick="switchTab(&#39;highwayreview&#39;)" id="tab-highwayreview"><span class="tab-icon">🛣</span> Highway Partners</div>
+    <div class="tab" onclick="switchTab(&#39;repprogram&#39;)" id="tab-repprogram"><span class="tab-icon">🧭</span> Rep Program</div>
     <div class="tab" onclick="switchTab(&#39;reviewersummary&#39;)" id="tab-reviewersummary"><span class="tab-icon">📊</span> Reviewer&#39;s Summary</div>
     <div class="tab" onclick="switchTab(&#39;backupexport&#39;)" id="tab-backupexport"><span class="tab-icon">💾</span> Backup &amp; Export</div>
   </div>
@@ -2643,6 +2650,11 @@ tr.pick-row.row-sel td:first-child,div.pick-row.row-sel{box-shadow:inset 3px 0 0
       <div id="extra-main"></div>
     </div>
 
+    <!-- REP PROGRAM VIEW (Lucy rep merchandising visits; CI Visit card format) -->
+    <div id="view-repprogram" style="display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0;">
+      <div id="rpr-main"></div>
+    </div>
+
     <!-- HIGHWAY PARTNERS REVIEWS VIEW -->
     <div id="view-highwayreview" style="display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0;">
       <div id="hwr-main"></div>
@@ -3261,14 +3273,14 @@ let civPendingTabSwitch = null;
 const HIDDEN_TABS = []; // tab ids to take off the strip (also add style="display:none" to the tab button); Chains and Stores were hidden 2026-11-04 to 2026-11-06
 function switchTab(tab) {
   if (HIDDEN_TABS.includes(tab)) return;
-  const leavingReviewTab = currentTab === 'civisitreview' || currentTab === 'eileenvisitreview' || currentTab === 'highwayreview';
+  const leavingReviewTab = currentTab === 'civisitreview' || currentTab === 'eileenvisitreview' || currentTab === 'highwayreview' || currentTab === 'repprogram';
   if (leavingReviewTab && tab !== currentTab && civDirtySet.size > 0) {
     civPendingTabSwitch = tab;
     civModalOpen = 'leave-warning';
     renderCivModal();
     return;
   }
-  if ((tab === 'civisitreview' || tab === 'eileenvisitreview' || tab === 'highwayreview') && currentTab !== tab) civLogAudit('access', {});
+  if ((tab === 'civisitreview' || tab === 'eileenvisitreview' || tab === 'highwayreview' || tab === 'repprogram') && currentTab !== tab) civLogAudit('access', {});
   // Right-hand detail panel is contextual to whatever was selected in the PREVIOUS view --
   // never carry it over into a different tab; reopening always requires a fresh selection.
   if (document.getElementById('detail-panel').classList.contains('open')) closeDetail();
@@ -3276,7 +3288,7 @@ function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   document.getElementById('tab-'+tab).scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  const views = ['overview','cmcc','map','chains','stores','civisitreview','eileenvisitreview','extravisitreview','highwayreview','reviewersummary','backupexport'];
+  const views = ['overview','cmcc','map','chains','stores','civisitreview','eileenvisitreview','extravisitreview','highwayreview','repprogram','reviewersummary','backupexport'];
   views.forEach(v => { document.getElementById('view-'+v).style.display = (tab===v) ? 'flex' : 'none'; });
   currentTab = tab;
   if (tab === 'cmcc') renderCmcc();
@@ -3284,6 +3296,7 @@ function switchTab(tab) {
   if (tab === 'eileenvisitreview') renderEileenVisitReview();
   if (tab === 'extravisitreview') renderExtraVisitReview();
   if (tab === 'highwayreview') renderHighwayReview();
+  if (tab === 'repprogram') renderRepProgram();
   if (tab === 'reviewersummary') { renderReviewerSummary(); rsLoad(); }
   if (tab === 'backupexport') renderBackupExport();
   if (tab === 'map' && !leafletMap) initMap();
@@ -3333,7 +3346,7 @@ function openLightbox(url, urls, index, labels) {
   // The four Visit Review tabs (2026-11-17): on a mouse/desktop the photo opens ALREADY ZOOMED (LB_REVIEW_OPEN_ZOOM, drag to pan) and the
   // magnifier lens adds a further 2x on top of what is on screen. Phones/touch keep fit-to-screen (swipe = next photo needs z===1).
   // Every other tab keeps the plain full-screen viewer + 2.5x lens.
-  const review = ['civisitreview', 'eileenvisitreview', 'extravisitreview', 'highwayreview'].includes(currentTab);
+  const review = ['civisitreview', 'eileenvisitreview', 'extravisitreview', 'highwayreview', 'repprogram'].includes(currentTab);
   const finePointer = !lbTouchMode && !(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
   lbBaseZoom = review && finePointer ? LB_REVIEW_OPEN_ZOOM : 1;
   magZoomLevel = review ? 2 : 2.5;
@@ -4358,6 +4371,18 @@ let EIV_ALL_REPORTS = [];
 // verdicts ride the SHARED report_status/report_verdicts caches under that src, exactly like Eileen.
 let HIGHWAY = [];
 let HIGHWAY_ALL_REPORTS = [];
+// Rep Program (2026-12-01): Lucy's own reps' merchandising visits (rep_visits table, src:'repprogram', etl_rep_program.ps1). Reviewed exactly like
+// CI Visit's POP Marketing Check cards (side-by-side Before | After answers) through the SHARED report_status / report_verdicts caches.
+let REP_VISITS = [];
+let REP_ALL_REPORTS = [];
+// Sources whose review card asks Before AND After answers (side-by-side columns, before_* columns in report_verdicts).
+function civIsBA(src) { return src === 'poppromo' || src === 'repprogram'; }
+// Full visit record for a (src, id) pair -- several review helpers are called with a bare { src, id }.
+function civFullRec(rec) {
+  if (!rec || rec.ch !== undefined) return rec;
+  const arr = rec.src === 'repprogram' ? REP_ALL_REPORTS : rec.src === 'poppromo' ? POPPROMO_REPORTS : null;
+  return (arr && arr.find(r => r.id === rec.id)) || rec;
+}
 // Promo calendar (chain_promotions table, load_chain_promotions.ps1): [{ chain, monthStart:'YYYY-MM-DD', promoCode, note }]. Empty until that migration + load have run.
 let CHAIN_PROMOS = [];
 // true once report_verdicts has the Eileen mobile-review columns (migrate_eileen_mobile_review.sql); until then those extras are simply not saved.
@@ -4411,6 +4436,15 @@ function buildHighwayIndex() {
     const door = h.doorKey ? DOORS_BY_KEY[h.doorKey] : null;
     if (door) REPORT_TO_DOOR['highway|' + h.id] = door;
   });
+  buildRepIndex();
+}
+// Rep Program: every visit is reviewable; the matched store-list door (door_key, resolved by the ETL) drives Weekly Velocity.
+function buildRepIndex() {
+  REP_ALL_REPORTS = REP_VISITS.slice().sort((a, b) => String(b.vd).localeCompare(String(a.vd))); // newest first
+  REP_ALL_REPORTS.forEach(r => {
+    const door = r.doorKey ? DOORS_BY_KEY[r.doorKey] : null;
+    if (door) REPORT_TO_DOOR['repprogram|' + r.id] = door;
+  });
 }
 
 function reportKey(rec) { return rec.src + '|' + rec.id; }
@@ -4449,7 +4483,7 @@ function getReportVerdict(rec) {
 function reportVerdictRow(rec, verdict, updatedAt, extras) {
   // CI, poppromo and Eileen all write the same 8 Standard Fields for Review columns.
   // POP Marketing Check (poppromo) also writes its 4 Before answers (migrate_before_review_fields.sql); every other src leaves those columns untouched.
-  const row = Object.assign({ src: rec.src, report_id: rec.id }, stdReviewToDb(verdict), rec.src === 'poppromo' ? stdBeforeToDb(verdict) : {}, { notes: verdict.notes, flag: verdict.flag, updated_at: updatedAt });
+  const row = Object.assign({ src: rec.src, report_id: rec.id }, stdReviewToDb(verdict), civIsBA(rec.src) ? stdBeforeToDb(verdict) : {}, { notes: verdict.notes, flag: verdict.flag, updated_at: updatedAt });
   if (rec.src === 'eileen' || rec.src === 'highway') {
     // Decision fields are recomputed fresh here (not just copied off the draft) so a save always
     // reflects the CURRENT door velocity + CURRENT Correct shelf strip? answer, even if something
@@ -4464,12 +4498,12 @@ function reportVerdictRow(rec, verdict, updatedAt, extras) {
       decision_decided_by: civCurrentUser() ? civCurrentUser().fullName : null
     });
   }
-  if ((rec.src === 'eileen' || rec.src === 'poppromo') && EIV_COLS_READY && extras) Object.assign(row, extras.db);
+  if ((rec.src === 'eileen' || civIsBA(rec.src)) && EIV_COLS_READY && extras) Object.assign(row, extras.db);
   return row;
 }
 function setReportVerdict(rec, verdict) {
   const updatedAt = new Date().toISOString();
-  const extras = rec.src === 'eileen' ? eivReviewExtras(rec, verdict, updatedAt) : rec.src === 'poppromo' ? civPopReviewExtras(rec, verdict, updatedAt) : null;
+  const extras = rec.src === 'eileen' ? eivReviewExtras(rec, verdict, updatedAt) : civIsBA(rec.src) ? civPopReviewExtras(rec, verdict, updatedAt) : null;
   REPORT_VERDICT_CACHE[reportKey(rec)] = Object.assign({}, verdict, extras ? extras.camel : {}, { updatedAt });
   if (usingEmbeddedSnapshot) {
     localStorage.setItem('lucyReportVerdicts_v1', JSON.stringify(REPORT_VERDICT_CACHE));
@@ -4968,7 +5002,7 @@ function civHistorySetFilter(key, val) { civHistoryFilters[key] = val; renderCiv
 
 function civVersionRowMeta(v) {
   const src = (v.snapshot && v.snapshot.src) || 'ci';
-  const arr = src === 'poppromo' ? POPPROMO_REPORTS : src === 'eileen' ? EILEEN : src === 'highway' ? HIGHWAY_ALL_REPORTS : CI;
+  const arr = src === 'poppromo' ? POPPROMO_REPORTS : src === 'eileen' ? EILEEN : src === 'highway' ? HIGHWAY_ALL_REPORTS : src === 'repprogram' ? REP_ALL_REPORTS : CI;
   const rec = arr.find(x => x.id === v.report_id);
   return { chain: rec ? rec.ch : '—', store: rec ? rec.a : '—' };
 }
@@ -4980,7 +5014,7 @@ function civPrevVersionFor(reportId, beforeVersionId) {
   return versions[0] || null;
 }
 function civBlankVerdictSnapshot(src) {
-  return Object.assign(stdReviewBlank(), (src === 'eileen' || src === 'highway') ? { decisionOverride: null } : {}, src === 'poppromo' ? stdBeforeBlank() : {}, { notes: '', flag: false });
+  return Object.assign(stdReviewBlank(), (src === 'eileen' || src === 'highway') ? { decisionOverride: null } : {}, civIsBA(src) ? stdBeforeBlank() : {}, { notes: '', flag: false });
 }
 
 const STD_DIFF_FIELDS = STD_REVIEW_FIELDS.map(f => [f.key, f.label]);
@@ -4996,11 +5030,11 @@ const POP_DIFF_FIELDS = [
 ];
 function civDiffHtml(current, target) {
   const src = current.src || target.src;
-  if (src === 'poppromo') { // older versions saved only the Yes/No strip answers: read them back as a condition, as the card does
+  if (civIsBA(src)) { // older versions saved only the Yes/No strip answers: read them back as a condition, as the card does
     const withCond = v => Object.assign({}, v, { shelfStripCondition: civPopConditionOf(v, 'a'), beforeShelfStripCondition: civPopConditionOf(v, 'b') });
     current = withCond(current); target = withCond(target);
   }
-  const fields = (src === 'eileen' || src === 'highway') ? EIV_DIFF_FIELDS : src === 'poppromo' ? POP_DIFF_FIELDS : CIV_DIFF_FIELDS;
+  const fields = (src === 'eileen' || src === 'highway') ? EIV_DIFF_FIELDS : civIsBA(src) ? POP_DIFF_FIELDS : CIV_DIFF_FIELDS;
   const fmt = (f, v) => {
     const std = STD_REVIEW_FIELDS.find(x => x.key === f) || STD_BEFORE_FIELDS.find(x => x.key === f);
     if (std) { const s = stdReviewDisplay(std, v); return s === '' ? '—' : s; }
@@ -5301,7 +5335,7 @@ function civDraftVerdict(rec) {
 // different source systems (CI's own small sequential ids vs. GoSpotCheck's ~9-digit Mission
 // Response IDs), so a bare id can't safely identify a record once both sources are reviewable.
 function civReportChain(src, id) {
-  const arr = src === 'poppromo' ? POPPROMO_REPORTS : src === 'eileen' ? EILEEN : src === 'highway' ? HIGHWAY_ALL_REPORTS : CI;
+  const arr = src === 'poppromo' ? POPPROMO_REPORTS : src === 'eileen' ? EILEEN : src === 'highway' ? HIGHWAY_ALL_REPORTS : src === 'repprogram' ? REP_ALL_REPORTS : CI;
   const r = arr.find(x => x.id === id);
   return r ? r.ch : null;
 }
@@ -5314,6 +5348,7 @@ function civRerenderActive() {
   else if (currentTab === 'eileenvisitreview') renderEileenVisitReview();
   else if (currentTab === 'extravisitreview') renderExtraVisitReview();
   else if (currentTab === 'highwayreview') renderHighwayReview();
+  else if (currentTab === 'repprogram') renderRepProgram();
   else if (currentTab === 'reviewersummary') { renderReviewerSummary(); if (rsVersions === null && civCurrentUser()) rsLoad(); }
   else if (currentTab === 'backupexport') renderBackupExport();
 }
@@ -5931,7 +5966,7 @@ function civSetFacingsPick(src, id, field, n) {
 }
 // The preselected 0 becomes an explicit, saved answer on Submit (single, bulk and "Save Changes"), exactly like the Eileen card.
 function civPopFillDefaults(src, draft) {
-  if (src !== 'poppromo') return;
+  if (!civIsBA(src)) return;
   if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0;
   if (draft.beforeFacingsEmptyCount == null) draft.beforeFacingsEmptyCount = 0;
 }
@@ -5994,7 +6029,7 @@ function civrVerdictBarHtml(rec, draft, hint, status) {
   const dis = canEdit ? '' : 'disabled';
   const isDirty = civDirtySet.has(reportKey(rec));
   // POP Marketing Check visits: side-by-side BEFORE | AFTER columns (above). Other CI visits have no Before photos and keep the single row of standard fields.
-  const isPop = rec.src === 'poppromo';
+  const isPop = civIsBA(rec.src);
   const qHtml = isPop ? '' : stdReviewFieldsHtml(draft, dis, civStdCall(rec.src, rec.id), hint);
   const beforeHtml = isPop ? civPopBeforeAfterHtml(rec, draft, hint, dis, locked) : '';
   return `${beforeHtml}<div class="civr-verdict-bar${isPop ? ' ciba-actions' : ''}">
@@ -6457,17 +6492,17 @@ function eivReviewExtras(rec, verdict, at) {
 }
 // CI Visit Review (POP Marketing Check cards): the promotion in effect on the VISIT date (calendar month), not today.
 function civPopVisitDate(rec) {
-  const full = rec.id !== undefined && rec.vd === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  const full = rec.vd === undefined ? civFullRec(rec) : rec;
   return civVisitDateOnly(full.vd) || (full.month ? full.month + '-01' : null);
 }
 function civPopActivePromo(rec) {
-  const full = rec.ch === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  const full = civFullRec(rec);
   return eivActivePromo(full, civPopVisitDate(full) || undefined);
 }
 // What a CI (poppromo) submit records beside the answers: a snapshot of the promotion shown, who and when, the visit's chain / address.
 // Same report_verdicts columns as Eileen's snapshot (no shelf_strip_condition: CI keeps its own strip questions).
 function civPopReviewExtras(rec, verdict, at) {
-  const full = rec.ch === undefined ? (POPPROMO_REPORTS.find(r => r.id === rec.id) || rec) : rec;
+  const full = civFullRec(rec);
   const p = civPopActivePromo(full), pm = p.status === 'active' ? p : null, u = civCurrentUser();
   // Shelf strip condition, both sides (the Eileen card's 4 options). After -> shelf_strip_condition (exists with the Eileen columns);
   // Before -> before_shelf_strip_condition (only once migrate_ci_before_after_v2.sql has run).
@@ -7568,6 +7603,318 @@ function renderHighwayReview() {
 }
 
 // ══════════════════════════════════════════════════════════════════════════
+// REP PROGRAM (2026-12-01) -- Lucy's own merchandising reps (Google Form "<Rep> (Responses)" sheets in the Drive folder
+// "Lucy Rep Program Visits + Data", rep_visits table, etl_rep_program.ps1 + load_rep_visits.ps1). Same card format as the
+// CI Visit tab's POP Marketing Check cards: rep field notes, Before / After / store-front photos, Weekly Velocity, and the
+// side-by-side BEFORE | AFTER answers (promotion for the visit month, Missing facings, Shelf strip condition, Needs product).
+// Review state rides the SHARED report_status / report_verdicts / civ_report_versions / civ_audit_log machinery under
+// src 'repprogram' (every handler there is generic over (src, id)), so only the list, filters, card and export live here.
+// ══════════════════════════════════════════════════════════════════════════
+function repVisitFromRow(v) {
+  const photos = Array.isArray(v.photos) ? v.photos : [];
+  const vd = v.visit_at ? String(v.visit_at).replace(' ', 'T').slice(0, 19) : (v.visit_date || '');
+  return {
+    id: v.id, src: 'repprogram', rep: v.rep, ch: v.chain, formPromo: v.form_promo, storeNo: v.store_no,
+    a: v.address, ci: v.city, st: v.state, zip: v.zip, vd, month: String(v.visit_date || vd).slice(0, 7),
+    stripsCorrect: v.strips_correct, stripsReplaced: v.strips_replaced, notReplacedReason: v.not_replaced_reason,
+    manager: v.manager, breakers: v.breakers_inventory, pouches: v.pouches_inventory, oos: v.out_of_stock, notes: v.notes,
+    ph: photos.map(p => p && p.url).filter(Boolean), phc: photos.filter(p => p && p.url).map(p => p.cat || 'O'),
+    phDrive: photos.filter(p => p && p.url).map(p => p.driveId ? 'https://drive.google.com/file/d/' + p.driveId + '/view' : p.url),
+    doorKey: v.door_key, sourceFile: v.source_file
+  };
+}
+// "2026-11-16T12:26:44" -> "16 Nov 2026 - 12:26pm" (the same look as the CI cards' visit dates).
+function rprFmtWhen(vd) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(vd || '');
+  if (!m) return vd || '—';
+  const mon = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2] - 1];
+  if (!m[4]) return `${+m[3]} ${mon} ${m[1]}`;
+  const h = +m[4], ap = h >= 12 ? 'pm' : 'am', h12 = h % 12 || 12;
+  return `${+m[3]} ${mon} ${m[1]} - ${h12}:${m[5]}${ap}`;
+}
+// The photos are Drive files: they display for viewers signed in to Google with access (or when shared "anyone with the link").
+// When the browser can't load one, swap the broken image for an "Open in Drive" link instead of an empty box.
+let RPR_IMG_GUARD = false;
+function rprInstallImgGuard() {
+  if (RPR_IMG_GUARD) return; RPR_IMG_GUARD = true;
+  window.addEventListener('error', e => {
+    const img = e.target;
+    if (!img || img.tagName !== 'IMG' || !/drive\.google\.com\/thumbnail/.test(img.src || '') || img.dataset.rprFailed) return;
+    img.dataset.rprFailed = '1';
+    const id = (/[?&]id=([\w-]+)/.exec(img.src) || [])[1];
+    const box = document.createElement('div');
+    box.className = 'civr-no-photo rpr-nophoto';
+    box.innerHTML = `Photo not viewable here<br><a href="https://drive.google.com/file/d/${esc(id || '')}/view" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open in Drive ↗</a>`;
+    img.replaceWith(box);
+  }, true);
+}
+
+let rprFilters = Object.assign({ chain:'', rep:'', status:'', stripsCorrect:'', replaced:'', needsProduct:'', flagged:'' }, civDateFilterBlank());
+let rprDatePicker = civDatePickerBlank();
+function rprSetDateFilter(val) { rprPage = 0; civSetDateFilterShared(rprFilters, rprDatePicker, val, renderRepProgram); }
+function rprDatePickerOpen() { civDatePickerOpenShared(rprFilters, rprDatePicker, renderRepProgram); }
+function rprDatePickerClickDay(d) { civDatePickerClickDayShared(rprDatePicker, d, renderRepProgram); }
+function rprDatePickerNav(dir) { civDatePickerNavShared(rprDatePicker, dir, renderRepProgram); }
+function rprDatePickerApply() { rprPage = 0; civDatePickerApplyShared(rprFilters, rprDatePicker, renderRepProgram); }
+function rprDatePickerCancel() { civDatePickerCancelShared(rprFilters, rprDatePicker, renderRepProgram); }
+let rprPage = 0;
+const RPR_PAGE_SIZE = 10;
+const RPR_JUMP_PAGES = Math.round(50 / RPR_PAGE_SIZE);
+let rprBulkMsg = '';
+let rprSearchQuery = '';
+function rprSetFilter(key, val) { rprFilters[key] = val; rprPage = 0; rprBulkMsg = ''; renderRepProgram(); }
+const rprRenderDebounced = civDebounce(renderRepProgram, 300);
+function rprSetSearch(val) { rprSearchQuery = val; rprPage = 0; rprRenderDebounced(); }
+function rprResetFilters() {
+  rprFilters = Object.assign({ chain:'', rep:'', status:'', stripsCorrect:'', replaced:'', needsProduct:'', flagged:'' }, civDateFilterBlank());
+  rprDatePicker = civDatePickerBlank(); rprSearchQuery = ''; rprPage = 0; rprBulkMsg = '';
+  renderRepProgram();
+}
+function rprChangePage(dir) { rprPage += dir; renderRepProgram(); civrScrollToTop(); }
+// The rep's "replaced?" answer is free text ("Yes", "No", "NA- correct ones were up", "If no, please explain ...").
+function rprReplacedKind(v) { const s = String(v || '').trim().toLowerCase(); if (!s) return ''; if (/^na\b|correct ones were up/.test(s)) return 'na'; if (/^yes/.test(s)) return 'yes'; return 'no'; }
+
+function rprFilteredReports() {
+  const q = rprSearchQuery.trim().toLowerCase();
+  return REP_ALL_REPORTS.filter(r => {
+    if (!civMatchesDateFilter(r.vd, rprFilters)) return false;
+    if (rprFilters.chain && r.ch !== rprFilters.chain) return false;
+    if (rprFilters.rep && r.rep !== rprFilters.rep) return false;
+    if (rprFilters.stripsCorrect && String(r.stripsCorrect || '').toLowerCase() !== rprFilters.stripsCorrect) return false;
+    if (rprFilters.replaced && rprReplacedKind(r.stripsReplaced) !== rprFilters.replaced) return false;
+    if (q) {
+      const hay = [r.ch, r.rep, r.storeNo, r.a, r.ci, r.st, r.zip, r.notes, r.oos, civDraftVerdict(r).notes].filter(Boolean).join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    const status = getReportStatus(r);
+    if (rprFilters.status === 'pending' && status === 'Reviewed') return false;
+    if (rprFilters.status === 'done' && status !== 'Reviewed') return false;
+    const draft = civDraftVerdict(r);
+    if (rprFilters.needsProduct === 'yes' && draft.needsProduct !== true) return false;
+    if (rprFilters.needsProduct === 'no' && draft.needsProduct !== false) return false;
+    if (rprFilters.flagged === 'yes' && !draft.flag) return false;
+    return true;
+  }); // already newest-first (buildRepIndex)
+}
+function rprStats() {
+  let sub = 0, stripsUp = 0, fixed = 0, needsY = 0, flagC = 0;
+  REP_ALL_REPORTS.forEach(r => {
+    const status = getReportStatus(r), draft = civDraftVerdict(r);
+    if (/^yes/i.test(r.stripsCorrect || '')) stripsUp++;
+    if (rprReplacedKind(r.stripsReplaced) === 'yes') fixed++;
+    if (status === 'Reviewed') { sub++; if (draft.needsProduct) needsY++; }
+    if (draft.flag) flagC++;
+  });
+  const total = REP_ALL_REPORTS.length;
+  return { total, sub, stripsUp, fixed, needsY, flagC, pend: total - sub };
+}
+function rprBulkSubmit() {
+  if (!civCanEdit()) return;
+  const unsubmitted = rprFilteredReports().filter(r => getReportStatus(r) !== 'Reviewed');
+  unsubmitted.forEach(r => {
+    const draft = civDraftVerdict(r);
+    civPopFillDefaults(r.src, draft); // Missing facings' preselected 0 (Before and After) is saved as 0
+    setReportVerdict(r, draft);
+    setReportStatus(r, 'Reviewed');
+    const versionSnapshot = Object.assign({}, draft, { src: r.src, velocitySnapshot: civrVelocitySnapshot(r) });
+    delete CIV_VERDICT_DRAFT[reportKey(r)];
+    civSaveVersion(r.id, versionSnapshot).then(version => {
+      civLogAudit('save', { chain: r.ch, door_key: civReportDoorKey(r.src, r.id), report_id: r.id, version_id: version ? version.id : null });
+    });
+  });
+  rprBulkMsg = unsubmitted.length ? `✓ ${unsubmitted.length} report${unsubmitted.length===1?'':'s'} submitted` : 'All filtered reports are already submitted.';
+  renderRepProgram();
+}
+function rprFieldNotesHtml(rec) {
+  const yn = v => /^yes/i.test(v || '') ? 'good' : /^no/i.test(v || '') ? 'alert' : '';
+  const rk = rprReplacedKind(rec.stripsReplaced);
+  const rows = [
+    civrNoteRow('Rep', rec.rep),
+    civrNoteRow('Promo on the form', rec.formPromo),
+    civrNoteRow('Correct shelf strips up (on arrival)', rec.stripsCorrect, yn(rec.stripsCorrect)),
+    civrNoteRow('Replaced the shelf strips', rec.stripsReplaced, rk === 'yes' ? 'good' : rk === 'no' ? 'alert' : ''),
+    civrNoteRow('Why not', rec.notReplacedReason),
+    civrNoteRow('Manager', rec.manager),
+    civrNoteRow('Out of stock (manager)', rec.oos)
+  ].join('');
+  let html = `<div class="civr-rep-notes"><div class="civr-rep-notes-title">Rep field notes</div><div class="civr-rep-grid">${rows}</div>`;
+  if (rec.breakers) html += `<div class="civr-rep-note-long"><b>Breakers inventory:</b> ${escHtml(rec.breakers)}</div>`;
+  if (rec.pouches) html += `<div class="civr-rep-note-long"><b>Pouches inventory:</b> ${escHtml(rec.pouches)}</div>`;
+  if (rec.notes && !/^n\/?a\.?$/i.test(rec.notes.trim())) html += `<div class="civr-rep-note-long"><b>Notes:</b> ${escHtml(rec.notes)}</div>`;
+  return html + `</div>`;
+}
+function rprBadgesHtml(rec, status) {
+  let b = `<span class="civr-badge civr-b-source-rep">Rep Program · ${escHtml(rec.rep || '—')}</span>`;
+  if (/^yes/i.test(rec.stripsCorrect || '')) b += `<span class="civr-badge civr-b-strip-yes">Correct strips were up</span>`;
+  else if (rprReplacedKind(rec.stripsReplaced) === 'yes') b += `<span class="civr-badge civr-b-strip-yes">Strips replaced</span>`;
+  else if (/^no/i.test(rec.stripsCorrect || '')) b += `<span class="civr-badge civr-b-strip-no">Strips not fixed</span>`;
+  if (status === 'Reviewed') b += `<span class="civr-badge civr-b-lock">✓ Submitted</span>`;
+  return b;
+}
+function rprCardHtml(rec) {
+  const status = getReportStatus(rec), draft = civDraftVerdict(rec), isDirty = civDirtySet.has(reportKey(rec));
+  return `<div class="civr-card-head">
+    <div>
+      <div class="civr-card-title">${escHtml(rec.ch||'—')} — ${escHtml(rec.a||'—')}${isDirty ? '<span class="civauth-dirty">● Unsaved Changes</span>' : ''}</div>
+      <div class="civr-card-sub">${escHtml(rec.ci||'')}${rec.ci&&rec.st?', ':''}${escHtml(rec.st||'')} • ${escHtml(rprFmtWhen(rec.vd))}${rec.storeNo ? ' • Store #' + escHtml(rec.storeNo) : ''}</div>
+      <div class="civr-badges">${rprBadgesHtml(rec, status)}</div>
+    </div>
+  </div>
+  <div class="civr-card-body">
+    ${rprFieldNotesHtml(rec)}
+    ${civrPhotosHtml(rec)}
+    ${civrVelocityHtml(rec)}
+  </div>
+  ${civrVerdictBarHtml(rec, draft, {}, status)}
+  ${civrSubmittedBannerHtml(rec, draft, status)}`;
+}
+function rprExportCSV(range, scope) {
+  const pool = scope === 'filtered' ? rprFilteredReports().filter(rec => getReportStatus(rec) === 'Reviewed') : REP_ALL_REPORTS;
+  const src = range ? pool.filter(rec => isRecentSubmission(range, getReportStatus(rec), getReportStatusUpdatedAt(rec))) : pool;
+  const photoOf = (rec, cat) => { const i = (rec.phc || []).indexOf(cat); return i >= 0 ? rec.phDrive[i] : ''; };
+  const rows = src.map(rec => {
+    const draft = civDraftVerdict(rec);
+    return {
+      Rep: rec.rep||'', Chain: rec.ch||'', StoreNumber: rec.storeNo||'', Address: rec.a||'', City: rec.ci||'', State: rec.st||'', Zip: rec.zip||'',
+      VisitDate: rprFmtWhen(rec.vd), VisitID: rec.id, PromoOnForm: rec.formPromo||'',
+      RepCorrectStripsUp: rec.stripsCorrect||'', RepStripsReplaced: rec.stripsReplaced||'', RepWhyNot: rec.notReplacedReason||'',
+      BreakersInventory: rec.breakers||'', PouchesInventory: rec.pouches||'', OutOfStock: rec.oos||'', RepNotes: rec.notes||'',
+      BeforeMissingFacings: draft.beforeFacingsEmptyCount == null ? '' : draft.beforeFacingsEmptyCount,
+      BeforeShelfStripCondition: EIV_STRIP_LABEL[civPopConditionOf(draft, 'b')] || '', BeforeNeedsProduct: rrYNCsv(draft.beforeNeedsProduct),
+      AfterMissingFacings: draft.facingsEmptyCount == null ? '' : draft.facingsEmptyCount,
+      AfterShelfStripCondition: EIV_STRIP_LABEL[civPopConditionOf(draft, 'a')] || '', AfterNeedsProduct: rrYNCsv(draft.needsProduct),
+      Promotion: draft.promoCode || '', PromotionMonth: draft.promoMonth ? eivPromoMonthLabel(draft.promoMonth) : '', ReviewedBy: draft.reviewedBy || '',
+      Notes: draft.notes||'', Flagged: draft.flag?'Yes':'No',
+      Submitted: getReportStatus(rec)==='Reviewed'?'Yes':'No',
+      SubmittedAt: getReportStatus(rec)==='Reviewed' ? fmtSubmittedAt(getReportStatusUpdatedAt(rec)) : '',
+      WeeklyVelocity: (() => { const s = civrVelocitySnapshot(rec); return s ? s.value.toFixed(1)+' u/wk ('+(civFmtMonthLabel(s.period)||'unknown month')+')' : ''; })(),
+      BeforePhoto: photoOf(rec, 'B'), AfterPhoto: photoOf(rec, 'A'), StoreFrontPhoto: photoOf(rec, 'S')
+    };
+  });
+  downloadRecentCSV(scope === 'filtered' ? exportFilteredFilename('rep_program_reviews') : exportRecentFilename('rep_program_reviews', range), rows, range);
+}
+function renderRepProgram() {
+  const el = document.getElementById('rpr-main');
+  if (!el) return;
+  if (!usingEmbeddedSnapshot) {
+    const gate = civAuthGateHtml('Rep Program', 'rprauth');
+    if (gate) { el.innerHTML = gate; return; }
+  }
+  rprInstallImgGuard();
+  const filtered = rprFilteredReports(), stats = rprStats();
+  const evalCount = filtered.filter(r => getReportStatus(r) === 'Reviewed').length;
+  const chains = [...new Set(REP_ALL_REPORTS.map(r => r.ch).filter(Boolean))].sort();
+  const reps = [...new Set(REP_ALL_REPORTS.map(r => r.rep).filter(Boolean))].sort();
+  const totalPages = Math.max(1, Math.ceil(filtered.length / RPR_PAGE_SIZE));
+  if (rprPage >= totalPages) rprPage = totalPages - 1;
+  if (rprPage < 0) rprPage = 0;
+  const start = rprPage * RPR_PAGE_SIZE, pageReports = filtered.slice(start, start + RPR_PAGE_SIZE);
+  const cardsHtml = filtered.length === 0
+    ? `<div class="civr-empty">${REP_ALL_REPORTS.length === 0 ? 'No Rep Program visits loaded yet.' : 'No reports match the current filters.'}</div>`
+    : pageReports.map(rec => `<div class="${civrCardWrapperClass(rec)}" id="rpr-card-${rec.id}">${rprCardHtml(rec)}</div>`).join('');
+  const u = civCurrentUser();
+  const topBannerHtml = usingEmbeddedSnapshot ? renderCivReadOnlyBanner() : '';
+  const identityHtml = u ? `<div class="civauth-identity">Logged in as: <strong>${escHtml(u.fullName)}</strong> (${escHtml(u.role)}) · Last Activity: ${civLastActivityAt ? new Date(civLastActivityAt).toLocaleTimeString() : '—'} <span class="civauth-signout" onclick="civSignOut()">Log out</span></div>` : '';
+  const dashHtml = u ? `<div class="civauth-dash">
+    <div class="civauth-dash-stats">
+      <span>Current User: <b>${escHtml(u.fullName)}</b></span>
+      <span>Unsaved Changes: <b>${fmtNum(civDirtySet.size)}</b></span>
+      <span>Changes Today: <b>${fmtNum(civChangesTodayCount)}</b></span>
+    </div>
+    <div class="civauth-dash-actions">
+      <button class="civauth-dash-btn" ${civCanEdit() && civDirtySet.size ? '' : 'disabled'} onclick="civSaveAllDirty()">Save Changes</button>
+      <button class="civauth-dash-btn" onclick="civOpenHistoryModal()">Change History</button>
+      <button class="civauth-dash-btn" onclick="civOpenActivityModal()">Activity Log</button>
+    </div>
+  </div>` : '';
+  el.innerHTML = `
+  ${topBannerHtml}
+  <div class="civr-header">
+    <div>
+      <h1>Rep Program</h1>
+      <div class="civr-progress-wrap">
+        <div class="civr-progress-bar"><div class="civr-progress-fill" style="width:${stats.total?Math.round(stats.sub/stats.total*100):0}%"></div></div>
+        <span class="civr-progress-text">${fmtNum(stats.sub)} of ${fmtNum(stats.total)} submitted</span>
+      </div>
+      ${identityHtml}
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <button class="civr-export-btn" onclick="rprExportCSV()">Export CSV</button>
+      <button class="civr-export-btn" onclick="rprExportCSV(null, 'filtered')" ${evalCount ? '' : 'disabled'}>Export Filtered Evaluations (${fmtNum(evalCount)})</button>
+      <button class="civr-export-btn" onclick="rprExportCSV('24h')">Export Last 24 Hrs</button>
+      <button class="civr-export-btn" onclick="rprExportCSV('7d')">Export Last 7 Days</button>
+      <button class="civr-export-btn" onclick="printCurrentView()">🖨 Print / Save as PDF</button>
+    </div>
+  </div>
+  ${dashHtml}
+  <div class="civr-stats-bar">
+    <div class="civr-stat"><span class="civr-slabel">Total visits</span><span class="civr-sval">${fmtNum(stats.total)}</span></div>
+    <div class="civr-stat civr-blue"><span class="civr-slabel">Submitted</span><span class="civr-sval">${fmtNum(stats.sub)}</span></div>
+    <div class="civr-stat civr-green"><span class="civr-slabel">Strips already correct</span><span class="civr-sval">${fmtNum(stats.stripsUp)}</span></div>
+    <div class="civr-stat civr-green"><span class="civr-slabel">Strips replaced</span><span class="civr-sval">${fmtNum(stats.fixed)}</span></div>
+    <div class="civr-stat civr-red"><span class="civr-slabel">Needs product</span><span class="civr-sval">${fmtNum(stats.needsY)}</span></div>
+    <div class="civr-stat civr-amber"><span class="civr-slabel">Flagged</span><span class="civr-sval">${fmtNum(stats.flagC)}</span></div>
+    <div class="civr-stat"><span class="civr-slabel">Pending</span><span class="civr-sval">${fmtNum(stats.pend)}</span></div>
+  </div>
+  <div class="civr-filters">
+    <label>Rep:</label>
+    <select class="civr-select" onchange="rprSetFilter('rep', this.value)"><option value="">All reps</option>${reps.map(c=>`<option value="${esc(c)}" ${rprFilters.rep===c?'selected':''}>${escHtml(c)}</option>`).join('')}</select>
+    <label>Chain:</label>
+    <select class="civr-select" onchange="rprSetFilter('chain', this.value)"><option value="">All chains</option>${chains.map(c=>`<option value="${esc(c)}" ${rprFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}</select>
+    <label>Status:</label>
+    <select class="civr-select" onchange="rprSetFilter('status', this.value)">
+      <option value="">All</option>
+      <option value="pending" ${rprFilters.status==='pending'?'selected':''}>Pending</option>
+      <option value="done" ${rprFilters.status==='done'?'selected':''}>Submitted</option>
+    </select>
+    <label>Correct strips up:</label>
+    <select class="civr-select" onchange="rprSetFilter('stripsCorrect', this.value)">
+      <option value="">All</option>
+      <option value="yes" ${rprFilters.stripsCorrect==='yes'?'selected':''}>Yes</option>
+      <option value="no" ${rprFilters.stripsCorrect==='no'?'selected':''}>No</option>
+    </select>
+    <label>Strips replaced:</label>
+    <select class="civr-select" onchange="rprSetFilter('replaced', this.value)">
+      <option value="">All</option>
+      <option value="yes" ${rprFilters.replaced==='yes'?'selected':''}>Yes</option>
+      <option value="no" ${rprFilters.replaced==='no'?'selected':''}>No</option>
+      <option value="na" ${rprFilters.replaced==='na'?'selected':''}>Not needed</option>
+    </select>
+    <label>Needs product:</label>
+    <select class="civr-select" onchange="rprSetFilter('needsProduct', this.value)">
+      <option value="">All</option>
+      <option value="yes" ${rprFilters.needsProduct==='yes'?'selected':''}>Needs product</option>
+      <option value="no" ${rprFilters.needsProduct==='no'?'selected':''}>Stock OK</option>
+    </select>
+    <label>Flagged:</label>
+    <select class="civr-select" onchange="rprSetFilter('flagged', this.value)">
+      <option value="">All</option>
+      <option value="yes" ${rprFilters.flagged==='yes'?'selected':''}>Flagged only</option>
+    </select>
+    ${civDateFilterControlHtml('rpr', rprFilters, rprDatePicker)}
+    <input type="text" class="search-box" placeholder="🔍 Search by address, store #, city, notes…" value="${esc(rprSearchQuery)}" oninput="rprSetSearch(this.value)" style="min-width:220px;">
+    <span class="civr-reset" onclick="rprResetFilters()">Reset filters</span>
+  </div>
+  <div class="rpr-photo-note">Photos come from the rep's Google Drive. They show when you're signed in to Google with access to that Drive; otherwise each one has an "Open in Drive" link.</div>
+  ${civCanEdit() ? `<div class="civr-bulk-bar">
+    <span class="civr-bulk-count">${fmtNum(filtered.length)} report${filtered.length===1?'':'s'} currently filtered</span>
+    <button class="civr-bulk-btn civr-bulk-submit" onclick="rprBulkSubmit()">⇧ Submit all filtered</button>
+    ${rprBulkMsg ? `<span class="civr-bulk-msg">${escHtml(rprBulkMsg)}</span>` : ''}
+  </div>` : ''}
+  <div class="civr-main">
+    ${cardsHtml}
+    <div class="civr-pager">
+      <button class="civr-page-btn" onclick="rprChangePage(-${RPR_JUMP_PAGES})" ${rprPage<=0?'disabled':''}>← Prev 50</button>
+      <button class="civr-page-btn" onclick="rprChangePage(-1)" ${rprPage<=0?'disabled':''}>← Prev</button>
+      <span class="civr-page-info">${filtered.length===0?'':`${start+1}–${Math.min(start+RPR_PAGE_SIZE, filtered.length)} of ${filtered.length}`}</span>
+      <button class="civr-page-btn" onclick="rprChangePage(1)" ${rprPage>=totalPages-1?'disabled':''}>Next →</button>
+      <button class="civr-page-btn" onclick="rprChangePage(${RPR_JUMP_PAGES})" ${rprPage>=totalPages-1?'disabled':''}>Next 50 →</button>
+    </div>
+  </div>
+  `;
+}
+
+// ══════════════════════════════════════════════════════════════════════════
 // REVIEWER'S SUMMARY -- one consolidated view of completed audits per reviewer across the four review
 // modules. Live and database-connected, nothing hardcoded:
 //  * A "completed audit" = a report currently in 'Reviewed' status that still exists in its module's own
@@ -8315,7 +8662,7 @@ function printCurrentView() { window.print(); }
   style.textContent = `
     .topbar, .detail-panel, .ac-toolbar, .breadcrumb .bc-link, select, .ac-btn { display:none !important; }
     .body, .content { display:block !important; overflow:visible !important; height:auto !important; }
-    #view-overview, #view-civisitreview, #view-eileenvisitreview, #view-highwayreview, #view-reviewersummary, #view-extravisitreview { display:block !important; overflow:visible !important; padding:0 !important; }
+    #view-overview, #view-civisitreview, #view-eileenvisitreview, #view-highwayreview, #view-repprogram, #view-reviewersummary, #view-extravisitreview { display:block !important; overflow:visible !important; padding:0 !important; }
     .chart-card, .kpi-card, .drill-card { break-inside:avoid; }
     body { background:#fff !important; overflow:visible !important; height:auto !important; }
     /* When a report detail is open, print only the report: show .detail-panel in normal flow
@@ -9916,6 +10263,16 @@ async function loadAllData() {
     HIGHWAY = []; buildHighwayIndex();
   }
 
+  // Rep Program visits (rep_visits table) -- same "OUTSIDE the main Promise.all, own try/catch" rule: a missing table only empties this tab.
+  try {
+    const repRows = await sbFetchAll('rep_visits', 'id');
+    REP_VISITS = repRows.map(repVisitFromRow);
+    buildRepIndex();
+  } catch (err) {
+    console.error('Rep Program data load failed (tab will show empty until migrate_rep_program_schema.sql is run and load_rep_visits.ps1 has loaded data):', err);
+    REP_VISITS = []; buildRepIndex();
+  }
+
   // Promo calendar + the "are the new report_verdicts columns there yet?" probe: same rule as Extra / Highway above -- own try/catch,
   // outside the main Promise.all, so a missing table or column can never empty the dashboard (it just means "not configured").
   try {
@@ -9953,14 +10310,14 @@ async function loadAllData() {
     // override -- only when the last save was actually a manual override, so an 'automatic' save
     // keeps live-following the system recommendation on future loads.
     REPORT_VERDICT_CACHE[rv.src + '|' + rv.report_id] = Object.assign(stdReviewFromDb(rv),
-      rv.src === 'poppromo' ? stdBeforeFromDb(rv) : {},
+      civIsBA(rv.src) ? stdBeforeFromDb(rv) : {},
       (rv.src === 'eileen' || rv.src === 'highway') ? { decisionOverride: rv.decision_status === 'manual_override' ? rv.decision : null } : {},
       // Eileen mobile review: the saved condition + the promotion snapshot / reviewer it was judged against. decision_decided_by (saved on every
       // Eileen submit since the Decision field existed) is the reviewer fallback for reviews that pre-date reviewed_by.
       rv.src === 'eileen' ? { shelfStripCondition: rv.shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
         promoCode: rv.promo_code || null, reviewedBy: rv.reviewed_by || rv.decision_decided_by || null, reviewedAt: rv.reviewed_at || null } : {},
       // CI (POP Marketing Check): the promotion snapshot saved with the review (shown in both the Before and After columns once submitted).
-      rv.src === 'poppromo' ? { shelfStripCondition: rv.shelf_strip_condition || null, beforeShelfStripCondition: rv.before_shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
+      civIsBA(rv.src) ? { shelfStripCondition: rv.shelf_strip_condition || null, beforeShelfStripCondition: rv.before_shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
         promoCode: rv.promo_code || null, reviewedBy: rv.reviewed_by || null, reviewedAt: rv.reviewed_at || null } : {},
       { notes: rv.notes || '', flag: !!rv.flag, updatedAt: rv.updated_at });
   });
@@ -11084,6 +11441,7 @@ const BX_TABLES = [
   { t: 'door_visits',           f: '04_visits',     key: ['id'],                d: 'Door-level visit observations (POP kit, shelf strip, facings, photos, photo categories)' },
   { t: 'extra_visits',          f: '04_visits',     key: ['id'],                d: 'Extra / internal-rep visits (Josh, Brendan Hawaii, ...)' },
   { t: 'highway_visits',        f: '04_visits',     key: ['id'],                d: 'Highway Partners visits (Sheetz, Wawa, ...)' },
+  { t: 'rep_visits',            f: '04_visits',     key: ['id'],                d: 'Rep Program visits (Lucy merchandising reps, Google Form responses)' },
   { t: 'ci_missed_stores',      f: '04_visits',     key: ['report_month', 'custom_id'], d: 'Customer Impact stores that were missed, by report month' },
   { t: 'visit_enrichment',      f: '04_visits',     key: ['src', 'visit_id'],   d: 'Extra fields on visits added from the handoff' },
   { t: 'report_status',         f: '05_reviews',    key: ['src', 'report_id'],  d: 'Review status per visit (CI / Eileen / Highway)' },
