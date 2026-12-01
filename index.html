@@ -7934,7 +7934,8 @@ const RS_MODULES = [
   { key:'ci',      label:'CI Visit Review' },
   { key:'eileen',  label:'Eileen Visit Review' },
   { key:'extra',   label:'Extra Visit Review' },
-  { key:'highway', label:'Highway Partners Reviews' }
+  { key:'highway', label:'Highway Partners Reviews' },
+  { key:'repprogram', label:'Rep Program' }
 ];
 let rsVersions = null;      // slim civ_report_versions rows; null until the first successful load
 let rsProfiles = [];        // user_profiles rows (id, full_name, email)
@@ -7976,7 +7977,7 @@ async function rsLoad() {
 }
 
 function rsNorm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
-function rsModuleOfSrc(src) { return src === 'eileen' ? 'eileen' : src === 'highway' ? 'highway' : 'ci'; } // 'ci' + 'poppromo' both belong to CI Visit Review
+function rsModuleOfSrc(src) { return src === 'eileen' ? 'eileen' : src === 'highway' ? 'highway' : src === 'repprogram' ? 'repprogram' : 'ci'; } // 'ci' + 'poppromo' both belong to CI Visit Review
 function rsLocalYmd(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
 
 function rsBuildEvents() {
@@ -7995,7 +7996,7 @@ function rsBuildEvents() {
     if (!cur || rank > cur.rank || (rank === cur.rank && (v.created_at > cur.v.created_at || (v.created_at === cur.v.created_at && v.id > cur.v.id)))) best[k] = { v, rank };
   });
   const recs = {};
-  CIV_ALL_REPORTS.concat(EIV_ALL_REPORTS, HIGHWAY_ALL_REPORTS).forEach(r => { recs[reportKey(r)] = r; });
+  CIV_ALL_REPORTS.concat(EIV_ALL_REPORTS, HIGHWAY_ALL_REPORTS, REP_ALL_REPORTS).forEach(r => { recs[reportKey(r)] = r; });
   const events = [];
   const recon = {};
   RS_MODULES.forEach(m => { recon[m.key] = { reviewed: 0, attributed: 0, unattributed: 0, nameOnly: 0 }; });
@@ -8056,7 +8057,7 @@ function rsCompute() {
   const byId = {}; const unattributed = [];
   sel.forEach(e => {
     if (!e.id) { unattributed.push(e); return; }
-    const r = byId[e.id] || (byId[e.id] = { id: e.id, label: e.label, flagged: nameOnlyIds.has(e.id), counts: { ci: 0, eileen: 0, extra: 0, highway: 0 }, total: 0 });
+    const r = byId[e.id] || (byId[e.id] = { id: e.id, label: e.label, flagged: nameOnlyIds.has(e.id), counts: { ci: 0, eileen: 0, extra: 0, highway: 0, repprogram: 0 }, total: 0 });
     r.counts[e.mod]++; r.total++;
   });
   const rows = Object.values(byId).sort((a, b) => b.total - a.total || a.label.localeCompare(b.label));
@@ -8088,9 +8089,9 @@ function rsExportCSV() {
   const d = rsCompute();
   downloadCSV('reviewer_summary.csv', d.rows.map(r => ({
     Rank: r.rank, Reviewer: r.label, 'CI Visit Review': r.counts.ci, 'Eileen Visit Review': r.counts.eileen,
-    'Extra Visit Review': r.counts.extra, 'Highway Partners Reviews': r.counts.highway, 'Total Audits': r.total,
+    'Extra Visit Review': r.counts.extra, 'Highway Partners Reviews': r.counts.highway, 'Rep Program': r.counts.repprogram, 'Total Audits': r.total,
     Note: r.flagged ? 'name only - not matched to an account' : ''
-  })).concat(d.unattributed.length ? [{ Rank: '', Reviewer: 'UNATTRIBUTED (flagged)', 'CI Visit Review': d.unattributed.filter(e => e.mod === 'ci').length, 'Eileen Visit Review': d.unattributed.filter(e => e.mod === 'eileen').length, 'Extra Visit Review': d.unattributed.filter(e => e.mod === 'extra').length, 'Highway Partners Reviews': d.unattributed.filter(e => e.mod === 'highway').length, 'Total Audits': d.unattributed.length, Note: 'reviewed with no recorded submitter' }] : []));
+  })).concat(d.unattributed.length ? [{ Rank: '', Reviewer: 'UNATTRIBUTED (flagged)', 'CI Visit Review': d.unattributed.filter(e => e.mod === 'ci').length, 'Eileen Visit Review': d.unattributed.filter(e => e.mod === 'eileen').length, 'Extra Visit Review': d.unattributed.filter(e => e.mod === 'extra').length, 'Highway Partners Reviews': d.unattributed.filter(e => e.mod === 'highway').length, 'Rep Program': d.unattributed.filter(e => e.mod === 'repprogram').length, 'Total Audits': d.unattributed.length, Note: 'reviewed with no recorded submitter' }] : []));
 }
 
 function renderReviewerSummary() {
@@ -8134,9 +8135,9 @@ function renderReviewerSummary() {
   const tbody = tableRows.length ? tableRows.map(r => `<tr class="rs-row${rsSelected === r.id ? ' rs-sel' : ''}" onclick="rsSelect('${esc(r.id)}')">
       <td class="num">${r.rank}</td>
       <td>${escHtml(r.label)}${r.flagged ? '<span class="rs-flag" title="Recorded by name only (Extra Visit Review) and not matched to a user account — flagged, not merged.">⚑ name only</span>' : ''}</td>
-      ${cell(r.counts.ci)}${cell(r.counts.eileen)}${cell(r.counts.extra)}${cell(r.counts.highway)}
+      ${cell(r.counts.ci)}${cell(r.counts.eileen)}${cell(r.counts.extra)}${cell(r.counts.highway)}${cell(r.counts.repprogram)}
       <td class="num total">${fmtNum(r.total)}</td></tr>`).join('')
-    : `<tr><td colspan="7" class="rs-empty">No reviewers match the current filters.</td></tr>`;
+    : `<tr><td colspan="8" class="rs-empty">No reviewers match the current filters.</td></tr>`;
 
   const bars = shown.length ? shown.map(r => `<div class="rs-bar-row${rsSelected === r.id ? ' rs-sel' : ''}" onclick="rsSelect('${esc(r.id)}')">
       <div class="rs-bar-label" title="${escHtml(r.label)}">${escHtml(r.label)}</div>
@@ -8159,7 +8160,7 @@ function renderReviewerSummary() {
   <div class="civr-header">
     <div>
       <h1>Reviewer's Summary</h1>
-      <div class="civr-progress-wrap"><span class="civr-progress-text">Completed audits per reviewer across CI, Eileen, Extra and Highway Partners reviews${rsLoadedAt ? ' &middot; updated ' + rsLoadedAt.toLocaleTimeString() : ''}${rsLoading ? ' &middot; refreshing…' : ''}</span></div>
+      <div class="civr-progress-wrap"><span class="civr-progress-text">Completed audits per reviewer across CI, Eileen, Extra, Highway Partners and Rep Program reviews${rsLoadedAt ? ' &middot; updated ' + rsLoadedAt.toLocaleTimeString() : ''}${rsLoading ? ' &middot; refreshing…' : ''}</span></div>
       ${identityHtml}
     </div>
     <div style="display:flex;gap:8px;align-items:center;">
@@ -8200,7 +8201,7 @@ function renderReviewerSummary() {
       <div class="rs-panel-head">Reviewer ranking <span>${fmtNum(shown.length)} reviewer${shown.length === 1 ? '' : 's'} &middot; click a header to sort, a row to highlight</span></div>
       <div class="rs-scroll">
         <table class="rs-table">
-          <thead><tr>${th('rank', 'Rank', 'num')}${th('label', 'Reviewer Name')}${th('ci', 'CI Visit Review', 'num')}${th('eileen', 'Eileen Visit Review', 'num')}${th('extra', 'Extra Visit Review', 'num')}${th('highway', 'Highway Partners Reviews', 'num')}${th('total', 'Total Audits', 'num')}</tr></thead>
+          <thead><tr>${th('rank', 'Rank', 'num')}${th('label', 'Reviewer Name')}${th('ci', 'CI Visit Review', 'num')}${th('eileen', 'Eileen Visit Review', 'num')}${th('extra', 'Extra Visit Review', 'num')}${th('highway', 'Highway Partners Reviews', 'num')}${th('repprogram', 'Rep Program', 'num')}${th('total', 'Total Audits', 'num')}</tr></thead>
           <tbody>${tbody}</tbody>
         </table>
       </div>
