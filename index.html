@@ -1141,6 +1141,11 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);hei
 .cc-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;}
 .cc-name{font-size:16px;font-weight:700;}
 .cc-count{font-size:11px;color:var(--muted);margin-top:2px;}
+.chain-card-parent{border-color:var(--orange);box-shadow:inset 3px 0 0 var(--orange);}
+.chain-card-child{box-shadow:inset 3px 0 0 var(--orange-dim);}
+.cc-bu-link{font-size:11px;color:var(--orange);margin-top:4px;cursor:pointer;display:inline-block;}
+.cc-bu-link:hover{text-decoration:underline;}
+.cc-parent-label{font-size:10px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:0.4px;}
 .score-donut-wrap{position:relative;width:56px;height:56px;flex-shrink:0;}
 .score-donut-wrap svg{transform:rotate(-90deg);}
 .donut-label{
@@ -2827,11 +2832,32 @@ function scoreBreakdownIcons(s) {
 
 // ── MAP ───────────────────────────────────────────────────────────────────────
 // ── MAP CHAIN SELECTOR (multi-select filter for the main Map tab) ─────────────
+// A visit labelled with a parent chain ("Circle K") is filed under its store's business unit (the door it was matched to).
+function mapVisitChain(s) {
+  if (s._mapCh === undefined) {
+    let ch = s.ch;
+    if (ch && Object.keys(CHAIN_PARENTS).some(p => normChain(p) === normChain(ch))) { const d = reportDoor({ src: s.src, id: s.id }); if (d && d.chain) ch = d.chain; }
+    s._mapCh = ch;
+  }
+  return s._mapCh;
+}
 function mapAllChains() {
   const set = new Set();
-  CI.forEach(s => { if (s.ch) set.add(s.ch); });
-  EILEEN.forEach(s => { if (s.ch) set.add(s.ch); });
+  CI.forEach(s => { const c = mapVisitChain(s); if (c) set.add(c); });
+  EILEEN.forEach(s => { const c = mapVisitChain(s); if (c) set.add(c); });
   return [...set].sort();
+}
+// Parent checkbox: on = every business unit shown, off = none.
+function mapChainToggleParent(p) {
+  const all = mapAllChains();
+  const kids = CHAIN_PARENTS[p].filter(k => all.includes(k));
+  const current = new Set(mapChainSelectedSet());
+  const allOn = kids.every(k => current.has(k));
+  kids.forEach(k => { if (allOn) current.delete(k); else current.add(k); });
+  mapChainFilter = (current.size === all.length) ? null : current;
+  renderMapChainSelector();
+  renderMapPins();
+  renderNotVisitedOverlay();
 }
 
 function mapChainSelectedSet() {
@@ -2884,6 +2910,23 @@ function mapChainSetSearch(v) {
   renderMapChainSelector();
 }
 
+// Chain checkboxes, with a parent chain's business units indented under one parent checkbox.
+function mapChainListHtml(all, filteredChains, selected) {
+  const item = (c, indent) => `<label class="map-chain-item"${indent ? ' style="padding-left:28px;"' : ''}><input type="checkbox" ${selected.has(c)?'checked':''} onchange="mapChainToggle('${esc(c)}')"> ${escHtml(c)}</label>`;
+  const q = mapChainSearchQuery, parentsDone = new Set();
+  let html = '';
+  filteredChains.forEach(c => {
+    const p = CHAIN_PARENT_OF[c];
+    if (!p) { html += item(c, false); return; }
+    if (parentsDone.has(p)) return;
+    parentsDone.add(p);
+    const kids = CHAIN_PARENTS[p].filter(k => all.includes(k) && (!q || k.toLowerCase().includes(q) || p.toLowerCase().includes(q)));
+    const on = kids.filter(k => selected.has(k)).length;
+    html += `<label class="map-chain-item" style="font-weight:600;"><input type="checkbox" ${on === kids.length ? 'checked' : ''} ${on > 0 && on < kids.length ? 'data-indeterminate="1"' : ''} onchange="mapChainToggleParent('${esc(p)}')"> ${escHtml(p)} <span style="color:var(--muted);font-weight:400;">· all business units</span></label>`;
+    kids.forEach(k => { html += item(k, true); });
+  });
+  return html;
+}
 function renderMapChainSelector() {
   const el = document.getElementById('map-chain-selector');
   if (!el) return;
@@ -2902,11 +2945,12 @@ function renderMapChainSelector() {
           <span onclick="mapChainDeselectAll()">Unselect All</span>
         </div>
         <div class="map-chain-list">
-          ${filteredChains.map(c => `<label class="map-chain-item"><input type="checkbox" ${selected.has(c)?'checked':''} onchange="mapChainToggle('${esc(c)}')"> ${escHtml(c)}</label>`).join('') || '<div style="padding:8px 12px;font-size:11px;color:var(--muted);">No chains match your search.</div>'}
+          ${mapChainListHtml(all, filteredChains, selected) || '<div style="padding:8px 12px;font-size:11px;color:var(--muted);">No chains match your search.</div>'}
         </div>
       </div>
     ` : ''}
   `;
+  el.querySelectorAll('[data-indeterminate]').forEach(x => { x.indeterminate = true; });
 }
 
 // Close the dropdown on any click outside it, without needing per-tab teardown logic.
@@ -2975,14 +3019,14 @@ function renderMapPins() {
 
   if (showCI) {
     CI.forEach(s => {
-      if (selectedChains !== null && !selectedChains.has(s.ch)) return;
+      if (selectedChains !== null && !selectedChains.has(mapVisitChain(s))) return;
       const m = makeCircleMarker(s, 'ci');
       if (m) mapMarkers.ci.push(m);
     });
   }
   if (showEileen) {
     EILEEN.forEach(s => {
-      if (selectedChains !== null && !selectedChains.has(s.ch)) return;
+      if (selectedChains !== null && !selectedChains.has(mapVisitChain(s))) return;
       const m = makeCircleMarker(s, 'eileen');
       if (m) mapMarkers.eileen.push(m);
     });
@@ -3553,6 +3597,51 @@ function setNotVisitedThreshold(v) {
 // ── CHAIN NAME NORMALIZATION (shared) ──────────────────────────────────────
 function normChain(c) { return (c||'').toUpperCase().replace(/[^A-Z0-9]/g,''); }
 
+// ── Parent chains (roll-ups) ─────────────────────────────────────────────────────────────────────────────
+// 2026-12-04: Circle K is split into its business units (client request). Every store now belongs to one unit;
+// field visits labelled plain "Circle K" were matched to a unit by address (circle_k_bu.ps1), the rest are
+// "Circle K - Unassigned". "Circle K" itself is a roll-up: a synthetic CHAINS row + SALES entry summed from its
+// units, and inChain() lets every door filter treat the parent name as "any of its units".
+const CHAIN_PARENTS = { 'Circle K': ['Circle K Florida', 'Circle K Coastal Carolinas', 'Circle K South Atlantic', 'Circle K - Unassigned'] };
+const CHAIN_PARENT_OF = {};
+Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => kids.forEach(k => { CHAIN_PARENT_OF[k] = p; }));
+function isParentChain(name) { return !!CHAIN_PARENTS[name]; }
+function inChain(doorChain, name) { return doorChain === name || (!!CHAIN_PARENTS[name] && CHAIN_PARENTS[name].includes(doorChain)); }
+function addParentChainRollups() {
+  Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => {
+    CHAINS = CHAINS.filter(c => c.chain !== p); // a leftover pre-split "Circle K" row must not double-count
+    const rows = CHAINS.filter(c => kids.includes(c.chain));
+    if (!rows.length) return;
+    const sum = f => rows.reduce((s, c) => s + (Number(c[f]) || 0), 0);
+    const nScored = sum('score_0') + sum('score_1') + sum('score_2') + sum('score_3') + sum('score_4');
+    const avg = nScored ? (sum('score_1') + 2 * sum('score_2') + 3 * sum('score_3') + 4 * sum('score_4')) / nScored : null;
+    CHAINS.push({
+      chain: p, total: sum('total'),
+      avg_score: avg === null ? null : Math.round(avg * 100) / 100,
+      health_pct: avg === null ? null : Math.round(avg / 4 * 1000) / 10,
+      score_4: sum('score_4'), score_3: sum('score_3'), score_2: sum('score_2'), score_1: sum('score_1'), score_0: sum('score_0'),
+      visit_impacts: sum('visit_impacts'), velocity: null, promo: null,
+      monthly_units: rows.some(c => c.monthly_units != null) ? sum('monthly_units') : null,
+      doors: sum('doors'), isParent: true, children: kids.slice()
+    });
+    // Sales roll-up: only months every unit with sales reports, so the trend never jumps when a unit's file starts.
+    if (SALES[p]) return;
+    const ss = kids.map(k => SALES[k]).filter(s => s && s.series && s.series.length);
+    if (!ss.length) return;
+    const common = ss.map(s => new Set(s.series.map(x => x.month))).reduce((a, b) => new Set([...a].filter(m => b.has(m))));
+    const series = [...common].sort().map(m => {
+      const pts = ss.map(s => s.series.find(x => x.month === m));
+      const dollarsKnown = pts.every(x => x.dollars != null);
+      return { month: m, units: pts.reduce((t, x) => t + (x.units || 0), 0), dollars: dollarsKnown ? pts.reduce((t, x) => t + x.dollars, 0) : null,
+               velocity: null, storeCount: pts.reduce((t, x) => t + (x.storeCount || 0), 0) };
+    });
+    if (!series.length) return;
+    const last = series[series.length - 1], prev = series[series.length - 2];
+    SALES[p] = { latest_monthly_units: last.units, latest_month: last.month, prev_monthly_units: prev ? prev.units : null,
+                 latest_velocity: null, has_dollars: last.dollars != null, latest_dollars: last.dollars, series, isRollup: true };
+  });
+}
+
 function chainSales(chainName) {
   // exact then fuzzy lookup into SALES keyed by original chain-sales-batch names
   if (SALES[chainName]) return SALES[chainName];
@@ -3593,7 +3682,7 @@ function ovBreadcrumbHtml() {
 
 function ovScopedDoors() {
   let list = DOORS;
-  if (ovPath.chain) list = list.filter(d => d.chain === ovPath.chain);
+  if (ovPath.chain) list = list.filter(d => inChain(d.chain, ovPath.chain));
   return list;
 }
 
@@ -3965,7 +4054,7 @@ function renderOverview() {
 // ══════════════════════════════════════════════════════════════════════════
 function doorVelocityDistributionSVG(chainName, highlightVelocity) {
   const w = 138, h = 66;
-  const doors = DOORS.filter(d => d.chain === chainName && d.realVelocity !== null && d.realVelocity !== undefined);
+  const doors = DOORS.filter(d => inChain(d.chain, chainName) && d.realVelocity !== null && d.realVelocity !== undefined);
   if (doors.length < 3) {
     return `<div style="width:${w}px;font-size:9px;color:var(--muted);text-align:center;padding:10px 6px;border:1px dashed var(--border);border-radius:8px;">Not enough store-level velocity data for a distribution (${doors.length} door${doors.length===1?'':'s'})</div>`;
   }
@@ -8321,7 +8410,7 @@ function chainVelocityStats(chainName) {
 }
 
 function avgScoreForChain(chainName) {
-  const doors = DOORS.filter(d => d.chain === chainName && d.latestScore !== null && d.latestScore !== undefined);
+  const doors = DOORS.filter(d => inChain(d.chain, chainName) && d.latestScore !== null && d.latestScore !== undefined);
   if (!doors.length) return null;
   return doors.reduce((s,d) => s + d.latestScore, 0) / doors.length;
 }
@@ -8701,7 +8790,7 @@ function cpToggleSection(name) { cpCollapsed[name] = !cpCollapsed[name]; renderS
 function cpToggleMapView() { cpMapView = !cpMapView; renderStoresTab(); }
 
 function chainRecentVisits(chainName, days) {
-  const doors = DOORS.filter(d => d.chain === chainName);
+  const doors = DOORS.filter(d => inChain(d.chain, chainName));
   let count = 0;
   doors.forEach(d => (d.visits||[]).forEach(v => {
     const ds = daysSince(v.month);
@@ -8760,7 +8849,7 @@ function cvaSetFilter(key, val) {
 function cvaSetTarget(val) { cvaTargetVelocity = val; renderStoresTab(); }
 
 function cvaComputeChainDoors(chainName) {
-  let doors = DOORS.filter(d => d.chain === chainName);
+  let doors = DOORS.filter(d => inChain(d.chain, chainName));
   if (cvaFilters.state) doors = doors.filter(d => d.state === cvaFilters.state);
   if (cvaFilters.city) doors = doors.filter(d => d.city === cvaFilters.city);
   if (cvaFilters.door) doors = doors.filter(d => d.key === cvaFilters.door);
@@ -8933,7 +9022,7 @@ function renderChainVelocityAnalyticsPanel(chainName) {
     </div>`;
   }
 
-  const allChainDoors = DOORS.filter(d => d.chain === chainName);
+  const allChainDoors = DOORS.filter(d => inChain(d.chain, chainName));
   const states = [...new Set(allChainDoors.map(d=>d.state).filter(Boolean))].sort();
   // Territory = City (same mapping used across this project since round 4). Cities/doors listed
   // here are scoped by State but NOT by the Territory/Store filters themselves, so picking
@@ -9019,7 +9108,7 @@ function cpVelocityLossDoors(chainName, doors) {
 function cpVlSetFilter(key, val) { cpVelocityFilters[key] = val; renderStoresTab(); }
 
 function exportChainReportCSV(chainName) {
-  const doors = DOORS.filter(d => d.chain === chainName);
+  const doors = DOORS.filter(d => inChain(d.chain, chainName));
   const doorKeys = new Set(doors.map(d => d.key));
   const actions = loadActions().filter(a => doorKeys.has(a.doorKey));
   const rows = actions.map(a => {
@@ -9794,7 +9883,7 @@ function renderStoresTab() {
     return;
   }
 
-  const doors = DOORS.filter(d => d.chain === chainName);
+  const doors = DOORS.filter(d => inChain(d.chain, chainName));
 
   const mapSectionBody = cpMapView
     ? `<div id="cp-chain-map" style="height:320px;border-radius:10px;overflow:hidden;border:1px solid var(--border);"></div>`
@@ -9889,6 +9978,8 @@ function renderStoresTab() {
 let chainsFilterState = { health: '', minVelocity: '', minDoors: '' };
 let chainsSearchTerm = '';
 let chainsSortMode = 'health_desc';
+let chainsCollapsedParents = {}; // parent chain name -> true while its business-unit cards are hidden
+function chainsToggleParent(p) { chainsCollapsedParents[p] = !chainsCollapsedParents[p]; renderChains(); }
 
 function chainsSetSearch(v) { chainsSearchTerm = v.toLowerCase(); renderChains(); }
 function chainsSetSort(v) { chainsSortMode = v; renderChains(); }
@@ -9907,6 +9998,7 @@ function chainStoreCount(chainName) {
   if (_chainStoreCountsSrc !== DOORS) {
     _chainStoreCounts = {};
     DOORS.forEach(d => { _chainStoreCounts[d.chain] = (_chainStoreCounts[d.chain] || 0) + 1; });
+    Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => { _chainStoreCounts[p] = kids.reduce((s, k) => s + (_chainStoreCounts[k] || 0), 0); });
     _chainStoreCountsSrc = DOORS;
   }
   return _chainStoreCounts[chainName] || 0;
@@ -9920,7 +10012,7 @@ function chainHealthStatus(avgScore) {
 }
 
 function chainDoorsVisitedWithinDays(chainName, days) {
-  return DOORS.filter(d => d.chain === chainName && d.visited && d.lastVisitMonth && (daysSince(d.lastVisitMonth) ?? 9999) <= days).length;
+  return DOORS.filter(d => inChain(d.chain, chainName) && d.visited && d.lastVisitMonth && (daysSince(d.lastVisitMonth) ?? 9999) <= days).length;
 }
 
 function chainSparklineSVG(chainName) {
@@ -9983,7 +10075,7 @@ function renderChains() {
     // must not be affected by whatever cvaFilters a different chain's Workspace view left behind.
     const minV = parseFloat(chainsFilterState.minVelocity) || 0;
     list = list.filter(x => {
-      const chainDoors = DOORS.filter(d => d.chain === x.c.chain);
+      const chainDoors = DOORS.filter(d => inChain(d.chain, x.c.chain));
       const { stats } = chainMatchedVelocityStats(chainDoors);
       return stats !== null && stats.mean !== null && stats.mean >= minV;
     });
@@ -10001,6 +10093,16 @@ function renderChains() {
     name_asc: (a,b) => a.c.chain.localeCompare(b.c.chain),
   };
   list.sort(sortFns[chainsSortMode] || sortFns.health_desc);
+  // Business units sit right after their parent chain's card (e.g. the Circle K roll-up); a collapsed parent hides them.
+  const listedChains = new Set(list.map(x => x.c.chain));
+  const grouped = [];
+  list.forEach(x => {
+    const par = CHAIN_PARENT_OF[x.c.chain];
+    if (par && listedChains.has(par)) return;
+    grouped.push(x);
+    if (x.c.isParent && !chainsCollapsedParents[x.c.chain]) list.filter(y => CHAIN_PARENT_OF[y.c.chain] === x.c.chain).forEach(y => grouped.push(y));
+  });
+  list = grouped;
 
   document.getElementById('chains-count-label').textContent = `${list.length} of ${CHAINS.length} chains`;
   const sortSel = document.getElementById('chains-sort-select');
@@ -10025,11 +10127,17 @@ function renderChains() {
     const pctOfAll = totalDoorsAll ? (storeCount / totalDoorsAll * 100).toFixed(1) : '0.0';
     const visited60 = chainDoorsVisitedWithinDays(c.chain, 60);
 
-    return `<div class="chain-card" onclick="drillChain('${esc(c.chain)}')">
+    const parentOf = CHAIN_PARENT_OF[c.chain];
+    const cardCls = c.isParent ? ' chain-card-parent' : (parentOf && listedChains.has(parentOf) ? ' chain-card-child' : '');
+    const buLine = c.isParent
+      ? `<div class="cc-bu-link" onclick="event.stopPropagation();chainsToggleParent('${esc(c.chain)}')">${chainsCollapsedParents[c.chain] ? '▸ Show' : '▾ Hide'} ${c.children.length} business units</div>`
+      : (parentOf ? `<div class="cc-parent-label">Business unit · ${escHtml(parentOf)}</div>` : '');
+    return `<div class="chain-card${cardCls}" onclick="drillChain('${esc(c.chain)}')">
       <div class="cc-header">
         <div>
           <div class="cc-name">${escHtml(c.chain)}</div>
           <div class="cc-count">${fmtNum(storeCount)} stores · ${fmtNum(c.total)} visits · avg ${c.avg_score!==null&&c.avg_score!==undefined?c.avg_score.toFixed(2):'—'}/4</div>
+          ${buLine}
         </div>
         <div class="score-donut-wrap">
           <svg width="56" height="56" viewBox="0 0 56 56">
@@ -10173,6 +10281,7 @@ function applyLoadedData(chainsRows, salesRows, salesMonthlyRows, visitsRows, do
     realVelocity: d.real_velocity, activePromo: d.active_promo
   }));
 
+  addParentChainRollups();
   buildDerivedIndexes();
 }
 
@@ -10188,6 +10297,7 @@ async function loadAllData() {
     EXTRA_VISITS = snap.EXTRA_VISITS || []; // same "absent from older snapshots" degradation as CHAIN_PROGRAMS above
     HIGHWAY = snap.HIGHWAY || []; // same degradation: absent from older snapshots -> empty Highway Partners Reviews tab, never an error
     CHAIN_PROMOS = snap.CHAIN_PROMOS || []; // absent until the promo calendar has been loaded -> every chain shows "no active promotion configured"
+    addParentChainRollups();
     buildDerivedIndexes();
     // No live Supabase connection on this build -- Actions/Report Status fall back to this
     // browser's own localStorage, same as the whole dashboard did before this migration.
