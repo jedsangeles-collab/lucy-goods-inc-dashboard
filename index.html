@@ -3614,6 +3614,31 @@ const CHAIN_PARENT_OF = {};
 Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => kids.forEach(k => { CHAIN_PARENT_OF[k] = p; }));
 function isParentChain(name) { return !!CHAIN_PARENTS[name]; }
 function inChain(doorChain, name) { return doorChain === name || (!!CHAIN_PARENTS[name] && CHAIN_PARENTS[name].includes(doorChain)); }
+// Review tabs (CI / Eileen / Extra / Highway / Rep): a visit labelled with a parent chain ("Circle K") is filed under its
+// matched door's business unit; a visit with no matched door goes to the parent's "- Unassigned" unit. The parent name stays
+// a filter option meaning "any of its units" (inChain). rec.ch is never rewritten (eivCkSubchain and promo logic read it).
+let REVIEW_BU_ADDR_CACHE = null;
+function reviewParentOf(ch) { const k = normChain(ch); return k ? (Object.keys(CHAIN_PARENTS).find(p => normChain(p) === k) || null) : null; }
+function reviewBUChain(ch, door) {
+  const p = reviewParentOf(ch); if (!p) return ch;
+  if (door && CHAIN_PARENTS[p].includes(door.chain)) return door.chain;
+  return CHAIN_PARENTS[p].find(k => /unassigned/i.test(k)) || p;
+}
+function reviewChainOf(rec) { return reviewBUChain(rec.ch, reviewParentOf(rec.ch) ? reportDoor(rec) : null); }
+// Extra visits carry no door key: match a parent-chain visit to a business-unit door on normalised address.
+function reviewBUDoorByAddress(parent, address) {
+  if (!REVIEW_BU_ADDR_CACHE || REVIEW_BU_ADDR_CACHE.n !== DOORS.length) {
+    const m = {}; DOORS.forEach(d => { const p = CHAIN_PARENT_OF[d.chain]; if (p) { const k = p + '|' + normChain(d.address); if (!m[k]) m[k] = d; } });
+    REVIEW_BU_ADDR_CACHE = { n: DOORS.length, m };
+  }
+  return REVIEW_BU_ADDR_CACHE.m[parent + '|' + normChain(address)] || null;
+}
+function reviewChainOptions(names) {
+  const set = new Set(names.filter(Boolean));
+  Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => { if (kids.some(k => set.has(k))) set.add(p); });
+  return [...set].sort((a, b) => a.localeCompare(b));
+}
+function reviewChainLabel(c) { return isParentChain(c) ? c + ' (all units)' : (CHAIN_PARENT_OF[c] ? '\u00a0\u00a0\u00a0' + c : c); }
 function addParentChainRollups() {
   Object.entries(CHAIN_PARENTS).forEach(([p, kids]) => {
     CHAINS = CHAINS.filter(c => c.chain !== p); // a leftover pre-split "Circle K" row must not double-count
@@ -5819,7 +5844,7 @@ function civrFilteredReports() {
   const q = civrSearchQuery.trim().toLowerCase();
   return CIV_ALL_REPORTS.filter(r => {
     if (!civMatchesDateFilter(r.vd, civrFilters)) return false;
-    if (civrFilters.chain && r.ch !== civrFilters.chain) return false;
+    if (civrFilters.chain && !inChain(reviewChainOf(r), civrFilters.chain)) return false;
     if (civrFilters.source && r.src !== civrFilters.source) return false;
     if (q) {
       const hay = [r.ch, r.a, r.ci, r.st, civDraftVerdict(r).notes].filter(Boolean).join(' ').toLowerCase();
@@ -6321,7 +6346,7 @@ function renderCiVisitReview() {
   const filtered = civrFilteredReports();
   const stats = civrStats();
   const evalCount = filtered.filter(r => getReportStatus(r) === 'Reviewed').length; // submitted evaluations within the current filters
-  const chains = [...new Set(CIV_ALL_REPORTS.map(r=>r.ch).filter(Boolean))].sort();
+  const chains = reviewChainOptions(CIV_ALL_REPORTS.map(reviewChainOf));
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / CIVR_PAGE_SIZE));
   if (civrPage >= totalPages) civrPage = totalPages - 1;
@@ -6388,7 +6413,7 @@ function renderCiVisitReview() {
     <label>Chain:</label>
     <select class="civr-select" onchange="civrSetFilter('chain', this.value)">
       <option value="">All chains</option>
-      ${chains.map(c=>`<option value="${esc(c)}" ${civrFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}
+      ${chains.map(c=>`<option value="${esc(c)}" ${civrFilters.chain===c?'selected':''}>${escHtml(reviewChainLabel(c))}</option>`).join('')}
     </select>
     <label>Status:</label>
     <select class="civr-select" onchange="civrSetFilter('status', this.value)">
@@ -6736,12 +6761,13 @@ function eivrEffectiveChain(rec, canonMap) {
   const key = normChain(rec.ch);
   return (key && map[key]) ? map[key] : EIVR_OTHERS;
 }
+function eivrReviewChain(rec, canonMap) { const c = eivrEffectiveChain(rec, canonMap); return reviewParentOf(c) ? reviewBUChain(c, reportDoor(rec)) : c; }
 function eivrFilteredReports() {
   const eivrChainMap = eivrChainCanonicalMap();
   const q = eivrSearchQuery.trim().toLowerCase();
   return EIV_ALL_REPORTS.filter(r => {
     if (!civMatchesDateFilter(r.vd, eivrFilters)) return false;
-    if (eivrFilters.chain && eivrEffectiveChain(r, eivrChainMap) !== eivrFilters.chain) return false;
+    if (eivrFilters.chain && !inChain(eivrReviewChain(r, eivrChainMap), eivrFilters.chain)) return false;
     if (q) {
       const hay = [eivrEffectiveChain(r, eivrChainMap), r.a, r.ci, r.st, civDraftVerdict(r).notes].filter(Boolean).join(' ').toLowerCase();
       if (!hay.includes(q)) return false;
@@ -6940,8 +6966,8 @@ function renderEileenVisitReview() {
   const stats = eivrStats();
   const evalCount = filtered.filter(r => getReportStatus(r) === 'Reviewed').length; // submitted evaluations within the current filters
   const eivrChainMap = eivrChainCanonicalMap();
-  const eivrEffectiveChains = EIV_ALL_REPORTS.map(r => eivrEffectiveChain(r, eivrChainMap));
-  const chains = [...new Set(eivrEffectiveChains.filter(c => c !== EIVR_OTHERS))].sort();
+  const eivrEffectiveChains = EIV_ALL_REPORTS.map(r => eivrReviewChain(r, eivrChainMap));
+  const chains = reviewChainOptions(eivrEffectiveChains.filter(c => c !== EIVR_OTHERS));
   if (eivrEffectiveChains.includes(EIVR_OTHERS)) chains.push(EIVR_OTHERS);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / EIVR_PAGE_SIZE));
@@ -7007,7 +7033,7 @@ function renderEileenVisitReview() {
     <label>Chain:</label>
     <select class="civr-select" onchange="eivrSetFilter('chain', this.value)">
       <option value="">All chains</option>
-      ${chains.map(c=>`<option value="${esc(c)}" ${eivrFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}
+      ${chains.map(c=>`<option value="${esc(c)}" ${eivrFilters.chain===c?'selected':''}>${escHtml(reviewChainLabel(c))}</option>`).join('')}
     </select>
     <label>Status:</label>
     <select class="civr-select" onchange="eivrSetFilter('status', this.value)">
@@ -7076,6 +7102,7 @@ function extraEffectiveChain(v, canonMap) {
   const key = normChain(v.chain);
   return (key && map[key]) ? map[key] : EXTRA_OTHERS;
 }
+function extraReviewChain(v, canonMap) { const c = extraEffectiveChain(v, canonMap), p = reviewParentOf(c); return p ? reviewBUChain(c, reviewBUDoorByAddress(p, v.address)) : c; }
 function extraFullAddress(v) {
   return [v.address, v.city, v.state, v.zip].filter(Boolean).join(', ');
 }
@@ -7112,7 +7139,7 @@ function extraFilteredVisits() {
   const q = extraSearchQuery.trim().toLowerCase();
   return EXTRA_VISITS.filter(v => {
     if (!civMatchesDateFilter(v.visitDate, extraFilters)) return false;
-    if (extraFilters.chain && extraEffectiveChain(v, canonMap) !== extraFilters.chain) return false;
+    if (extraFilters.chain && !inChain(extraReviewChain(v, canonMap), extraFilters.chain)) return false;
     if (extraFilters.evaluator && extraEvaluatorLabel(v) !== extraFilters.evaluator) return false;
     const status = getExtraStatus(v.id);
     if (extraFilters.status === 'pending' && status === 'Reviewed') return false;
@@ -7232,8 +7259,8 @@ function renderExtraVisitReview() {
   const stats = extraStats();
   const evalCount = filtered.filter(v => getExtraStatus(v.id) === 'Reviewed').length; // submitted evaluations within the current filters
   const canonMap = extraChainCanonicalMap();
-  const effectiveChains = EXTRA_VISITS.map(v => extraEffectiveChain(v, canonMap));
-  const chains = [...new Set(effectiveChains.filter(c => c !== EXTRA_OTHERS))].sort();
+  const effectiveChains = EXTRA_VISITS.map(v => extraReviewChain(v, canonMap));
+  const chains = reviewChainOptions(effectiveChains.filter(c => c !== EXTRA_OTHERS));
   if (effectiveChains.includes(EXTRA_OTHERS)) chains.push(EXTRA_OTHERS);
   const evaluators = [...new Set(EXTRA_VISITS.map(extraEvaluatorLabel))].sort();
 
@@ -7282,7 +7309,7 @@ function renderExtraVisitReview() {
     <label>Chain:</label>
     <select class="civr-select" onchange="extraSetFilter('chain', this.value)">
       <option value="">All chains</option>
-      ${chains.map(c=>`<option value="${esc(c)}" ${extraFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}
+      ${chains.map(c=>`<option value="${esc(c)}" ${extraFilters.chain===c?'selected':''}>${escHtml(reviewChainLabel(c))}</option>`).join('')}
     </select>
     <label>Evaluator:</label>
     <select class="civr-select" onchange="extraSetFilter('evaluator', this.value)">
@@ -7365,7 +7392,7 @@ function hwrFilteredReports() {
   const q = hwrSearchQuery.trim().toLowerCase();
   return HIGHWAY_ALL_REPORTS.filter(r => {
     if (!civMatchesDateFilter(r.vd, hwrFilters)) return false;
-    if (hwrFilters.chain && r.ch !== hwrFilters.chain) return false;
+    if (hwrFilters.chain && !inChain(reviewChainOf(r), hwrFilters.chain)) return false;
     if (hwrFilters.tobaccoReset && (r.tobaccoReset || '') !== hwrFilters.tobaccoReset) return false;
     if (q) {
       const hay = [r.ch, r.storeName, r.storeNo, r.a, r.ci, r.st, r.zip, civDraftVerdict(r).notes].filter(Boolean).join(' ').toLowerCase();
@@ -7578,7 +7605,7 @@ function renderHighwayReview() {
   const filtered = hwrFilteredReports();
   const stats = hwrStats();
   const evalCount = filtered.filter(r => getReportStatus(r) === 'Reviewed').length; // submitted evaluations within the current filters
-  const chains = [...new Set(HIGHWAY_ALL_REPORTS.map(r => r.ch).filter(Boolean))].sort();
+  const chains = reviewChainOptions(HIGHWAY_ALL_REPORTS.map(reviewChainOf));
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / HWR_PAGE_SIZE));
   if (hwrPage >= totalPages) hwrPage = totalPages - 1;
@@ -7643,7 +7670,7 @@ function renderHighwayReview() {
     <label>Chain:</label>
     <select class="civr-select" onchange="hwrSetFilter('chain', this.value)">
       <option value="">All chains</option>
-      ${chains.map(c=>`<option value="${esc(c)}" ${hwrFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}
+      ${chains.map(c=>`<option value="${esc(c)}" ${hwrFilters.chain===c?'selected':''}>${escHtml(reviewChainLabel(c))}</option>`).join('')}
     </select>
     <label>Status:</label>
     <select class="civr-select" onchange="hwrSetFilter('status', this.value)">
@@ -7775,7 +7802,7 @@ function rprFilteredReports() {
   const q = rprSearchQuery.trim().toLowerCase();
   return REP_ALL_REPORTS.filter(r => {
     if (!civMatchesDateFilter(r.vd, rprFilters)) return false;
-    if (rprFilters.chain && r.ch !== rprFilters.chain) return false;
+    if (rprFilters.chain && !inChain(reviewChainOf(r), rprFilters.chain)) return false;
     if (rprFilters.rep && r.rep !== rprFilters.rep) return false;
     if (rprFilters.stripsCorrect && String(r.stripsCorrect || '').toLowerCase() !== rprFilters.stripsCorrect) return false;
     if (rprFilters.replaced && rprReplacedKind(r.stripsReplaced) !== rprFilters.replaced) return false;
@@ -7900,7 +7927,7 @@ function renderRepProgram() {
   rprInstallImgGuard();
   const filtered = rprFilteredReports(), stats = rprStats();
   const evalCount = filtered.filter(r => getReportStatus(r) === 'Reviewed').length;
-  const chains = [...new Set(REP_ALL_REPORTS.map(r => r.ch).filter(Boolean))].sort();
+  const chains = reviewChainOptions(REP_ALL_REPORTS.map(reviewChainOf));
   const reps = [...new Set(REP_ALL_REPORTS.map(r => r.rep).filter(Boolean))].sort();
   const totalPages = Math.max(1, Math.ceil(filtered.length / RPR_PAGE_SIZE));
   if (rprPage >= totalPages) rprPage = totalPages - 1;
@@ -7957,7 +7984,7 @@ function renderRepProgram() {
     <label>Rep:</label>
     <select class="civr-select" onchange="rprSetFilter('rep', this.value)"><option value="">All reps</option>${reps.map(c=>`<option value="${esc(c)}" ${rprFilters.rep===c?'selected':''}>${escHtml(c)}</option>`).join('')}</select>
     <label>Chain:</label>
-    <select class="civr-select" onchange="rprSetFilter('chain', this.value)"><option value="">All chains</option>${chains.map(c=>`<option value="${esc(c)}" ${rprFilters.chain===c?'selected':''}>${escHtml(c)}</option>`).join('')}</select>
+    <select class="civr-select" onchange="rprSetFilter('chain', this.value)"><option value="">All chains</option>${chains.map(c=>`<option value="${esc(c)}" ${rprFilters.chain===c?'selected':''}>${escHtml(reviewChainLabel(c))}</option>`).join('')}</select>
     <label>Status:</label>
     <select class="civr-select" onchange="rprSetFilter('status', this.value)">
       <option value="">All</option>
