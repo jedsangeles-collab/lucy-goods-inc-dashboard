@@ -1868,6 +1868,7 @@ tr.pick-row.row-sel td:first-child,div.pick-row.row-sel{box-shadow:inset 3px 0 0
     <div class="tab" onclick="switchTab(&#39;highwayreview&#39;)" id="tab-highwayreview"><span class="tab-icon">🛣</span> Highway Partners</div>
     <div class="tab" onclick="switchTab(&#39;repprogram&#39;)" id="tab-repprogram"><span class="tab-icon">🧭</span> Rep Program</div>
     <div class="tab" onclick="switchTab(&#39;reviewersummary&#39;)" id="tab-reviewersummary"><span class="tab-icon">📊</span> Reviewer&#39;s Summary</div>
+    <div class="tab" onclick="switchTab(&#39;pricelist&#39;)" id="tab-pricelist"><span class="tab-icon">&#127991;&#65039;</span> Price List</div>
     <div class="tab" onclick="switchTab(&#39;backupexport&#39;)" id="tab-backupexport"><span class="tab-icon">💾</span> Backup &amp; Export</div>
   </div>
   <div class="topbar-right">
@@ -2670,6 +2671,11 @@ tr.pick-row.row-sel td:first-child,div.pick-row.row-sel{box-shadow:inset 3px 0 0
       <div id="rs-main"></div>
     </div>
 
+    <!-- PRICE LIST VIEW -->
+    <div id="view-pricelist" style="display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0;">
+      <div id="pl-main"></div>
+    </div>
+
     <!-- BACKUP & EXPORT VIEW -->
     <div id="view-backupexport" style="display:none;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:0;">
       <div id="bx-main"></div>
@@ -3332,7 +3338,7 @@ function switchTab(tab) {
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   document.getElementById('tab-'+tab).scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  const views = ['overview','cmcc','map','chains','stores','civisitreview','eileenvisitreview','extravisitreview','highwayreview','repprogram','reviewersummary','backupexport'];
+  const views = ['overview','cmcc','map','chains','stores','civisitreview','eileenvisitreview','extravisitreview','highwayreview','repprogram','reviewersummary','pricelist','backupexport'];
   views.forEach(v => { document.getElementById('view-'+v).style.display = (tab===v) ? 'flex' : 'none'; });
   currentTab = tab;
   if (tab === 'cmcc') renderCmcc();
@@ -3343,6 +3349,7 @@ function switchTab(tab) {
   if (tab === 'repprogram') renderRepProgram();
   if (tab === 'reviewersummary') { renderReviewerSummary(); rsLoad(); }
   if (tab === 'backupexport') renderBackupExport();
+  if (tab === 'pricelist') plLoad();
   if (tab === 'map' && !leafletMap) initMap();
   if (tab === 'map' && leafletMap) setTimeout(() => leafletMap.invalidateSize(), 50);
   if (tab === 'overview') renderOverview();
@@ -5440,6 +5447,7 @@ function civRerenderActive() {
   else if (currentTab === 'repprogram') renderRepProgram();
   else if (currentTab === 'reviewersummary') { renderReviewerSummary(); if (rsVersions === null && civCurrentUser()) rsLoad(); }
   else if (currentTab === 'backupexport') renderBackupExport();
+  else if (currentTab === 'pricelist') plLoad();
 }
 
 function civSetVerdictAnswer(src, id, field, value) {
@@ -11489,6 +11497,157 @@ CM.exportXlsx = function (kind, enc) {
 
 </script>
 <!-- CMCC:END -->
+<!-- PL:START -->
+<style>
+#view-pricelist .civr-header{background:#fff;border-bottom:1px solid #e0ddd6;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+#view-pricelist .civr-header h1{font-size:17px;font-weight:600;color:#1a1a18;margin:0;}
+#view-pricelist .civr-progress-wrap{display:flex;align-items:center;gap:8px;margin-top:5px;}
+#view-pricelist .civr-progress-text{font-size:12px;color:#888;}
+#view-pricelist .pl-wrap{padding:20px 24px;display:flex;flex-direction:column;gap:16px;width:100%;max-width:900px;box-sizing:border-box;min-width:0;}
+#view-pricelist .pl-card{background:#fff;border:1px solid #e0ddd6;border-radius:10px;padding:16px 18px;min-width:0;}
+#view-pricelist #pl-table{overflow-x:auto;}
+#view-pricelist .pl-muted{font-size:12px;color:#777;line-height:1.5;}
+#view-pricelist .pl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:#333;}
+#view-pricelist .pl-tools select,#view-pricelist .pl-tools input{font-size:13px;padding:6px 9px;border:1px solid #d6d3cb;border-radius:7px;background:#fff;color:#1a1a18;}
+#view-pricelist .pl-tools input{min-width:200px;}
+#view-pricelist .pl-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
+#view-pricelist .pl-tile{background:#f6f5f0;border-radius:8px;padding:10px 12px;}
+#view-pricelist .pl-tile b{display:block;font-size:18px;font-weight:700;color:#1a1a18;font-variant-numeric:tabular-nums;}
+#view-pricelist .pl-tile span{font-size:11px;color:#777;}
+#view-pricelist table.pl-tbl{width:100%;border-collapse:collapse;font-size:13px;}
+#view-pricelist .pl-tbl th{text-align:left;color:#999;font-size:10px;text-transform:uppercase;letter-spacing:.05em;padding:6px 8px;border-bottom:1px solid #e0ddd6;cursor:pointer;user-select:none;white-space:nowrap;}
+#view-pricelist .pl-tbl th.num,#view-pricelist .pl-tbl td.num{text-align:right;font-variant-numeric:tabular-nums;}
+#view-pricelist .pl-tbl th.on{color:#1a1a18;}
+#view-pricelist .pl-tbl td{padding:7px 8px;border-bottom:1px solid #f0efe8;color:#1a1a18;}
+#view-pricelist .pl-tbl tr:hover td{background:#fafaf6;}
+#view-pricelist .pl-code{display:inline-block;min-width:26px;font-weight:600;}
+#view-pricelist .pl-none{color:#aaa;}
+#view-pricelist .pl-up{color:#b03020;}
+#view-pricelist .pl-err{color:#b03020;}
+@media (max-width:640px){#view-pricelist .pl-wrap{padding:14px 12px;}#view-pricelist .pl-tools input{min-width:0;flex:1;}}
+</style>
+<script>
+// ── PRICE LIST TAB (2026-12-07) ──────────────────────────────────────────────────
+// Lucy retail price per can by state (Pouches vs Breakers) from Supabase state_retail_prices
+// (one row per as_of + state; loaded by load_state_retail_prices.ps1 from the client's "LucyRetails<date>.xlsx").
+// Read-only. Newest list shown by default; older lists stay selectable. Signed-in users only (RLS).
+const PL_STATE_NAMES = {AL:'Alabama',AK:'Alaska',AZ:'Arizona',AR:'Arkansas',CA:'California',CO:'Colorado',CT:'Connecticut',DE:'Delaware',DC:'District of Columbia',FL:'Florida',GA:'Georgia',HI:'Hawaii',ID:'Idaho',IL:'Illinois',IN:'Indiana',IA:'Iowa',KS:'Kansas',KY:'Kentucky',LA:'Louisiana',ME:'Maine',MD:'Maryland',MA:'Massachusetts',MI:'Michigan',MN:'Minnesota',MS:'Mississippi',MO:'Missouri',MT:'Montana',NE:'Nebraska',NV:'Nevada',NH:'New Hampshire',NJ:'New Jersey',NM:'New Mexico',NY:'New York',NC:'North Carolina',ND:'North Dakota',OH:'Ohio',OK:'Oklahoma',OR:'Oregon',PA:'Pennsylvania',RI:'Rhode Island',SC:'South Carolina',SD:'South Dakota',TN:'Tennessee',TX:'Texas',UT:'Utah',VT:'Vermont',VA:'Virginia',WA:'Washington',WV:'West Virginia',WI:'Wisconsin',WY:'Wyoming'};
+let plRows = null, plLoading = false, plError = '', plAsOf = null, plSort = { col: 'state', dir: 1 }, plQuery = '';
+
+async function plLoad(force) {
+  if (usingEmbeddedSnapshot || !civCurrentUser()) { renderPriceList(); return; }
+  if (plLoading || (plRows && !force)) { renderPriceList(); return; }
+  plLoading = true; plError = ''; renderPriceList();
+  try {
+    const { data, error } = await sb.from('state_retail_prices')
+      .select('as_of,state,pouches_retail,breakers_retail,source_file')
+      .order('as_of', { ascending: false }).order('state');
+    if (error) throw new Error(error.message);
+    plRows = data || [];
+    if (!plAsOf || !plRows.some(r => r.as_of === plAsOf)) plAsOf = plRows.length ? plRows[0].as_of : null;
+  } catch (e) {
+    plError = String(e && e.message || e);
+  }
+  plLoading = false;
+  renderPriceList();
+}
+
+function plMoney(v) { return v == null ? '' : '$' + Number(v).toFixed(2); }
+function plDateLabel(d) { const p = String(d || '').split('-'); return p.length === 3 ? `${+p[1]}/${+p[2]}/${p[0]}` : String(d || ''); }
+
+function plCurrentRows() {
+  const q = plQuery.trim().toLowerCase();
+  const rows = (plRows || []).filter(r => r.as_of === plAsOf)
+    .filter(r => !q || r.state.toLowerCase().includes(q) || String(PL_STATE_NAMES[r.state] || '').toLowerCase().includes(q))
+    .map(r => Object.assign({}, r, { diff: (r.pouches_retail != null && r.breakers_retail != null) ? Number(r.breakers_retail) - Number(r.pouches_retail) : null }));
+  const { col, dir } = plSort;
+  rows.sort((a, b) => {
+    const x = a[col], y = b[col];
+    if (x == null && y == null) return a.state.localeCompare(b.state);
+    if (x == null) return 1;            // blank prices always sort last
+    if (y == null) return -1;
+    if (col === 'state') return dir * String(x).localeCompare(String(y));
+    return dir * (Number(x) - Number(y)) || a.state.localeCompare(b.state);
+  });
+  return rows;
+}
+
+function plSetSort(col) {
+  plSort = plSort.col === col ? { col, dir: -plSort.dir } : { col, dir: col === 'state' ? 1 : -1 };
+  plRenderTable();
+}
+function plSetQuery(v) { plQuery = v; plRenderTable(); }
+function plSetAsOf(v) { plAsOf = v; plRenderTable(); plRenderTiles(); }
+
+function plRenderTiles() {
+  const el = document.getElementById('pl-tiles'); if (!el) return;
+  const all = (plRows || []).filter(r => r.as_of === plAsOf);
+  const pv = all.map(r => r.pouches_retail).filter(v => v != null).map(Number);
+  const bv = all.map(r => r.breakers_retail).filter(v => v != null).map(Number);
+  const range = a => a.length ? `${plMoney(Math.min(...a))} – ${plMoney(Math.max(...a))}` : '—';
+  const higher = all.filter(r => r.pouches_retail != null && r.breakers_retail != null && Number(r.breakers_retail) > Number(r.pouches_retail)).length;
+  const noB = all.filter(r => r.breakers_retail == null).length;
+  el.innerHTML = `<div class="pl-tile"><b>${all.length}</b><span>states on this list</span></div>
+    <div class="pl-tile"><b>${range(pv)}</b><span>Pouches retail per can</span></div>
+    <div class="pl-tile"><b>${range(bv)}</b><span>Breakers retail per can${noB ? ` (${noB} state${noB === 1 ? '' : 's'} with no price)` : ''}</span></div>
+    <div class="pl-tile"><b>${higher}</b><span>states where Breakers cost more than Pouches</span></div>`;
+}
+
+function plRenderTable() {
+  const el = document.getElementById('pl-table'); if (!el) return;
+  const rows = plCurrentRows();
+  const th = (col, label, num) => `<th class="${num ? 'num' : ''}${plSort.col === col ? ' on' : ''}" onclick="plSetSort('${col}')">${label}${plSort.col === col ? (plSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`;
+  const body = rows.map(r => `<tr>
+      <td><span class="pl-code">${escHtml(r.state)}</span> ${escHtml(PL_STATE_NAMES[r.state] || '')}</td>
+      <td class="num">${r.pouches_retail == null ? '<span class="pl-none">no price</span>' : plMoney(r.pouches_retail)}</td>
+      <td class="num">${r.breakers_retail == null ? '<span class="pl-none">no price</span>' : plMoney(r.breakers_retail)}</td>
+      <td class="num">${r.diff == null ? '<span class="pl-none">—</span>' : (Math.abs(r.diff) < 0.005 ? 'same' : `<span class="${r.diff > 0 ? 'pl-up' : ''}">${r.diff > 0 ? '+' : '−'}${plMoney(Math.abs(r.diff))}</span>`)}</td>
+    </tr>`).join('');
+  el.innerHTML = `<table class="pl-tbl"><thead><tr>${th('state', 'State')}${th('pouches_retail', 'Pouches retail', 1)}${th('breakers_retail', 'Breakers retail', 1)}${th('diff', 'Breakers vs Pouches', 1)}</tr></thead>
+    <tbody>${body || `<tr><td colspan="4" class="pl-muted">No state matches “${escHtml(plQuery)}”.</td></tr>`}</tbody></table>`;
+}
+
+function renderPriceList() {
+  const el = document.getElementById('pl-main');
+  if (!el) return;
+  const u = civCurrentUser();
+  const head = `<div class="civr-header"><div><h1>Price List</h1>
+      <div class="civr-progress-wrap"><span class="civr-progress-text">Lucy retail price per can by state, Pouches vs Breakers</span></div>
+      ${u ? `<div class="civauth-identity">Logged in as: <strong>${escHtml(u.fullName)}</strong> (${escHtml(u.role)}) <span class="civauth-signout" onclick="civSignOut()">Log out</span></div>` : ''}
+    </div></div>`;
+  if (usingEmbeddedSnapshot) {
+    el.innerHTML = `${renderCivReadOnlyBanner()}<div class="civr-header"><div><h1>Price List</h1></div></div>
+      <div class="pl-wrap"><div class="pl-card"><div class="pl-muted">This preview can't reach the live database. Open the live dashboard on GitHub Pages and log in to see the price list.</div></div></div>`;
+    return;
+  }
+  const gate = civAuthGateHtml('Price List', 'plauth');
+  if (gate) { el.innerHTML = gate; return; }
+  if (plLoading && !plRows) { el.innerHTML = head + `<div class="pl-wrap"><div class="pl-card"><div class="pl-muted">Loading the price list…</div></div></div>`; return; }
+  if (plError) {
+    const missing = /state_retail_prices|does not exist|schema cache/i.test(plError);
+    el.innerHTML = head + `<div class="pl-wrap"><div class="pl-card"><div class="pl-muted ${missing ? '' : 'pl-err'}">${missing
+      ? 'The price list table isn\'t set up in the database yet. An admin needs to run <code>migrate_state_retail_prices.sql</code> once, then load the list.'
+      : 'Couldn\'t load the price list: ' + escHtml(plError)}</div>
+      <div style="margin-top:10px"><button class="bx-go" style="font-size:13px;padding:7px 16px;border:none;border-radius:7px;background:#00A67E;color:#fff;cursor:pointer" onclick="plLoad(true)">Try again</button></div></div></div>`;
+    return;
+  }
+  if (!plRows || !plRows.length) { el.innerHTML = head + `<div class="pl-wrap"><div class="pl-card"><div class="pl-muted">No price list has been loaded yet.</div></div></div>`; return; }
+  const dates = [...new Set(plRows.map(r => r.as_of))];
+  const src = (plRows.find(r => r.as_of === plAsOf) || {}).source_file || '';
+  el.innerHTML = head + `<div class="pl-wrap">
+      <div class="pl-tools">
+        <label>Price list <select onchange="plSetAsOf(this.value)">${dates.map(d => `<option value="${escHtml(d)}"${d === plAsOf ? ' selected' : ''}>${escHtml(plDateLabel(d))}${d === dates[0] ? ' (latest)' : ''}</option>`).join('')}</select></label>
+        <input type="search" placeholder="Search state" value="${escHtml(plQuery)}" oninput="plSetQuery(this.value)" aria-label="Search state">
+      </div>
+      <div class="pl-tiles" id="pl-tiles"></div>
+      <div class="pl-card" id="pl-table"></div>
+      <div class="pl-muted">Retail price per can as listed by Lucy${src ? ` (${escHtml(src)})` : ''}. “No price” means the list had no price for that state. Click a column to sort.</div>
+    </div>`;
+  plRenderTiles();
+  plRenderTable();
+}
+</script>
+<!-- PL:END -->
 <!-- BX:START -->
 <style>
 #view-backupexport .civr-header{background:#fff;border-bottom:1px solid #e0ddd6;padding:14px 24px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
@@ -11548,6 +11707,7 @@ const BX_TABLES = [
   { t: 'chain_promotions',      f: '03_promos',     key: ['chain', 'month_start'], d: 'Promo calendar by chain and month (promo_period, load_source)' },
   { t: 'chain_programs',        f: '03_promos',     key: ['chain', 'cycle'],    d: 'POP program completion by chain and cycle' },
   { t: 'promo_reference',       f: '03_promos',     key: ['source_file', 'row_no'], d: 'Reference promo rows from the handoff source files' },
+  { t: 'state_retail_prices',   f: '03_promos',     key: ['as_of', 'state'],   d: 'Lucy retail price per can by state (Pouches / Breakers), one list per date' },
   { t: 'visits',                f: '04_visits',     key: ['src', 'id'],         d: 'Store visits from every provider; src column = ci / eileen / clarks / poppromo / ... ; ph = photo URLs' },
   { t: 'door_visits',           f: '04_visits',     key: ['id'],                d: 'Door-level visit observations (POP kit, shelf strip, facings, photos, photo categories)' },
   { t: 'extra_visits',          f: '04_visits',     key: ['id'],                d: 'Extra / internal-rep visits (Josh, Brendan Hawaii, ...)' },
