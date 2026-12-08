@@ -4619,12 +4619,12 @@ function reportVerdictRow(rec, verdict, updatedAt, extras) {
       decision_decided_by: civCurrentUser() ? civCurrentUser().fullName : null
     });
   }
-  if ((rec.src === 'eileen' || civIsBA(rec.src)) && EIV_COLS_READY && extras) Object.assign(row, extras.db);
+  if ((rec.src === 'eileen' || rec.src === 'highway' || civIsBA(rec.src)) && EIV_COLS_READY && extras) Object.assign(row, extras.db); // 2026-12-09: Highway Partners uses the Eileen review block, so it records the same condition / promotion snapshot / reviewer
   return row;
 }
 function setReportVerdict(rec, verdict) {
   const updatedAt = new Date().toISOString();
-  const extras = rec.src === 'eileen' ? eivReviewExtras(rec, verdict, updatedAt) : civIsBA(rec.src) ? civPopReviewExtras(rec, verdict, updatedAt) : null;
+  const extras = (rec.src === 'eileen' || rec.src === 'highway') ? eivReviewExtras(rec, verdict, updatedAt) : civIsBA(rec.src) ? civPopReviewExtras(rec, verdict, updatedAt) : null;
   REPORT_VERDICT_CACHE[reportKey(rec)] = Object.assign({}, verdict, extras ? extras.camel : {}, { updatedAt });
   if (usingEmbeddedSnapshot) {
     localStorage.setItem('lucyReportVerdicts_v1', JSON.stringify(REPORT_VERDICT_CACHE));
@@ -5514,7 +5514,7 @@ function civToggleFlag(src, id) {
 }
 function civSubmitVerdict(src, id) {
   if (!civCanEdit()) return;
-  if (src === 'eileen') { eivSubmit(id); return; } // Eileen has its own validated, wait-for-the-database submit (also what "Save Changes" uses)
+  if (src === 'eileen' || src === 'highway') { eivSubmit(id, src); return; } // Eileen (and, since 2026-12-09, Highway Partners) has its own validated, wait-for-the-database submit (also what "Save Changes" uses)
   const rec = { src, id };
   const draft = civDraftVerdict(rec);
   civPopFillDefaults(src, draft); // POP Marketing Check: Missing facings' preselected 0 (Before and After) is saved as 0
@@ -6652,20 +6652,21 @@ function eivVisitSeq(rec) {
 const EIV_SUBMITTING = new Set(); // reportKeys whose Submit is in flight -- the duplicate-submit lock
 const EIV_MSG = {};               // per visit id: { type: 'error' | 'ok', text } shown above the Submit button
 function eivSetMsg(id, type, text) { EIV_MSG[id] = { type, text }; }
-function eivSetFacings(id, n) {
+// 2026-12-09: these handlers take the report's source (default 'eileen') because the Highway Partners tab now uses the same review block.
+function eivSetFacings(id, n, src = 'eileen') {
   if (!civCanEdit()) return;
-  const rec = { src: 'eileen', id }, draft = civDraftVerdict(rec), prev = draft.facingsEmptyCount;
+  const rec = { src, id }, draft = civDraftVerdict(rec), prev = draft.facingsEmptyCount;
   draft.facingsEmptyCount = n;
   civDirtySet.add(reportKey(rec));
-  civLogAudit('edit', { chain: civReportChain('eileen', id), door_key: civReportDoorKey('eileen', id), report_id: id, field: 'facingsEmptyCount', previous_value: prev == null ? null : String(prev), new_value: String(n) });
+  civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field: 'facingsEmptyCount', previous_value: prev == null ? null : String(prev), new_value: String(n) });
   delete EIV_MSG[id]; civRerenderActive();
 }
-function eivSetCondition(id, key) {
+function eivSetCondition(id, key, src = 'eileen') {
   if (!civCanEdit()) return;
-  const rec = { src: 'eileen', id }, draft = civDraftVerdict(rec), prev = eivConditionOf(draft);
+  const rec = { src, id }, draft = civDraftVerdict(rec), prev = eivConditionOf(draft);
   eivApplyCondition(draft, key);
   civDirtySet.add(reportKey(rec));
-  civLogAudit('edit', { chain: civReportChain('eileen', id), door_key: civReportDoorKey('eileen', id), report_id: id, field: 'shelfStripCondition', previous_value: prev, new_value: key });
+  civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field: 'shelfStripCondition', previous_value: prev, new_value: key });
   delete EIV_MSG[id]; civRerenderActive();
 }
 // Saves one Eileen review and WAITS for the database (unlike setReportVerdict's fire-and-forget), so the caller can tell the reviewer it failed.
@@ -6682,8 +6683,8 @@ async function eivPersist(rec, verdict) {
   REPORT_STATUS_CACHE[reportKey(rec)] = { status: 'Reviewed', updatedAt };
   return null;
 }
-async function eivSubmit(id) {
-  const rec = EILEEN.find(r => r.id === id), key = reportKey({ src: 'eileen', id });
+async function eivSubmit(id, src = 'eileen') {
+  const rec = (src === 'highway' ? HIGHWAY_ALL_REPORTS : EILEEN).find(r => r.id === id), key = reportKey({ src, id });
   if (!rec || !civCanEdit() || EIV_SUBMITTING.has(key) || getReportStatus(rec) === 'Reviewed') return; // no permission / already sending / already submitted
   const draft = civDraftVerdict(rec);
   // Required: a shelf strip condition. Missing facings always has a value (0 unless changed), and must be a whole number 0-8.
@@ -6692,7 +6693,7 @@ async function eivSubmit(id) {
   if (!Number.isInteger(facings) || facings < 0 || facings > 8) problems.push('Missing facings must be a number from 0 to 8.');
   if (problems.length) {
     eivSetMsg(id, 'error', problems.join(' ')); civRerenderActive();
-    const card = document.getElementById('eivr-card-' + id); if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    const card = document.getElementById((src === 'highway' ? 'hwr-card-' : 'eivr-card-') + id); if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
     return;
   }
   draft.facingsEmptyCount = facings; // the default 0 becomes an explicit, saved answer
@@ -6701,14 +6702,14 @@ async function eivSubmit(id) {
   try { err = await eivPersist(rec, draft); } catch (e) { err = e; }
   EIV_SUBMITTING.delete(key);
   if (err) {
-    console.error('Eileen review submit failed', err);
+    console.error((src === 'highway' ? 'Highway' : 'Eileen') + ' review submit failed', err);
     eivSetMsg(id, 'error', 'Could not submit: ' + ((err && err.message) || 'network problem') + '. Your selections are kept. Tap Submit to try again.');
     civRerenderActive(); return;
   }
-  const versionSnapshot = Object.assign({}, draft, { src: 'eileen', velocitySnapshot: civrVelocitySnapshot(rec) });
+  const versionSnapshot = Object.assign({}, draft, { src, velocitySnapshot: civrVelocitySnapshot(rec) });
   delete CIV_VERDICT_DRAFT[key]; civDirtySet.delete(key);
   civSaveVersion(id, versionSnapshot).then(version => {
-    civLogAudit('save', { chain: rec.ch, door_key: civReportDoorKey('eileen', id), report_id: id, version_id: version ? version.id : null });
+    civLogAudit('save', { chain: rec.ch, door_key: civReportDoorKey(src, id), report_id: id, version_id: version ? version.id : null });
   });
   eivSetMsg(id, 'ok', '✓ Review submitted at ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }));
   civRerenderActive();
@@ -6850,6 +6851,7 @@ function eivPromoBlockHtml(rec, draft, locked) {
 // The Eileen review block, top to bottom: Missing facings (left) | active promotion above the Shelf strip condition (right); then Decision, quick notes,
 // any error / confirmation, Flag / Discard, and SUBMIT last (full width, at the bottom of the card -- never replaced by auto-save).
 function eivrVerdictBarHtml(rec, draft, status) {
+  const S = rec.src === 'highway' ? 'highway' : 'eileen'; // 2026-12-09: the Highway Partners tab renders this same block; S is passed to every handler
   const locked = status === 'Reviewed';
   const canEdit = civCanEdit();
   const dis = (canEdit && !locked) ? '' : 'disabled'; // a submitted review is read-only until Undo, so it can't be overwritten by accident
@@ -6872,11 +6874,11 @@ function eivrVerdictBarHtml(rec, draft, status) {
      <div class="eiv-col">
       <div class="eiv-block eiv-facings">
         <div class="eiv-h">Missing facings</div>
-        <div class="eiv-nums" role="group" aria-label="Missing facings">${[0,1,2,3,4,5,6,7,8].map(n => `<button class="eiv-num ${facings === n ? 'on' : ''}" ${dis} aria-pressed="${facings === n}" onclick="eivSetFacings(${rec.id}, ${n})">${n}</button>`).join('')}</div>
+        <div class="eiv-nums" role="group" aria-label="Missing facings">${[0,1,2,3,4,5,6,7,8].map(n => `<button class="eiv-num ${facings === n ? 'on' : ''}" ${dis} aria-pressed="${facings === n}" onclick="eivSetFacings(${rec.id}, ${n}, '${S}')">${n}</button>`).join('')}</div>
       </div>
       <div class="eiv-block eiv-decision">
       <div class="eiv-h">Decision</div>
-      <select class="civr-select eiv-decision-select" ${dis} onchange="eivSetDecisionOverride(${rec.id}, this.value)">
+      <select class="civr-select eiv-decision-select" ${dis} onchange="eivSetDecisionOverride(${rec.id}, this.value, '${S}')">
         <option value="no_action_needed" ${finalDecision==='no_action_needed'?'selected':''}>No Action Needed</option>
         <option value="send_shelf_strip" ${finalDecision==='send_shelf_strip'?'selected':''}>Send Shelf Strip</option>
         <option value="customer_impact_visit" ${finalDecision==='customer_impact_visit'?'selected':''}>Customer Impact Visit</option>
@@ -6887,7 +6889,7 @@ function eivrVerdictBarHtml(rec, draft, status) {
       <span class="civr-tbtn ${decisionStatus==='manual_override'?'civr-on-na':'civr-on-yes'}" style="pointer-events:none; display:inline-block; margin-top:2px;">${decisionStatus==='manual_override'?'Manually Overridden':'Automatic'}</span>
       <div class="eiv-notes">
         <span class="civr-notes-label">Quick notes</span>
-        <input type="text" class="civr-notes-input" placeholder="Add a note…" value="${esc(draft.notes||'')}" ${dis} onchange="civSetNote('eileen', ${rec.id}, this.value)" oninput="civSetNote('eileen', ${rec.id}, this.value)">
+        <input type="text" class="civr-notes-input" placeholder="Add a note…" value="${esc(draft.notes||'')}" ${dis} onchange="civSetNote('${S}', ${rec.id}, this.value)" oninput="civSetNote('${S}', ${rec.id}, this.value)">
       </div>
       </div>
      </div>
@@ -6895,17 +6897,17 @@ function eivrVerdictBarHtml(rec, draft, status) {
       <div class="eiv-block eiv-strip">
         ${eivPromoBlockHtml(rec, draft, locked)}
         <div class="eiv-h">Shelf strip condition</div>
-        <div class="eiv-opts${m && m.type === 'error' && !cond ? ' eiv-need' : ''}" role="group" aria-label="Shelf strip condition">${EIV_STRIP_OPTIONS.map(o => `<button class="eiv-opt eiv-opt-${o.key} ${cond === o.key ? 'on' : ''}" ${dis} aria-pressed="${cond === o.key}" onclick="eivSetCondition(${rec.id}, '${o.key}')">${o.label}</button>`).join('')}</div>
+        <div class="eiv-opts${m && m.type === 'error' && !cond ? ' eiv-need' : ''}" role="group" aria-label="Shelf strip condition">${EIV_STRIP_OPTIONS.map(o => `<button class="eiv-opt eiv-opt-${o.key} ${cond === o.key ? 'on' : ''}" ${dis} aria-pressed="${cond === o.key}" onclick="eivSetCondition(${rec.id}, '${o.key}', '${S}')">${o.label}</button>`).join('')}</div>
       </div>
       <div class="eiv-block eiv-sub">
         ${m ? `<div class="eiv-msg ${m.type}" role="alert">${escHtml(m.text)}</div>` : ''}
         ${!canEdit ? '<div class="eiv-msg warn">Read-only: sign in with an editor account to submit reviews.</div>' : ''}
         ${reviewer}
         <div class="eiv-actions">
-          <button class="civr-flag-btn ${draft.flag?'civr-flagged':''}" ${dis} onclick="civToggleFlag('eileen', ${rec.id})">⚑ Flag</button>
-          ${isDirty && canEdit && !locked ? `<button class="civr-flag-btn" onclick="civDiscardChanges('eileen', ${rec.id})">Discard</button>` : ''}
+          <button class="civr-flag-btn ${draft.flag?'civr-flagged':''}" ${dis} onclick="civToggleFlag('${S}', ${rec.id})">⚑ Flag</button>
+          ${isDirty && canEdit && !locked ? `<button class="civr-flag-btn" onclick="civDiscardChanges('${S}', ${rec.id})">Discard</button>` : ''}
         </div>
-        <button class="eiv-submit ${locked?'done':''}" ${(!canEdit || locked || busy) ? 'disabled' : ''} onclick="eivSubmit(${rec.id})">${locked ? 'Submitted ✓' : busy ? 'Submitting…' : 'SUBMIT'}</button>
+        <button class="eiv-submit ${locked?'done':''}" ${(!canEdit || locked || busy) ? 'disabled' : ''} onclick="eivSubmit(${rec.id}, '${S}')">${locked ? 'Submitted ✓' : busy ? 'Submitting…' : 'SUBMIT'}</button>
       </div>
      </div>
     </div>
@@ -7362,7 +7364,7 @@ function renderExtraVisitReview() {
 // fields (tobacco reset, POG type / slide-by size, sign plate / pricers, notes), and the photo row
 // uses this source's own named slots. There is no SKU-facings table (this source has none).
 // ══════════════════════════════════════════════════════════════════════════
-let hwrFilters = Object.assign({ chain:'', status:'', tobaccoReset:'', needsProduct:'', productThere:'', flagged:'' }, civDateFilterBlank());
+let hwrFilters = Object.assign({ chain:'', status:'', tobaccoReset:'', shelfStripCondition:'', flagged:'' }, civDateFilterBlank());
 let hwrDatePicker = civDatePickerBlank();
 function hwrSetDateFilter(val) { hwrPage = 0; civSetDateFilterShared(hwrFilters, hwrDatePicker, val, renderHighwayReview); }
 function hwrDatePickerOpen() { civDatePickerOpenShared(hwrFilters, hwrDatePicker, renderHighwayReview); }
@@ -7380,7 +7382,7 @@ function hwrSetFilter(key, val) { hwrFilters[key] = val; hwrPage = 0; hwrBulkMsg
 const hwrRenderDebounced = civDebounce(renderHighwayReview, 300);
 function hwrSetSearch(val) { hwrSearchQuery = val; hwrPage = 0; hwrRenderDebounced(); }
 function hwrResetFilters() {
-  hwrFilters = Object.assign({ chain:'', status:'', tobaccoReset:'', needsProduct:'', productThere:'', flagged:'' }, civDateFilterBlank());
+  hwrFilters = Object.assign({ chain:'', status:'', tobaccoReset:'', shelfStripCondition:'', flagged:'' }, civDateFilterBlank());
   hwrDatePicker = civDatePickerBlank();
   hwrSearchQuery = '';
   hwrPage = 0; hwrBulkMsg = '';
@@ -7402,11 +7404,7 @@ function hwrFilteredReports() {
     if (hwrFilters.status === 'pending' && status === 'Reviewed') return false;
     if (hwrFilters.status === 'done' && status !== 'Reviewed') return false;
     const draft = civDraftVerdict(r);
-    if (hwrFilters.needsProduct === 'yes' && draft.needsProduct !== true) return false;
-    if (hwrFilters.needsProduct === 'no' && draft.needsProduct !== false) return false;
-    if (hwrFilters.productThere === 'yes' && draft.productPresent !== true) return false;
-    if (hwrFilters.productThere === 'no' && draft.productPresent !== false) return false;
-    if (hwrFilters.productThere === 'blank' && draft.productPresent !== null) return false;
+    if (hwrFilters.shelfStripCondition === 'unanswered' ? !!eivConditionOf(draft) : (hwrFilters.shelfStripCondition && eivConditionOf(draft) !== hwrFilters.shelfStripCondition)) return false;
     if (hwrFilters.flagged === 'yes' && !draft.flag) return false;
     return true;
   // Same ordering rule as CI Visit Review: stores with a real Weekly Velocity first, "Not Tracked" last
@@ -7416,15 +7414,18 @@ function hwrFilteredReports() {
 
 // Always computed over the FULL scope (not the current filter), same as civrStats().
 function hwrStats() {
-  let sub = 0, stripY = 0, needsY = 0, flagC = 0;
+  // Same counters as the Eileen tab now that the evaluation block is the same: strip present, and at least one facing missing.
+  let sub = 0, stripPresentY = 0, facingsEmptyY = 0, flagC = 0;
   HIGHWAY_ALL_REPORTS.forEach(r => {
     const status = getReportStatus(r);
     const draft = civDraftVerdict(r);
-    if (status === 'Reviewed') { sub++; if (draft.shelfStripPresent) stripY++; if (draft.needsProduct) needsY++; }
+    if (status === 'Reviewed') sub++;
+    if (draft.shelfStripPresent === true) stripPresentY++;
+    if (draft.facingsEmptyCount > 0) facingsEmptyY++;
     if (draft.flag) flagC++;
   });
   const total = HIGHWAY_ALL_REPORTS.length;
-  return { total, sub, stripY, needsY, flagC, pend: total - sub };
+  return { total, sub, stripPresentY, facingsEmptyY, flagC, pend: total - sub };
 }
 
 // Same inline-message (no blocking confirm()/alert()) bulk submit as civrBulkSubmit(); applies to
@@ -7432,10 +7433,13 @@ function hwrStats() {
 function hwrBulkSubmit() {
   if (!civCanEdit()) return;
   const list = hwrFilteredReports();
-  const unsubmitted = list.filter(r => getReportStatus(r) !== 'Reviewed');
+  const pending = list.filter(r => getReportStatus(r) !== 'Reviewed');
+  // Same rule as the single Submit (and the Eileen tab): a review needs a shelf strip condition, so ones without it are skipped (and counted), not saved blank.
+  const unsubmitted = pending.filter(r => eivConditionOf(civDraftVerdict(r)));
+  const skipped = pending.length - unsubmitted.length;
   unsubmitted.forEach(r => {
     const draft = civDraftVerdict(r);
-    civPopFillDefaults(r.src, draft); // no-op except POP Marketing Check (Missing facings' preselected 0)
+    if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0; // the preselected 0
     setReportVerdict(r, draft);
     setReportStatus(r, 'Reviewed');
     const versionSnapshot = Object.assign({}, draft, { src: r.src, velocitySnapshot: civrVelocitySnapshot(r) });
@@ -7444,7 +7448,8 @@ function hwrBulkSubmit() {
       civLogAudit('save', { chain: r.ch, door_key: civReportDoorKey(r.src, r.id), report_id: r.id, version_id: version ? version.id : null });
     });
   });
-  hwrBulkMsg = unsubmitted.length ? `✓ ${unsubmitted.length} report${unsubmitted.length===1?'':'s'} submitted` : 'All filtered reports are already submitted.';
+  hwrBulkMsg = (unsubmitted.length ? `✓ ${unsubmitted.length} report${unsubmitted.length===1?'':'s'} submitted` : (pending.length ? 'Nothing submitted.' : 'All filtered reports are already submitted.'))
+    + (skipped ? ` · ${skipped} skipped: choose a shelf strip condition first.` : '');
   renderHighwayReview();
 }
 
@@ -7505,7 +7510,11 @@ function hwrBadgesHtml(rec, status) {
   return badges;
 }
 
-function hwrVerdictBarHtml(rec, draft, status) {
+// 2026-12-09: the Highway Partners evaluation section is now the SAME block as Eileen Visit (Missing facings 0-8, the chain's active promotion,
+// Shelf strip condition, Decision, quick notes, Flag, SUBMIT) -- eivrVerdictBarHtml renders it for src 'highway'. The previous Highway-only
+// layout (Standard Fields grid + Decision + Submit column) is kept below as hwrVerdictBarHtmlLegacy in case it is ever wanted back.
+function hwrVerdictBarHtml(rec, draft, status) { return eivrVerdictBarHtml(rec, draft, status); }
+function hwrVerdictBarHtmlLegacy(rec, draft, status) {
   const locked = status === 'Reviewed';
   const canEdit = civCanEdit();
   const dis = canEdit ? '' : 'disabled';
@@ -7581,6 +7590,8 @@ function hwrExportCSV(range, scope) {
       VisitDate: rec.vd||'', MissionResponseID: rec.id,
       TobaccoResetCompleted: rec.tobaccoReset||'', POGType: rec.pogType||'', SlideByPOGSize: rec.slidebySize||'',
       SignPlatePOSInsert: rec.signPlateInPlace||'', PricersFlipSigns: rec.pricersInPlace||'', SourceNotes: rec.notes||'',
+      ShelfStripCondition: EIV_STRIP_LABEL[eivConditionOf(draft)]||'', MissingFacings: draft.facingsEmptyCount == null ? '' : draft.facingsEmptyCount,
+      ActivePromotion: draft.promoCode||'', PromotionMonth: draft.promoMonth ? eivPromoMonthLabel(draft.promoMonth) : '', ReviewedBy: draft.reviewedBy||'',
       ...stdReviewCsvCols(draft),
       Decision: EIV_DECISION_LABELS[finalDecision]||'', SystemRecommendation: EIV_DECISION_LABELS[dec.recommendation]||'', DecisionStatus: decisionStatus,
       Notes: draft.notes||'', Flagged: draft.flag?'Yes':'No',
@@ -7660,8 +7671,8 @@ function renderHighwayReview() {
   <div class="civr-stats-bar">
     <div class="civr-stat"><span class="civr-slabel">Total</span><span class="civr-sval">${fmtNum(stats.total)}</span></div>
     <div class="civr-stat civr-blue"><span class="civr-slabel">Submitted</span><span class="civr-sval">${fmtNum(stats.sub)}</span></div>
-    <div class="civr-stat civr-green"><span class="civr-slabel">Strip confirmed</span><span class="civr-sval">${fmtNum(stats.stripY)}</span></div>
-    <div class="civr-stat civr-red"><span class="civr-slabel">Needs product</span><span class="civr-sval">${fmtNum(stats.needsY)}</span></div>
+    <div class="civr-stat civr-green"><span class="civr-slabel">Strip Present</span><span class="civr-sval">${fmtNum(stats.stripPresentY)}</span></div>
+    <div class="civr-stat civr-red"><span class="civr-slabel">Facings Empty</span><span class="civr-sval">${fmtNum(stats.facingsEmptyY)}</span></div>
     <div class="civr-stat civr-amber"><span class="civr-slabel">Flagged</span><span class="civr-sval">${fmtNum(stats.flagC)}</span></div>
     <div class="civr-stat"><span class="civr-slabel">Pending</span><span class="civr-sval">${fmtNum(stats.pend)}</span></div>
   </div>
@@ -7684,18 +7695,11 @@ function renderHighwayReview() {
       <option value="Yes" ${hwrFilters.tobaccoReset==='Yes'?'selected':''}>Completed</option>
       <option value="No" ${hwrFilters.tobaccoReset==='No'?'selected':''}>Not completed</option>
     </select>
-    <label>Needs product:</label>
-    <select class="civr-select" onchange="hwrSetFilter('needsProduct', this.value)">
+    <label>Shelf strip condition:</label>
+    <select class="civr-select" onchange="hwrSetFilter('shelfStripCondition', this.value)">
       <option value="">All</option>
-      <option value="yes" ${hwrFilters.needsProduct==='yes'?'selected':''}>Needs product</option>
-      <option value="no" ${hwrFilters.needsProduct==='no'?'selected':''}>Stock OK</option>
-    </select>
-    <label>Product there:</label>
-    <select class="civr-select" onchange="hwrSetFilter('productThere', this.value)">
-      <option value="">All</option>
-      <option value="yes" ${hwrFilters.productThere==='yes'?'selected':''}>Yes</option>
-      <option value="no" ${hwrFilters.productThere==='no'?'selected':''}>No</option>
-      <option value="blank" ${hwrFilters.productThere==='blank'?'selected':''}>Not answered</option>
+      ${EIV_STRIP_OPTIONS.map(o => `<option value="${o.key}" ${hwrFilters.shelfStripCondition===o.key?'selected':''}>${o.label}</option>`).join('')}
+      <option value="unanswered" ${hwrFilters.shelfStripCondition==='unanswered'?'selected':''}>Not answered</option>
     </select>
     <label>Flagged:</label>
     <select class="civr-select" onchange="hwrSetFilter('flagged', this.value)">
@@ -10460,7 +10464,7 @@ async function loadAllData() {
       (rv.src === 'eileen' || rv.src === 'highway') ? { decisionOverride: rv.decision_status === 'manual_override' ? rv.decision : null } : {},
       // Eileen mobile review: the saved condition + the promotion snapshot / reviewer it was judged against. decision_decided_by (saved on every
       // Eileen submit since the Decision field existed) is the reviewer fallback for reviews that pre-date reviewed_by.
-      rv.src === 'eileen' ? { shelfStripCondition: rv.shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
+      (rv.src === 'eileen' || rv.src === 'highway') ? { shelfStripCondition: rv.shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
         promoCode: rv.promo_code || null, reviewedBy: rv.reviewed_by || rv.decision_decided_by || null, reviewedAt: rv.reviewed_at || null } : {},
       // CI (POP Marketing Check): the promotion snapshot saved with the review (shown in both the Before and After columns once submitted).
       civIsBA(rv.src) ? { shelfStripCondition: rv.shelf_strip_condition || null, beforeShelfStripCondition: rv.before_shelf_strip_condition || null, promoChain: rv.promo_chain || null, promoMonth: rv.promo_month ? String(rv.promo_month).slice(0, 10) : null,
