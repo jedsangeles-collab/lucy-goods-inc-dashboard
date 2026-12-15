@@ -5437,6 +5437,13 @@ function civDraftVerdict(rec) {
       // kind exists to pre-fill from (confirmed by direct inspection), so this always starts
       // fully blank, same honesty convention as every other blank verdict in this app.
       CIV_VERDICT_DRAFT[k] = civBlankVerdictSnapshot(rec.src);
+      const ai = rec.src === 'highway' ? HWR_AI_PREFILL[String(rec.id)] : null;
+      if (ai && getReportStatus(rec) !== 'Reviewed') { // seed the AI's read of the last photo; reviewer confirms or changes it, then submits
+        const d = CIV_VERDICT_DRAFT[k];
+        if (Number.isInteger(ai.f) && ai.f >= 0 && ai.f <= 8) d.facingsEmptyCount = ai.f;
+        if (EIV_STRIP_LABEL[ai.s]) eivApplyCondition(d, ai.s);
+        d.aiPrefill = ai;
+      }
     } else {
       // First time this CI visit has ever been opened for review: pre-fill Shelf strip present? /
       // Needs product? from the rep's own reported data, same convention as Report Review. Product
@@ -6869,7 +6876,9 @@ function eivrVerdictBarHtml(rec, draft, status) {
   const m = EIV_MSG[rec.id];
   const reviewer = locked && draft.reviewedBy ? `<div class="eiv-by">Submitted by <b>${escHtml(draft.reviewedBy)}</b>${draft.reviewedAt ? ' · ' + escHtml(fmtSubmittedAt(draft.reviewedAt)) : ''}</div>` : '';
   // 2x2 grid: [Missing facings | promotion + Shelf strip condition] over [Decision + notes | Flag + SUBMIT]. One column on a phone, in that same order, so SUBMIT is still last.
-  return `<div class="eiv-review">
+  const ai = (!locked && draft.aiPrefill) ? draft.aiPrefill : null;
+  const aiBox = ai ? `<div class="eiv-msg warn" style="margin-bottom:6px;">🤖 <b>AI pre-filled from the last photo</b>: ${ai.f} missing facing${ai.f === 1 ? '' : 's'} · ${escHtml(EIV_STRIP_LABEL[ai.s] || ai.s)}${ai.c ? ' · ' + escHtml(ai.c) + ' confidence' : ''}${ai.n ? ' — ' + escHtml(ai.n) : ''}. Check the photo, change anything that's wrong, then Submit.</div>` : '';
+  return `<div class="eiv-review">${aiBox}
     <div class="eiv-grid">
      <div class="eiv-col">
       <div class="eiv-block eiv-facings">
@@ -7479,6 +7488,7 @@ function hwrFieldNotesHtml(rec) {
 // This source names its photo slots (and they differ by chain), so labels are real, not "Photo N".
 // A slot fills only from a real image URL in the data; the exported CSV flattens the sheet's
 // "View photo" hyperlinks to plain text, so most records currently have no URL to show.
+let HWR_AI_PREFILL = {}; // id -> { f: missing facings, s: strip condition key, c: confidence, n: note } from hw_ai_prefill.json
 const HWR_PHOTO_SLOTS = {
   Wawa:   ['Before - Full Section', 'Before - Shelf/Space', 'After - L-B Space'],
   Sheetz: ['Before - Full Section', 'After - L-B Space', 'After - Full Slide-by POG']
@@ -10408,6 +10418,9 @@ async function loadAllData() {
       notes: v.notes, ph: Array.isArray(v.photos) ? v.photos : [], doorKey: v.door_key
     }));
     buildHighwayIndex();
+    // 2026-12-15: AI photo pre-fill (missing facings + shelf strip condition read from each visit's last photo). A static file next to
+    // index.html; it only seeds a BLANK draft of a not-yet-submitted review, the reviewer still checks and clicks Submit. Missing file = no pre-fill.
+    try { const r = await fetch('hw_ai_prefill.json', { cache: 'no-store' }); if (r.ok) HWR_AI_PREFILL = await r.json(); } catch (e) { console.warn('hw_ai_prefill.json not loaded', e); }
   } catch (err) {
     console.error('Highway Partners Reviews data load failed (tab will show empty until migrate_highway_reviews_schema.sql is run):', err);
     HIGHWAY = []; buildHighwayIndex();
