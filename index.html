@@ -5437,7 +5437,7 @@ function civDraftVerdict(rec) {
       // kind exists to pre-fill from (confirmed by direct inspection), so this always starts
       // fully blank, same honesty convention as every other blank verdict in this app.
       CIV_VERDICT_DRAFT[k] = civBlankVerdictSnapshot(rec.src);
-      const ai = rec.src === 'highway' ? HWR_AI_PREFILL[String(rec.id)] : null;
+      const ai = rec.src === 'highway' ? HWR_AI_PREFILL[String(rec.id)] : EC_AI_PREFILL['eileen|' + rec.id];
       if (ai && getReportStatus(rec) !== 'Reviewed') { // seed the AI's read of the last photo; reviewer confirms or changes it, then submits
         const d = CIV_VERDICT_DRAFT[k];
         if (Number.isInteger(ai.f) && ai.f >= 0 && ai.f <= 8) d.facingsEmptyCount = ai.f;
@@ -5455,6 +5455,15 @@ function civDraftVerdict(rec) {
         shelfStripPresent: hint.shelfStripPresent === undefined ? null : hint.shelfStripPresent,
         needsProduct: hint.needsProduct === undefined ? null : hint.needsProduct
       });
+      const ai = rec.src === 'poppromo' ? EC_AI_PREFILL['poppromo|' + rec.id] : null;
+      if (ai && getReportStatus(rec) !== 'Reviewed') { // AI read of the Before / After photos; reviewer confirms or changes, then submits
+        const d = CIV_VERDICT_DRAFT[k], ok = n => Number.isInteger(n) && n >= 0 && n <= 8;
+        if (ok(ai.bf)) d.beforeFacingsEmptyCount = ai.bf;
+        if (ok(ai.af)) d.facingsEmptyCount = ai.af;
+        if (EIV_STRIP_LABEL[ai.bs]) civPopApplyCondition(d, 'b', ai.bs);
+        if (EIV_STRIP_LABEL[ai.as]) civPopApplyCondition(d, 'a', ai.as);
+        d.aiPrefill = ai;
+      }
     }
   }
   return CIV_VERDICT_DRAFT[k];
@@ -6145,7 +6154,10 @@ function civPopBeforeAfterHtml(rec, draft, hint, dis, locked) {
     + (civPopIsSet(draft[CIBA_FACINGS.b]) && civPopIsSet(draft[CIBA_FACINGS.a]) && draft[CIBA_FACINGS.b] !== draft[CIBA_FACINGS.a] ? 1 : 0);
   const v2note = !CIV_BEFORE_V2_READY && !usingEmbeddedSnapshot
     ? '<div class="ciba-warn">Before: Shelf strip condition and Needs product? are not fully saved yet (database update pending: migrate_ci_before_after_v2.sql).</div>' : '';
-  return `<div class="ciba">
+  const ai = (!locked && draft.aiPrefill && draft.aiPrefill.as !== undefined) ? draft.aiPrefill : null;
+  const side = (f, s) => s ? `${f} missing facing${f === 1 ? '' : 's'} · ${escHtml(EIV_STRIP_LABEL[s] || s)}` : 'no photo';
+  const aiBox = ai ? `<div class="eiv-msg warn" style="margin-bottom:6px;">🤖 <b>AI pre-filled from the photos</b> — Before: ${side(ai.bf, ai.bs)}; After: ${side(ai.af, ai.as)}${ai.c ? ' · ' + escHtml(ai.c) + ' confidence' : ''}${ai.n ? ' — ' + escHtml(ai.n) : ''}. Check the photos, change anything that's wrong, then Submit.</div>` : '';
+  return `<div class="ciba">${aiBox}
     <div class="ciba-grid">${civPopColHtml(rec, draft, 'b', dis, hint, locked)}${civPopColHtml(rec, draft, 'a', dis, hint, locked)}</div>
     <div class="ciba-foot">${nChanged ? `<span class="ciba-tag">${nChanged} answer${nChanged === 1 ? '' : 's'} changed from Before to After</span>` : '<span class="ciba-same">No differences between Before and After answers yet</span>'}</div>
     ${v2note}
@@ -6877,7 +6889,7 @@ function eivrVerdictBarHtml(rec, draft, status) {
   const reviewer = locked && draft.reviewedBy ? `<div class="eiv-by">Submitted by <b>${escHtml(draft.reviewedBy)}</b>${draft.reviewedAt ? ' · ' + escHtml(fmtSubmittedAt(draft.reviewedAt)) : ''}</div>` : '';
   // 2x2 grid: [Missing facings | promotion + Shelf strip condition] over [Decision + notes | Flag + SUBMIT]. One column on a phone, in that same order, so SUBMIT is still last.
   const ai = (!locked && draft.aiPrefill) ? draft.aiPrefill : null;
-  const aiBox = ai ? `<div class="eiv-msg warn" style="margin-bottom:6px;">🤖 <b>AI pre-filled from the last photo</b>: ${ai.f} missing facing${ai.f === 1 ? '' : 's'} · ${escHtml(EIV_STRIP_LABEL[ai.s] || ai.s)}${ai.c ? ' · ' + escHtml(ai.c) + ' confidence' : ''}${ai.n ? ' — ' + escHtml(ai.n) : ''}. Check the photo, change anything that's wrong, then Submit.</div>` : '';
+  const aiBox = ai ? `<div class="eiv-msg warn" style="margin-bottom:6px;">🤖 <b>AI pre-filled from the ${S === 'highway' ? 'last photo' : 'visit photos'}</b>: ${ai.f} missing facing${ai.f === 1 ? '' : 's'} · ${escHtml(EIV_STRIP_LABEL[ai.s] || ai.s)}${ai.c ? ' · ' + escHtml(ai.c) + ' confidence' : ''}${ai.n ? ' — ' + escHtml(ai.n) : ''}. Check the photo, change anything that's wrong, then Submit.</div>` : '';
   return `<div class="eiv-review">${aiBox}
     <div class="eiv-grid">
      <div class="eiv-col">
@@ -7489,6 +7501,8 @@ function hwrFieldNotesHtml(rec) {
 // A slot fills only from a real image URL in the data; the exported CSV flattens the sheet's
 // "View photo" hyperlinks to plain text, so most records currently have no URL to show.
 let HWR_AI_PREFILL = {}; // id -> { f: missing facings, s: strip condition key, c: confidence, n: note } from hw_ai_prefill.json
+// 2026-12-15: same AI photo pre-fill for Eileen ("eileen|<id>": {f,s,c,n}) and CI POP visits ("poppromo|<id>": {bf,bs,af,as,c,n}) from ec_ai_prefill.json.
+let EC_AI_PREFILL = {};
 const HWR_PHOTO_SLOTS = {
   Wawa:   ['Before - Full Section', 'Before - Shelf/Space', 'After - L-B Space'],
   Sheetz: ['Before - Full Section', 'After - L-B Space', 'After - Full Slide-by POG']
@@ -10407,6 +10421,7 @@ async function loadAllData() {
   // Highway Partners Reviews' visits table -- same "fetch OUTSIDE the main Promise.all, own try/catch"
   // rule as Extra above (a missing table must never empty the whole app). Its reviewer status/verdicts
   // arrive through the shared report_status/report_verdicts fetches above (src:'highway').
+  try { const r = await fetch('ec_ai_prefill.json', { cache: 'no-store' }); if (r.ok) EC_AI_PREFILL = await r.json(); } catch (e) { console.warn('ec_ai_prefill.json not loaded', e); }
   try {
     const highwayRows = await sbFetchAll('highway_visits', 'id');
     HIGHWAY = highwayRows.map(v => ({
