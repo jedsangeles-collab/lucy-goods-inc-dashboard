@@ -4528,7 +4528,7 @@ function buildDerivedIndexes() {
       kit: v.kit, outcome: v.outcome, refusalManager: v.refusalManager, refusalReason: v.refusalReason,
       promoRunning: v.promoRunning, promoCorrect: v.promoCorrect,
       shelfStripPresent: v.shelfStripPresent, shelfStripMatchesPromo: v.shelfStripMatchesPromo,
-      shelfStripSizes: v.shelfStripSizes, skuFacings: v.skuFacings,
+      shelfStripSizes: v.shelfStripSizes, skuFacings: v.skuFacings, facingsCount: v.facingsCount, stripBefore: v.stripBefore, stripAfter: v.stripAfter,
       observedPrice: v.observedPrice, orderingIssue: v.orderingIssue, weekendRestricted: v.weekendRestricted
     });
   }));
@@ -5443,6 +5443,9 @@ function civDraftVerdict(rec) {
         if (Number.isInteger(ai.f) && ai.f >= 0 && ai.f <= 8) d.facingsEmptyCount = ai.f;
         if (EIV_STRIP_LABEL[ai.s]) eivApplyCondition(d, ai.s);
         d.aiPrefill = ai;
+      } else if (rec.src === 'highway' && getReportStatus(rec) !== 'Reviewed') { // no AI read for this visit: seed the strip condition from the merchandiser's own pricer / sign-plate answer (zero tokens)
+        const c = civRuleStripSeed(rec);
+        if (c) { eivApplyCondition(CIV_VERDICT_DRAFT[k], c.cond); CIV_VERDICT_DRAFT[k].ruleSeed = c.why; }
       }
     } else {
       // First time this CI visit has ever been opened for review: pre-fill Shelf strip present? /
@@ -5463,10 +5466,44 @@ function civDraftVerdict(rec) {
         if (EIV_STRIP_LABEL[ai.bs]) civPopApplyCondition(d, 'b', ai.bs);
         if (EIV_STRIP_LABEL[ai.as]) civPopApplyCondition(d, 'a', ai.as);
         d.aiPrefill = ai;
+      } else if (rec.src === 'repprogram' && getReportStatus(rec) !== 'Reviewed') { // Rep Program: seed the Before / After strip condition from the rep's own strip answers (zero tokens)
+        const c = civRuleStripSeed(rec);
+        if (c) {
+          if (c.before) civPopApplyCondition(CIV_VERDICT_DRAFT[k], 'b', c.before);
+          if (c.after) civPopApplyCondition(CIV_VERDICT_DRAFT[k], 'a', c.after);
+          CIV_VERDICT_DRAFT[k].ruleSeed = c.why;
+        }
+      }
+      if (rec.src === 'poppromo' && getReportStatus(rec) !== 'Reviewed') { // CI: fill whatever the AI read left blank from the rep's own December-form answers (zero tokens)
+        const d = CIV_VERDICT_DRAFT[k], full = civFullRec(rec), TARGET = 8, why = [];
+        if (full.stripBefore && !civPopConditionOf(d, 'b')) { civPopApplyCondition(d, 'b', full.stripBefore); why.push('strip on arrival'); }
+        if (full.stripAfter && !civPopConditionOf(d, 'a')) { civPopApplyCondition(d, 'a', full.stripAfter); why.push('strip after visit'); }
+        if (Number(full.facingsCount) > 0 && d.facingsEmptyCount == null) { d.facingsEmptyCount = Math.max(0, TARGET - Math.round(full.facingsCount)); why.push('facings (' + full.facingsCount + ' of ' + TARGET + ')'); }
+        if (why.length) d.ruleSeed = 'Rep-reported: ' + why.join(', ');
       }
     }
   }
   return CIV_VERDICT_DRAFT[k];
+}
+// Rule-based pre-fill of "Shelf strip condition" from what the field rep / merchandiser reported -- no AI, no tokens. Only ever seeds a BLANK
+// draft; the reviewer confirms or changes it, then submits. Deliberately returns null whenever the answer can't tell "incorrect" from "missing".
+//  Highway: Sheetz "Pricers & Flip Signs in Place?" / Wawa "Sign Plate & POS Insert in Place?"  YES* -> correct, NO* -> missing.
+//  Rep Program: "Are the correct shelf strips up?" Yes -> Before = correct; if No, After = correct only when the rep says they replaced them.
+function civRuleStripSeed(rec) {
+  if (rec.src === 'highway') {
+    const full = rec.pricersInPlace !== undefined || rec.signPlateInPlace !== undefined ? rec : ((HIGHWAY_ALL_REPORTS || []).find(x => x.id === rec.id) || rec);
+    const ans = String(full.pricersInPlace || full.signPlateInPlace || '').trim();
+    if (/^yes/i.test(ans)) return { cond: 'correct', why: 'Merchandiser reported pricers / sign plate in place' };
+    if (/^no/i.test(ans)) return { cond: 'missing', why: 'Merchandiser reported pricers / sign plate missing' };
+    return null;
+  }
+  if (rec.src === 'repprogram') {
+    const full = civFullRec(rec), yes = x => /^yes/i.test(String(x || '').trim()), no = x => /^no/i.test(String(x || '').trim());
+    if (yes(full.stripsCorrect)) return { before: 'correct', after: 'correct', why: 'Rep reported the correct strips were already up' };
+    if (no(full.stripsCorrect) && yes(full.stripsReplaced)) return { after: 'correct', why: 'Rep reported replacing the wrong strips' };
+    return null;
+  }
+  return null;
 }
 // (src, id) rather than a bare id -- CI and poppromo ids are both raw integers from two totally
 // different source systems (CI's own small sequential ids vs. GoSpotCheck's ~9-digit Mission
@@ -10321,7 +10358,7 @@ function applyLoadedData(chainsRows, salesRows, salesMonthlyRows, visitsRows, do
       kit: v.kit, outcome: v.outcome, refusalManager: v.refusal_manager, refusalReason: v.refusal_reason,
       promoRunning: v.promo_running, promoCorrect: v.promo_correct,
       shelfStripPresent: v.shelf_strip_present, shelfStripMatchesPromo: v.shelf_strip_matches_promo,
-      shelfStripSizes: v.shelf_strip_sizes, skuFacings: v.sku_facings,
+      shelfStripSizes: v.shelf_strip_sizes, skuFacings: v.sku_facings, facingsCount: v.facings_count, stripBefore: v.strip_before, stripAfter: v.strip_after,
       observedPrice: v.observed_price, orderingIssue: v.ordering_issue, weekendRestricted: v.weekend_restricted,
       photos: v.photos || [],
       // photo_cats: per-photo category codes parallel to photos (migrate_photo_cats_schema.sql); absent/null until the backfill has run
