@@ -5495,6 +5495,7 @@ function civDraftVerdict(rec) {
         if (why.length) d.ruleSeed = 'Rep-reported: ' + why.join(', ');
       }
     }
+    npPrefill(rec, CIV_VERDICT_DRAFT[k]);
   }
   return CIV_VERDICT_DRAFT[k];
 }
@@ -6175,6 +6176,7 @@ function civSetFacingsPick(src, id, field, n) {
   if (!civCanEdit()) return;
   const rec = { src, id }, draft = civDraftVerdict(rec), prev = draft[field];
   draft[field] = n;
+  if (['ci', 'poppromo', 'eileen', 'highway'].includes(src)) npSync(draft, field === 'beforeFacingsEmptyCount' ? 'b' : 'a');
   civDirtySet.add(reportKey(rec));
   civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field, previous_value: prev == null ? null : String(prev), new_value: String(n) });
   civRerenderActive();
@@ -6184,6 +6186,14 @@ function civPopFillDefaults(src, draft) {
   if (!civIsBA(src)) return;
   if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0;
   if (draft.beforeFacingsEmptyCount == null) draft.beforeFacingsEmptyCount = 0;
+  if (draft.needsProduct == null) npSync(draft, 'a');
+  if (draft.beforeNeedsProduct == null) npSync(draft, 'b');
+}
+// Needs product? = Missing facings > 0 (side 'b' = Before, 'a' = After / the only side on Eileen, Highway and legacy CI).
+function npSync(draft, side) { const f = side === 'b' ? draft.beforeFacingsEmptyCount : draft.facingsEmptyCount; const v = (f == null ? 0 : Number(f)) > 0; if (side === 'b') draft.beforeNeedsProduct = v; else draft.needsProduct = v; }
+function npPrefill(rec, draft) {
+  const src = rec.src; if (!['ci', 'poppromo', 'eileen', 'highway'].includes(src) || REPORT_VERDICT_CACHE[reportKey(rec)] || getReportStatus(rec) === 'Reviewed') return;
+  npSync(draft, 'a'); if (civIsBA(src)) npSync(draft, 'b');
 }
 function civPopPromoHtml(rec, draft) {
   const tag = t => `<span class="eiv-promo-tag">${t}</span>`;
@@ -6754,6 +6764,7 @@ function eivSetFacings(id, n, src = 'eileen') {
   if (!civCanEdit()) return;
   const rec = { src, id }, draft = civDraftVerdict(rec), prev = draft.facingsEmptyCount;
   draft.facingsEmptyCount = n;
+  npSync(draft, 'a');
   civDirtySet.add(reportKey(rec));
   civLogAudit('edit', { chain: civReportChain(src, id), door_key: civReportDoorKey(src, id), report_id: id, field: 'facingsEmptyCount', previous_value: prev == null ? null : String(prev), new_value: String(n) });
   delete EIV_MSG[id]; civRerenderActive();
@@ -6793,7 +6804,7 @@ async function eivSubmit(id, src = 'eileen') {
     const card = document.getElementById((src === 'highway' ? 'hwr-card-' : 'eivr-card-') + id); if (card) card.scrollIntoView({ block: 'center', behavior: 'smooth' });
     return;
   }
-  draft.facingsEmptyCount = facings; // the default 0 becomes an explicit, saved answer
+  draft.facingsEmptyCount = facings; npSync(draft, 'a'); // the default 0 becomes an explicit, saved answer (Needs product follows it)
   EIV_SUBMITTING.add(key); delete EIV_MSG[id]; civRerenderActive();
   let err = null;
   try { err = await eivPersist(rec, draft); } catch (e) { err = e; }
@@ -6909,7 +6920,7 @@ function eivrBulkSubmit() {
   const skipped = pending.length - unsubmitted.length;
   unsubmitted.forEach(r => {
     const draft = civDraftVerdict(r);
-    if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0; // the preselected 0
+    if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0; npSync(draft, 'a'); // the preselected 0; Needs product follows it
     setReportVerdict(r, draft);
     setReportStatus(r, 'Reviewed');
     const versionSnapshot = Object.assign({}, draft, { src: r.src });
@@ -7538,7 +7549,7 @@ function hwrBulkSubmit() {
   const skipped = pending.length - unsubmitted.length;
   unsubmitted.forEach(r => {
     const draft = civDraftVerdict(r);
-    if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0; // the preselected 0
+    if (draft.facingsEmptyCount == null) draft.facingsEmptyCount = 0; npSync(draft, 'a'); // the preselected 0; Needs product follows it
     setReportVerdict(r, draft);
     setReportStatus(r, 'Reviewed');
     const versionSnapshot = Object.assign({}, draft, { src: r.src, velocitySnapshot: civrVelocitySnapshot(r) });
