@@ -1280,6 +1280,11 @@ tr:hover td{background:var(--surface2);cursor:pointer;}
 .eiv-decision,.eiv-sub{padding-top:10px;border-top:1px dashed #d9d6cc;}
 .eiv-decision-select{width:100%;min-height:32px;font-size:13px;}
 .eiv-notes{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.pi-line{display:flex;align-items:center;gap:8px;margin:8px 0 6px;flex-wrap:wrap;}
+.pi-line .pi-h{margin:0;white-space:nowrap;}
+.pi-line select{font-size:13px;padding:5px 8px;border:1px solid #ddd;border-radius:6px;background:#fff;font-family:inherit;}
+.pi-line input[type=text]{flex:1;min-width:160px;font-size:13px;padding:5px 8px;border:1px solid #ddd;border-radius:6px;font-family:inherit;}
+.pi-line input[type=text]:disabled{background:#f3f3f1;color:#999;}
 .pi-box{border:1px solid #e6e4dc;border-radius:8px;padding:8px 10px;margin:4px 0 10px;background:#fbfaf6;}
 .pi-h{font-size:12px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
 .pi-h span{font-weight:400;text-transform:none;letter-spacing:0;color:#999;}
@@ -5572,12 +5577,8 @@ function photoIssueHtml(rec) {
   const draft = civDraftVerdict(rec), status = getReportStatus(rec);
   const dis = (civCanEdit() && status !== 'Reviewed') ? '' : 'disabled';
   const cur = draft.photoIssue || '', nm = 'pi-' + rec.src + '-' + rec.id, idLit = JSON.stringify(rec.id);
-  const row = (key, label) => {
-    const on = cur === key;
-    const txt = key ? `<input type="text" placeholder="Describe the issue..." value="${on ? esc(draft.photoIssueNote || '') : ''}" ${(dis || !on) ? 'disabled' : ''} oninput="photoIssueSetNote('${rec.src}', ${idLit}, this.value)">` : '';
-    return `<div class="pi-row"><label><input type="radio" name="${nm}" ${on ? 'checked' : ''} ${dis} onchange="photoIssueSet('${rec.src}', ${idLit}, '${key}')"> ${escHtml(label)}</label>${txt}</div>`;
-  };
-  return `<div class="pi-box"><div class="pi-h">Photo Issue <span>(optional)</span></div>${row('', 'No issue')}${PHOTO_ISSUE_OPTS.map(o => row(o[0], o[1])).join('')}</div>`;
+  const opts = [['', 'No issue']].concat(PHOTO_ISSUE_OPTS).map(o => `<option value="${o[0]}" ${cur === o[0] ? 'selected' : ''}>${escHtml(o[1])}</option>`).join('');
+  return `<div class="pi-line"><span class="pi-h">Photo Issue</span><select ${dis} onchange="photoIssueSet('${rec.src}', ${idLit}, this.value)">${opts}</select><input type="text" placeholder="${cur ? 'Describe the issue...' : 'Pick an issue to add a note'}" value="${esc(cur ? (draft.photoIssueNote || '') : '')}" ${(dis || !cur) ? 'disabled' : ''} oninput="photoIssueSetNote('${rec.src}', ${idLit}, this.value)"></div>`;
 }
 function photoIssueSet(src, id, key) {
   if (!civCanEdit()) return;
@@ -6359,8 +6360,8 @@ function civrCardHtml(rec) {
   </div>
   <div class="civr-card-body">
     ${civrRepNotesHtml(rec)}
-    ${photoIssueHtml(rec)}
     ${civrPhotosHtml(rec)}
+    ${photoIssueHtml(rec)}
     ${civrVelocityHtml(rec)}
     ${civrSkuTableHtml(rec)}
   </div>
@@ -7024,7 +7025,7 @@ function eivrCardHtml(rec) {
     </div>
   </div>
   <div class="civr-card-body">
-    ${photoIssueHtml(rec)}<div class="eiv-photos eiv-n${Math.min((Array.isArray(rec.ph) ? rec.ph.length : 0), 3)}">${civrPhotosHtml(rec)}</div>
+    <div class="eiv-photos eiv-n${Math.min((Array.isArray(rec.ph) ? rec.ph.length : 0), 3)}">${civrPhotosHtml(rec)}</div>${photoIssueHtml(rec)}
     ${civrVelocityHtml(rec)}
   </div>
   ${eivrVerdictBarHtml(rec, draft, status)}
@@ -7670,8 +7671,8 @@ function hwrCardHtml(rec) {
   </div>
   <div class="civr-card-body">
     ${hwrFieldNotesHtml(rec)}
-    ${photoIssueHtml(rec)}
     ${hwrPhotosHtml(rec)}
+    ${photoIssueHtml(rec)}
     ${civrVelocityHtml(rec)}
     ${rec.ch === 'Sheetz' && !civrVelocitySnapshot(rec) ? `<div class="civr-vq-pre" style="margin-top:4px;">Sheetz sales are only on file as chain totals (no store-level data), so Weekly Velocity can't be calculated for Sheetz stores.</div>` : ''}
   </div>
