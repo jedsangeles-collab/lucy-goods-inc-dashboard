@@ -11858,6 +11858,7 @@ const BX_TABLES = [
   { t: 'sales',                 f: '02_sales',      key: ['chain'],             d: 'Chain-level sales summary' },
   { t: 'sales_monthly',         f: '02_sales',      key: ['chain', 'month'],    d: 'Units by chain by month' },
   { t: 'door_sales_monthly',    f: '02_sales',      key: ['door_key', 'month'], d: 'Units by door (store) by month' },
+  { t: 'door_sku_sales_monthly', f: '02_sales',     key: ['id'],                d: 'Units / cans / dollars by door x month x SKU (UPC), where the chain file has item detail; door_key blank = chain reports by store number only' },
   { t: 'chain_month_model',     f: '02_sales',      key: ['chain', 'month'],    d: "Dan's chain x month economics model (handoff)" },
   { t: 'chain_promotions',      f: '03_promos',     key: ['chain', 'month_start'], d: 'Promo calendar by chain and month (promo_period, load_source)' },
   { t: 'chain_programs',        f: '03_promos',     key: ['chain', 'cycle'],    d: 'POP program completion by chain and cycle' },
